@@ -26,23 +26,22 @@ Dann `http://localhost:8000` öffnen.
 
 ## Steuerung
 
-| | Tastatur | Touch | Gamepad (Xbox) |
-|---|---|---|---|
-| Laufen | A / D oder Pfeile | Stick | Stick, Kreuz |
-| Springen (auch doppelt) | Leertaste | SPRUNG | A |
-| Schlagen | J | SCHLAG | X |
-| Treten | K | TRITT | B |
-| Spezialattacke | L | SPEZIAL | Y |
-| Sprinten | Shift oder doppelt tippen | Stick weit ziehen | RB |
-| Blocken | S | BLOCK | LT |
-| Ausweichen | I oder E | ROLLE | LB |
-| Pause | Esc oder P | Pausenknopf | Start |
+Am PC reicht eine Taste je Aktion. Sprinten, Decken, Umdrehen und die Kombos macht Matze von selbst.
 
-Spezialattacken: **L** Oberschenkelschläger, **Shift + L** 45er-Kniehammer, **W + L** Rentner-Rage,
-**S + L** Doppel-Oberschenkel, **in der Luft L** Rücken ist egal.
+| | Tastatur | andere Hand | Maus | Gamepad (Xbox) |
+|---|---|---|---|---|
+| Laufen | A / D | Pfeiltasten | | Stick |
+| Angriff (tippen oder halten) | J | X | links | X |
+| Low Kick, dann High Kick | K | C | | B |
+| Oberschenkelschläger | L | V | rechts | Y |
+| Springen (auch doppelt) | Leertaste oder W | Pfeil hoch | | A |
 
-Die vollständige Befehlsliste mit allen Kombos steht im Spiel unter „Steuerung“ und im Pausenmenü.
-Tasten, Knopfgröße und Seitenwechsel für Linkshänder lassen sich in den Optionen ändern.
+Extras, jeweils eine Taste: **I** Rentner-Rage, **U** Kinnhaken, **E** Rolle, **S** selbst blocken, **Esc** Pause.
+
+Auf Handy und iPad gibt es Stick und Knöpfe auf dem Bildschirm, wahlweise nur drei große Knöpfe.
+
+In den Optionen lässt sich auf die Profi-Steuerung mit Tastenkombinationen umschalten. Tasten, Knopfgröße und
+Seitenwechsel für Linkshänder sind dort ebenfalls einstellbar. Die Befehlsliste steht unter „Steuerung“ und im Pausenmenü.
 
 ## Duell
 
@@ -81,6 +80,7 @@ Bei Änderungen an der Spiellogik bitte `OM.VERSION` in `src/core/config.js` erh
 
 ```
 node tests/duel.test.js      # Duell und Online-Abgleich mit künstlicher Verzögerung und Paketverlust
+node tests/easy.js 1 3       # dasselbe mit der einfachen Steuerung
 node tests/bot.js 1 3        # Bot spielt jedes Level dreimal auf mittlerer Schwierigkeit
 ```
 

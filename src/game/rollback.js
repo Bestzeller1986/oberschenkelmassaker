@@ -49,7 +49,7 @@
       if (!m || typeof m !== 'object') return;
       if (m.t === 'i' && Array.isArray(m.i)) {
         this.rf = Math.max(this.rf, m.n | 0); this.ack = Math.max(this.ack, m.a | 0);
-        m.i.slice(0, 60).forEach((v, k) => { const f = (m.f | 0) + k; if (f !== this.conf + 1) return; v = v & 1023; this.other[f] = v; this.conf = f; if (f in this.used && this.used[f] !== v && f < this.f) this.back = this.back < 0 ? f : Math.min(this.back, f); });
+        m.i.slice(0, 60).forEach((v, k) => { const f = (m.f | 0) + k; if (f !== this.conf + 1) return; v = v & 4095; this.other[f] = v; this.conf = f; if (f in this.used && this.used[f] !== v && f < this.f) this.back = this.back < 0 ? f : Math.min(this.back, f); });
         if (m.h && this.me === 0 && this.back < 0) { const s = this.states[m.h[0]]; if (s && m.h[0] <= Math.min(this.conf, this.f - 1) && this.sum(s) !== m.h[1] && this.fixAt !== m.h[0]) { this.fixAt = m.h[0]; this.fixes++; this.send({ t: 'fix', f: m.h[0], s }); } }
       } else if (m.t === 'fix' && this.me === 1 && m.s && this.states[m.f]) { this.states[m.f] = m.s; this.back = this.back < 0 ? m.f : Math.min(this.back, m.f); this.fixes++; }
     }

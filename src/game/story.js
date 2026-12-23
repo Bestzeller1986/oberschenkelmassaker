@@ -4,7 +4,7 @@
     constructor(li, o = {}) {
       const L = OM.LEVELS[li], D = OM.DIFF[o.diff === undefined ? 1 : o.diff];
       super({ x0: 0, x1: L.len, seed: o.seed || (Date.now() & 0x7fffffff) });
-      Object.assign(this, { li, L, D, lvl: { iq: Math.min(1, li * .19 + D.iq), hp: (1 + li * .08) * D.hp, pow: (1 + li * .05) * D.pow }, calm: D.calm * (1.18 - li * .07), maxTokens: 1 + (li > 0 ? 1 : 0) + (li > 3 ? 1 : 0) + D.tok, tokens: new Set() });
+      Object.assign(this, { li, L, D, lvl: { iq: Math.min(1, li * .19 + D.iq), hp: (1 + li * .08) * D.hp, pow: (1 + li * .035) * D.pow }, calm: D.calm * (1.18 - li * .07), maxTokens: 1 + (li > 0 ? 1 : 0) + (li > 3 ? 1 : 0) + D.tok, tokens: new Set() });
       this.joints = !!L.joints; this.plats = L.plats; this.pits = L.pits;
       this.props = L.props.map(([k, x], i) => ({ k, x, y: OM.GROUND, id: i, dead: false, hurt: 0 }));
       this.picks = L.pick.map(([k, x, y], i) => ({ k, x, y: y || OM.GROUND, fix: !!y, vy: 0, id: i, t: i * 13 })); this.pkid = 100;

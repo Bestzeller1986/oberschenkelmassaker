@@ -1,7 +1,7 @@
 /* Steuerbarer Kämpfer: übersetzt Eingabebits in Bewegung, Kombos und Spezialattacken.
  * Wird von Matze im Story-Modus und von beiden Seiten im Duell benutzt. */
 (function (OM) {
-  const I = OM.IN = { L: 1, R: 2, U: 4, D: 8, JUMP: 16, PUNCH: 32, KICK: 64, SPEC: 128, DODGE: 256, SPRINT: 512 };
+  const I = OM.IN = { L: 1, R: 2, U: 4, D: 8, JUMP: 16, PUNCH: 32, KICK: 64, SPEC: 128, DODGE: 256, SPRINT: 512, EASY: 1024, AUTO: 2048, BIG: 4096, UPPER: 8192 };
   const BUF = 9;
   OM.Fighter = class extends OM.Actor {
     constructor(w, o) {
@@ -22,8 +22,9 @@
       this.score += Math.round((10 + dmg * 3) * (1 + Math.min(this.combo, 40) * .08));
     }
     pick(b, air, up, down) {
-      const cur = this.state === 'move' && OM.MOVES[this.move].next, S = this.sprinting || this.sprintT > 0;
+      const cur = this.state === 'move' && OM.MOVES[this.move].next; let S = this.sprinting || this.sprintT > 0;
       if (b === 's') {
+        if (this.inp & I.EASY) S = !this.kit && !up && !down && this.energy < OM.COST('thigh') && this.energy >= OM.COST('knee');   // wenig Energie: Kniehammer
         const id = air ? 'back' : S ? 'knee' : up ? 'rage' : down ? 'double' : 'thigh';
         const k = this.kit ? (air ? 'back' : up ? 'thigh' : down ? 'knee' : S ? 'rage' : this.kit) : id, c = OM.COST(k);
         if (this.energy >= c) return k;
@@ -97,7 +98,7 @@
       if (this.bJ > 0 && this.jump(inp)) { /* gesprungen */ }
       if (this.tryAttack(inp)) { this.sprinting = false; this.physics(); return; }
       if (block && this.state !== 'jump' && this.ground) {
-        this.sprinting = false; this.vx *= .6; if (lr) this.dir = lr; this.set('block', 'block', true); this.physics(); return;
+        this.sprinting = false; this.vx *= .6; if (lr) this.dir = lr; const was = this.state; this.set('block', 'block', true); if (inp & I.AUTO && was !== 'block') this.st = 9; /* Kontern nur mit Absicht */ this.physics(); return;
       }
       if (this.state === 'block') this.set('free', 'idle');
       // Sprint kostet Puste. Leer = Pause.
