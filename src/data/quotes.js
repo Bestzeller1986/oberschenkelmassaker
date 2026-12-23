@@ -12,6 +12,11 @@
     michaRuf: ['Ihr stellt euch ja an wie der Micha!'], michaRuf1: ['Du stellst dich ja an wie der Micha!'],
     micha: ['Der Micha konnte fünf Tage nicht laufen!', 'Fünf Tage Sportverbot. Frag den Micha!', 'Hahaha! Genau so hat der Micha auch geguckt!'],
     michaSpaet: ['Fünf Tage kein Missionar! Frag den Micha!', 'Beim Micha musste danach die Chefin nach oben!'], // selten
+    // Matze zu Micha persönlich
+    michaDu: ['Na Micha, wieder fünf Tage Pause?', 'Hahaha! Genau so hast du letztes Mal auch geguckt!', 'Oben Schrank, unten Aua!', 'Micha! Du stellst dich ja an wie der Micha!'], michaDuSpaet: ['Fünf Tage kein Missionar, Micha!', 'Sag der Chefin, sie muss wieder nach oben!'],
+    // Micha selbst
+    breit: ['Ich muss schräg durch die Tür, wegen meiner Schultern!', 'Platz da, hier kommt mein Kreuz!'], pump: ['Krass, wie breit ich geworden bin!', 'Schau dir meinen Bizeps an!', 'Dreimal die Woche pumpen, Bruder!', 'Ich muss schräg durch die Tür, wegen meiner Schultern!'],
+    schenkel: ['Nicht schon wieder der Oberschenkel, Matze!', 'Aua! Matze! Ich hab morgen Training!', 'Das sind wieder fünf Tage, Matze!'], schenkelX: ['Nicht schon wieder der Oberschenkel!', 'Aua! Ich hab morgen Training!', 'Und morgen ist Beintag!'],
     rage: ['ICH! BIN! NICHT! ALT!', 'Rente? Mit 46? NIEMALS!', 'Doppelter Espresso, doppelter Ärger!'],
     knee: ['Knie an Großhirn!', 'Das Knie hat noch Garantie!', 'Orthopäden hassen diesen Trick!'],
     double: ['Doppelt hält besser!', 'Links! Rechts! Rundherum!', 'Zwei Beine, zwei Meinungen!'],
@@ -33,6 +38,12 @@
     baron: ['Mein Bordstein! MEIN BORDSTEIN!'], toni: ['Dich sortier ich in den Restmüll!'], siggi: ['Deckung hoch, Matthias!'], arthrose: ['Der Nächste, bitte!'], quad1: ['Niemand schlägt meine Quadrizepse.'], quad2: ['Du hast meinen Anzug ruiniert!'], quad3: ['JETZT WIRD GESTAMPFT!'],
     duelwin: ['Mit 46 fängt der Spaß erst an!', 'War das alles?', 'Der Nächste, bitte!', 'Kühlpacks gibt\'s an der Theke.', 'Fünf Tage Sportverbot. Frag den Micha!']
   };
+  // Wortwechsel vor Matze gegen Micha: [Matze oder Micha, Text]
+  OM.TALK = [
+    [['micha', 'Krass, wie breit ich geworden bin! Schau dir meinen Bizeps an!'], ['matze', 'Schön. Und was macht der Oberschenkel?']],
+    [['matze', 'Micha! Na, kannst du wieder laufen?'], ['micha', 'Dreimal die Woche pumpen, Bruder! Heute bist DU dran!']],
+    [['micha', 'Ich musste schräg durch die Tür, wegen meiner Schultern!'], ['matze', 'Raus trägt man dich dann quer. Hahaha!']]
+  ];
   // Dialoge vor den Bosskämpfen: [Sprecher, Text]
   OM.DIALOG = {
     baron: [['b', 'Stehen bleiben! Dieser Gehweg gehört jetzt mir. Inklusive Bordstein.'], ['m', 'Junge, ich hab schon auf diesen Gehweg geblutet, da warst du noch Quark im Schaufenster.'], ['b', 'Und was willst du machen, Opa?'], ['m', 'Einmal Oberschenkel. Zum Mitnehmen.']],

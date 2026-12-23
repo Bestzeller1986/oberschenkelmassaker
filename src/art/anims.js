@@ -93,6 +93,14 @@
   def('back', [[5, 1, P({ rot: 30, abs: 40, nk: 60, fk: 60 })], [4, 1, DIVE, 'h'], [30, 1, P({ rot: 88 }, DIVE), 'h']]);
   def('backland', [[4, 1, P({}, FLAT), 'h'], [26, 2, P({ f: 'hurt', head: -30 }, FLAT)], [12, 3, P({ lean: 60, nt: 60, nk: 120, ft: 20, fk: 100, na: 40, ne: 0, fa: 40, fe: 0, f: 'hurt' })], [24, 2, P({ lean: 42, head: 18, nt: -8, nk: 20, ft: 26, fk: 24, na: -56, ne: 82, fa: 26, fe: 8, f: 'tired' })], [8, 2, P({})]], { from: FLAT });
 
+  // Micha: Bizeps zeigen, das getretene Bein schonen, schräg durch die Tür
+  const FLEX = P({ lean: -4, head: -4, nt: -14, nk: 6, ft: 18, fk: 14, tw: .15, na: -92, ne: -92, fa: 92, fe: 96, f: 'smile' }), LAT = P({ lean: 2, head: -4, nt: -14, nk: 6, ft: 26, fk: 34, tw: .1, na: -34, ne: 44, fa: 48, fe: 34, f: 'smile' });
+  def('mIdle', [[14, 2, P({ ne: -108, fe: 112, y: 1 }, FLEX)], [12, 2, FLEX], [14, 2, P({ ne: -110, fe: 114, y: 1 }, FLEX)], [16, 3, LAT], [22, 2, P({ lean: 5, na: -30, fa: 44 }, LAT)], [22, 2, LAT], [16, 3, FLEX]], { loop: 1 });
+  cyc('mWalk', 8, 46, a => P({ lean: 6 + 9 * max(0, sin(a)), head: -4 - 5 * max(0, sin(a)), nt: 24 * sin(a), nk: 5 + 12 * max(0, cos(a)), ft: -24 * sin(a), fk: 14 + 44 * max(0, -cos(a)), tw: -.2 * sin(a), na: -30 + 8 * sin(a), ne: 46, fa: 46 - 8 * sin(a), fe: 40, f: sin(a) > .5 ? 'hurt' : 'smile' }));
+  def('mWin', [[10, 3, LAT], [12, 3, FLEX], ...[0, 1, 2].flatMap(() => [[8, 2, P({ ne: -114, fe: 116, y: 2, f: 'shout' }, FLEX)], [10, 2, FLEX]]), [40, 1, P({ ne: -112, fe: 114 }, FLEX)]]);
+  const DOOR = P({ lean: 40, head: -22, tw: 1.3, hip: .8, x: 12, nt: -44, nk: 10, ft: 52, fk: 46, na: 26, ne: 128, fa: -30, fe: 70, f: 'shout' });
+  def('breit', [[8, 3, FLEX], [8, 2, P({ ne: -114, fe: 116, y: 2, f: 'shout' }, FLEX)], [7, 2, P({ lean: 22, tw: -.6, x: -8, nt: 4, nk: 60, ft: 50, fk: 74, na: -40, ne: 90, fa: 60, fe: 90 })], [6, 2, DOOR, 'h'], [8, 2, P({ nt: -20, nk: 40, ft: 34, fk: 30 }, DOOR), 'h'], [6, 1, DOOR, 'h'], [16, 3, P({})]]);
+
   // ---------- Treffer ----------
   def('hurtHi', [[3, 1, P({ lean: -20, head: -26, na: 60, ne: 30, fa: 76, fe: 20, nt: -30, ft: 26, nk: 14, x: -3, f: 'hurt' })], [9, 1, P({ lean: -16, head: -18, na: 50, ne: 40, fa: 66, fe: 30, nt: -30, nk: 16, ft: 28, x: -3, f: 'hurt' })], [6, 2, P({ f: 'hurt' })]]);
   def('hurtMid', [[3, 1, P({ lean: 40, head: 16, na: 40, ne: 60, fa: 46, fe: 56, nk: 40, fk: 44, ft: 46, x: -7, f: 'hurt' })], [9, 1, P({ lean: 36, head: 12, na: 30, ne: 70, fa: 40, fe: 60, nk: 36, fk: 40, ft: 44, x: -6, f: 'hurt' })], [6, 2, P({ f: 'hurt' })]]);

@@ -130,6 +130,18 @@
     pants: { type: 'long', ramp: r('#d8d2c4'), wide: 1 }, belt: BLACK, buckle: GOLD, shoe: r('#7a3aa8'), sole: WHITE,
     headFn: h => { skull(h, { jaw: 4 }); h.new(true); h.e(HAIR.black, -2, -7, 8.8, 5.6, { r: -6 }); h.e(HAIR.black, 3, -10, 4.6, 2.8, { r: -14 }); h.e(HAIR.black, -7, -1, 3, 5, {}); h.new(true); face(h, {}); h.poly(BLACK, [[-1, -2.8], [8.4, -3], [7.8, 1], [5, 1], [4.2, -.8], [3.2, 1], [0, 1]], { tone: 0 }); h.c(r('#e05ab0'), .6, -1.6, 2.2, -1.2, .6, .6, { tone: 4 }); h.c(r('#e05ab0'), 5.6, -1.8, 7, -1.4, .6, .6, { tone: 4 }); h.c(BLACK, -1, -2, -4, -1, .5, .5, { tone: 0 }); } };
 
+  /* ---------- Micha: dreimal die Woche im Studio, passt nur noch schräg durch die Tür ---------- */
+  L.micha = { skin: r('#d6935f'), scale: 1.16, swap: { idle: 'mIdle', walk: 'mWalk', win: 'mWin', taunt: 'mWin' },
+    build: { thigh: 21, shin: 21, torso: 29, ua: 14.5, fa: 13.5, rTh: [9, 6.6], rSh: [6, 3.8], rUa: [8.6, 6.4], rFa: [6.6, 4.2], chest: 17, waist: 8.4, shW: 15.5, fist: 5.4, head: 1.04, neck: 2 },
+    top: { type: 'bare', paint: ({ line, b, ell, at }) => { const S = r('#d6935f'), x = b.waist * .35;   // Sixpack
+      for (let i = 0; i < 3; i++) for (const q of [-1, 1]) ell(S, at(x + q * 2.7, b.torso - 14.4 - i * 4.1), 2.3, 1.7, 0, { tone: 4 });
+      line(S, x, b.torso - 12, x, 4, 0); for (const v of [12.4, 16.5, 20.6]) line(S, x - 4.6, b.torso - v, x + 4.8, b.torso - v, 0); line(S, -6.4, b.torso - 13, -4, 7, 1); } },
+    pants: { type: 'shorts', ramp: r('#27304e'), trim: GOLD, len: .46 }, belt: GOLD, shoe: WHITE, sole: GOLD, lace: BLACK, wrist: WHITE, bruise: r('#7a4aa8'),
+    headFn: h => { const H = r('#ecc45a'), D = r('#c2923c'); skull(h, { jaw: 6 }); h.c(h.skin, 2.4, 7.4, 5.6, 7.2, 2.2, 2, {}); h.new(true); h.e(D, -5.6, -1.4, 3.1, 5.2, {}); h.c(D, -4, 1.6, -2.8, 4.4, 1.1, .7, {});
+      h.poly(H, [[-9.4, -3], [-9.6, -8.6], [-6, -12], [-.4, -14], [5.2, -15], [9, -13.6], [10, -10.6], [8.4, -7.6], [6.6, -5.8], [0, -6.4]], { a: 3.6, b: 2 });
+      for (const [u, v, x, y, t] of [[7.4, -8.4, 4.4, -13.4, 4], [4.4, -7.8, .6, -12.6, 1], [1, -7.4, -3.4, -11.6, 4], [-2.4, -7, -6.8, -9.6, 1], [-5, -5.4, -8.6, -6.4, 4]]) h.c(t > 2 ? H : D, u, v, x, y, .7, .35, { tone: t > 2 ? 4 : 2 });
+      h.new(true); h.face = h.p.f === 'grim' || !h.p.f || h.p.f === 'smile' ? 'grin' : h.p.f; face(h, { brow: D, browW: 1.2, mouthY: 5.8 }); if (h.face === 'grin') h.e(WHITE, 6.6, 4.9, .7, .7, { tone: 4 }); } };
+
   /* ---------- Bosse ---------- */
   L.baron = { skin: SK.pale, scale: 1.3, build: { torso: 28, ua: 15, fa: 14, rTh: [8.6, 6.6], rSh: [5.6, 4], rUa: [7.4, 6], rFa: [6, 4.4], chest: 15, waist: 12, belly: 9, shW: 11.5, fist: 6.2, head: 1 }, top: { type: 'jacket', ramp: r('#5a2a34'), sleeve: 1, paint: ({ line, b, R, T, at, ell, s }) => { R.poly(WHITE, [at(1, b.torso), at(12, b.torso - 1), at(9, 5), at(5, 5)].map(T), { a: 4, b: 2, inside: true }); for (let i = 0; i < 7; i++) ell(GOLD, at(1 + i * 1.7, b.torso - 3 - Math.sin(i / 6 * Math.PI) * 7), 1.5, 1.4, 0, { tone: i % 2 ? 4 : 3 }); ell(GOLD, at(6.4, b.torso - 12.5), 3, 3, 0, {}); } },
     pants: { type: 'long', ramp: r('#30303c') }, belt: BLACK, buckle: GOLD, shoe: r('#8a4a2a'), sole: BLACK,

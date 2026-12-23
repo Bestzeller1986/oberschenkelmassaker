@@ -4,6 +4,7 @@
   // Jeder Duell-Kämpfer hat eine eigene Hauptattacke (kit) auf der Spezialtaste.
   OM.ROSTER = [
     { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschläger', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
+    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schräg durch die Tür', hp: 96, spd: .9, pow: .95, weight: 1.35, info: 'Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
     { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
     { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
     { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 110, spd: 0.8, pow: 1.04, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },
@@ -18,7 +19,7 @@
     { id: 'arthrose', name: 'DR. ARTHROSE', look: 'arthrose', kit: 'stab', sp: 'Spritztour', hp: 98, spd: 1.08, pow: .94, weight: .95, lock: 4, info: 'Die Praxis ist eröffnet. Freischalten: Level 4.' },
     { id: 'quad', name: 'QUADFATHER', look: 'quad2', kit: 'eThigh', sp: 'Quadrizeps-Quittung', hp: 96, spd: .9, pow: .87, weight: 1.4, lock: 5, info: 'Ein Angebot, das du nicht ablehnen kannst. Freischalten: Level 5.' }
   ];
-  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38 };
+  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 36 };
   OM.STAGES = [['strasse', 'Ludwigsburger Straße'], ['hinterhof', 'Hinterhof'], ['studio', 'Kickbox-Studio'], ['nacht', 'Regennacht'], ['finale', 'Dachterrasse']];
 
   const SKIP = new Set(['w', 'def', 'look0']);
@@ -30,6 +31,7 @@
       this.rounds = o.rounds || 2; this.wins = [0, 0]; this.round = 1; this.limit = 60; this.phase = 'intro'; this.pt = 0; this.winner = -1; this.done = false;
       const mk = (r, i) => new OM.Fighter(this, { id: i + 1, look: r.look, kind: r.id, kit: r.kit, hp: Math.round(r.hp * 1.9), spd: r.spd, pow: r.pow * .86, weight: r.weight, x: i ? 500 : 260, dir: i ? -1 : 1, team: i });
       this.defs = [a, b]; this.fighters = [mk(a, 0), mk(b, 1)]; this.time = this.limit * 60; this.stats = [0, 0];
+      this.talk = a.id !== b.id && [a.id, b.id].every(k => k === 'matze' || k === 'micha');   // die zwei kennen sich: Wortwechsel vor Runde 1
     }
     foesOf(a) { return [this.fighters[a.team ? 0 : 1]]; }
     tickProjsFor() { }
@@ -51,7 +53,7 @@
       if (this.phase === 'fight' && this.held()) { F.forEach((f, i) => f.listen(inp[i])); return; }
       if (this.phase !== 'fight') { this.t++; if (this.slow > 0) { this.slow--; if (this.slow % 3) return; } if (this.stop > 0) { this.stop--; return; } }
       this.pt++;
-      if (this.phase === 'intro') { if (this.pt === 1) this.emit('round', { n: this.round, last: this.wins[0] === this.rounds - 1 && this.wins[1] === this.rounds - 1 }); F.forEach(f => { f.at++; f.play('idle', true); }); if (this.pt >= 110) { this.phase = 'fight'; this.emit('fight', {}); } return; }
+      if (this.phase === 'intro') { const pre = this.talk && this.round === 1 ? 260 : 0; if (pre && (this.pt === 8 || this.pt === 135)) this.emit('talk', { i: this.pt > 8 ? 1 : 0 }); if (this.pt === pre + 1) this.emit('round', { n: this.round, last: this.wins[0] === this.rounds - 1 && this.wins[1] === this.rounds - 1 }); F.forEach(f => { f.at++; f.play('idle', true); }); if (this.pt >= pre + 110) { this.phase = 'fight'; this.emit('fight', {}); } return; }
       const live = this.phase === 'fight';
       F.forEach((f, i) => { if (f.state === 'win') { f.at++; return; } f.tick(live ? inp[i] : 0); });
       // Kämpfer schieben sich auseinander und schauen sich an

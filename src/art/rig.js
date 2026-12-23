@@ -107,7 +107,7 @@
         if (pants.stripe) cap(pants.stripe, hip, knee, 1, .9, { tone: near ? 4 : 2 });
         if (pants.patch && near) ell(pants.patch, mix(hip, knee, .95), 3, 3.4, ang, { bias });
       }
-      if (look.bruise) ell(look.bruise, mix(hip, knee, .72), 3.4, 2.6, ang, { tone: 2 });
+      if (look.bruise && near) ell(look.bruise, mix(hip, knee, .72), 3.4, 2.6, ang, { tone: 2 });
     };
     const arm = (sh, el, wr, bias, near) => {
       R.group();

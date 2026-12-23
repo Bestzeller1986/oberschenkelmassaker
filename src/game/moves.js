@@ -39,6 +39,7 @@
     eThigh: { anim: 'thigh', rate: .72, special: 1, armor: 1, box: [-6, 92, 4, 80], cine: 0, hits: [H(30, 9, 7, 'Low', { stop: 14, sfx: 'thigh', shake: 11, label: 'QUADRIZEPS-QUITTUNG!' })], vel: [[26, 34, 4]] },
     eDouble: { anim: 'double', rate: .85, box: [-8, 76, 4, 78], back: 1, hits: [H(9, .6, 0, 'Low', { sfx: 'slap' }), H(9, .6, 0, 'Low', { sfx: 'slap' }), H(14, 6, 5, 'Mid', { stop: 8, sfx: 'heavy', shake: 5 })], vel: [[9, 16, 2.6], [24, 30, 2.6]] },
     eDash: { anim: 'dashkick', rate: .8, box: [0, 78, 14, 62], vel: [[6, 30, 5.6]], hits: [H(13, 5, 4.4, 'Mid', { stop: 7, sfx: 'kick', shake: 4 })] },
+    breit: { name: 'Schräg durch die Tür', special: 1, armor: 1, box: [-6, 66, 8, 104], vel: [[23, 38, 7]], hits: [H(27, 9.5, 6.4, 'Mid', { stop: 13, slow: 18, sfx: 'heavy', shake: 10, breaker: 1, label: 'SCHRÄG DURCH DIE TÜR!', big: 1 })] },
     sumBin: { anim: 'taunt', total: 50, active: [], box: [0, 0, 0, 0], hits: [], summon: 1 }
   };
   for (const [k, m] of Object.entries(OM.MOVES)) {
