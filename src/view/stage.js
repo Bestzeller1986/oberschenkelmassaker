@@ -125,7 +125,7 @@
       const c = this.s.cameras.main, z = this.zoom + this.near, q = Math.min(1, this.zoom * 2.4), sh = this.shake; let X = this.cx + (this.zx - this.cx) * q, Y = 180; if (this.near > .001) Y = 360 - 180 / (1 + z); Y += (this.zy - Y) * q; const hw = vw / 2 / (1 + z), hh = 180 / (1 + z); X = OM.clamp(X, this.cx - vw / 2 + hw, this.cx + vw / 2 - hw); Y = OM.clamp(Y, hh, 360 - hh);
       c.setZoom(Z * (1 + z)); c.centerOn(X + (Math.random() - .5) * sh, Y + (Math.random() - .5) * sh * .8); if ((this.shake *= .86) < .3) this.shake = 0;
       const L = this.L = this.cx - vw / 2 - 6, W = vw + 12;
-      this.sky.setPosition(L, 0).setDisplaySize(Math.max(W, 808), 360); [[this.far, .2, 1200], [this.mid, .5, 1400], [this.front, 1.35, 1600]].forEach(([im, f, w]) => { const o = -(((L * f) % w) + w) % w; im[0].x = Math.round((L + o) * 2) / 2; im[1].x = im[0].x + w; });
+      this.sky.setPosition(L, 0).setDisplaySize(Math.max(W, OM.MAX_W + 8), 360); [[this.far, .2, 1200], [this.mid, .5, 1400], [this.front, 1.35, 1600]].forEach(([im, f, w]) => { const o = -(((L * f) % w) + w) % w; im[0].x = Math.round((L + o) * 2) / 2; im[1].x = im[0].x + w; });
       for (const r of [this.haze, this.flash, this.darkR]) r.setPosition(L, -4).setSize(W, 370); this.vig.setPosition(L, -4).setDisplaySize(W, 368);
     }
     actor(a) {

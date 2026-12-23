@@ -9,7 +9,7 @@
     const vw = OM.viewW = 2 * Math.round(OM.clamp(OM.H * w / h, OM.MIN_W, OM.MAX_W) / 2), k = Math.min(w / vw, h / OM.H), cw = vw * k, ch = OM.H * k; if (!P) top = (H - ch) / 2;
     OM.sidePad = !P && play && (matchMedia('(pointer: coarse)').matches || OM.Input && OM.Input.isTouch) && !document.body.classList.contains('duo') ? 110 : 0;
     el.style.cssText = `left:${(W + (P ? 0 : sl - sr) - cw) / 2}px;top:${top}px;width:${cw}px;height:${ch}px`; root.style.setProperty('--gb', (top + ch) + 'px'); root.style.setProperty('--gt', top + 'px');
-    if (game) { game.scale.resize(vw * OM.ZOOM, OM.H * OM.ZOOM); game.canvas.style.width = '100%'; game.canvas.style.height = '100%'; }
+    if (game && game.isBooted && game.renderer) { game.scale.resize(vw * OM.ZOOM, OM.H * OM.ZOOM); game.canvas.style.width = '100%'; game.canvas.style.height = '100%'; }
   }
   OM.resize = size; size();
   class Boot extends Phaser.Scene { constructor() { super('Boot'); } create() { OM.Flow.boot().catch(e => { console.error(e); OM.UI.fatal(e); }); } }

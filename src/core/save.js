@@ -1,7 +1,7 @@
 /* Spielstand im Browser (localStorage). Fehlt der Speicher, läuft das Spiel ohne ihn weiter. */
 (function (OM) {
   const KEY = 'oberschenkelmassaker';
-  const DEF = () => ({ v: 1, name: '', open: 0, best: {}, knees: {}, scores: [], own: ['matze'], look: 'matze', diff: 1, music: .6, sfx: .8, shake: true, speech: true, ctrl: 'easy', ctrlT: 'pro', keysE: null, keys: null, keys2: null, touch: { size: 1, alpha: .75, swap: false }, stats: { thigh: 0, kills: 0, duels: 0, wins: 0 }, story: false, tip: false });
+  const DEF = () => ({ v: 1, name: '', open: 0, best: {}, knees: {}, scores: [], own: ['matze'], look: 'matze', diff: 1, music: .6, sfx: .8, shake: true, speech: true, full: false, ctrl: 'easy', ctrlT: 'pro', keysE: null, keys: null, keys2: null, touch: { size: 1, alpha: .75, swap: false }, stats: { thigh: 0, kills: 0, duels: 0, wins: 0 }, story: false, tip: false });
   const S = OM.Save = { data: DEF() };
   S.load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v) { const b = DEF(); S.data = Object.assign(b, d); S.data.touch = Object.assign(DEF().touch, d.touch); S.data.stats = Object.assign(DEF().stats, d.stats); } } catch (e) { } if (new Date().getMonth() === 11) S.grant('matze_santa'); };
   S.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S.data)); } catch (e) { } };

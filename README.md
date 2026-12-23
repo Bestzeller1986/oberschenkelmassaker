@@ -36,7 +36,7 @@ Am PC reicht eine Taste je Aktion. Sprinten, Decken, Umdrehen und die Kombos mac
 | Oberschenkelschläger | L | V | rechts | Y |
 | Springen (auch doppelt) | Leertaste oder W | Pfeil hoch | | A |
 
-Extras, jeweils eine Taste: **I** Rentner-Rage, **U** Kinnhaken, **E** Rolle, **S** selbst blocken, **Esc** Pause.
+Extras, jeweils eine Taste: **I** Rentner-Rage, **U** Kinnhaken, **E** Rolle, **S** selbst blocken, **Esc** oder **P** Pause, **F** Vollbild.
 
 Auf Handy und iPad gibt es Stick und Knöpfe auf dem Bildschirm, wahlweise nur drei große Knöpfe.
 

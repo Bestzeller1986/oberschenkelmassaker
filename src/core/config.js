@@ -2,10 +2,10 @@
  * damit das Spiel auch per Doppelklick auf index.html (file://) startet. */
 (function (root) {
   const OM = root.OM = root.OM || {};
-  OM.VERSION = '1.1.1';
+  OM.VERSION = '1.2.0';
   OM.H = 360;             // sichtbare Höhe in Pixel-Art-Pixeln
   OM.MIN_W = 480;         // 4:3 (iPad)
-  OM.MAX_W = 800;         // sehr breite Handys
+  OM.MAX_W = 872;         // 21:9-Monitore und sehr breite Handys
   OM.ZOOM = 2;            // Canvas-Pixel je Pixel-Art-Pixel
   OM.TICK = 1000 / 60;    // feste Logik-Schrittweite
   OM.GROUND = 300;        // Bodenlinie in Weltkoordinaten
