@@ -10,7 +10,7 @@
       this.picks = L.pick.map(([k, x, y], i) => ({ k, x, y: y || OM.GROUND, fix: !!y, vy: 0, id: i, t: i * 13 })); this.pkid = 100;
       this.haz = (L.hazards || []).map((h, i) => Object.assign({ id: i, cool: {} }, h)); this.bolt = []; this.cars = [];
       this.waves = L.waves.map(w => Object.assign({ done: false }, w)); this.gags = L.gags.map(g => Object.assign({}, g));
-      const p = this.player = new OM.Fighter(this, { id: 1, look: o.look || 'matze', kind: 'matze', x: 120, dir: 1, team: 0 });
+      const p = this.player = new OM.Fighter(this, Object.assign({ id: 1, look: o.look || 'matze', kind: o.hero || 'matze', x: 120, dir: 1, team: 0 }, OM.HEROES[o.hero || 'matze'], { name: undefined }));
       p.score = o.score || 0; this.fighters = [p]; this.lives = o.lives === undefined ? 3 : o.lives; this.safeX = 120; this.time = 0; this.hitsTaken = 0; this.knees = 0; this.kills = 0;
       this.lock = null; this.boss = null; this.cut = null; this.over = ''; this.check = 0; this.wave = null;
       if (o.check) { p.x = o.check; this.safeX = o.check; this.check = o.check; for (const w of this.waves) if (w.x < o.check - 10) w.done = true; this.gags = this.gags.filter(g => g.x > o.check); this.picks = this.picks.filter(q => q.x > o.check - 200); }

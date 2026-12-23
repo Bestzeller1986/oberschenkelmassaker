@@ -17,6 +17,10 @@
     // Micha selbst
     breit: ['Ich muss schräg durch die Tür, wegen meiner Schultern!', 'Platz da, hier kommt mein Kreuz!'], pump: ['Krass, wie breit ich geworden bin!', 'Schau dir meinen Bizeps an!', 'Dreimal die Woche pumpen, Bruder!', 'Ich muss schräg durch die Tür, wegen meiner Schultern!'],
     schenkel: ['Nicht schon wieder der Oberschenkel, Matze!', 'Aua! Matze! Ich hab morgen Training!', 'Das sind wieder fünf Tage, Matze!'], schenkelX: ['Nicht schon wieder der Oberschenkel!', 'Aua! Ich hab morgen Training!', 'Und morgen ist Beintag!'],
+    'micha:start1': ['Ich bin breiter als der Gehweg!', 'Matze hat heute frei. Ich mach das.'], 'micha:start2': ['Passt mein Kreuz überhaupt in den Hinterhof?'], 'micha:start3': ['Mein Wohnzimmer! Wer hat meine Hantel?'], 'micha:start4': ['Nachts wächst der Muskel.', 'Es regnet. Gut, dass ich kein Shirt hab.'], 'micha:start5': ['Fünf Stockwerke? Und morgen ist Beintag!'],
+    'micha:hit': ['Schau dir meinen Bizeps an!', 'Das war nur der Aufwärmsatz!', 'Noch eine Wiederholung?', 'Dreimal die Woche, Bruder!'], 'micha:thigh': ['Den hab ich vom Matze!', 'Jetzt weißt du, wie sich das anfühlt!'], 'micha:rage': ['ICH! BIN! BREIT!', 'Booster kickt!'], 'micha:knee': ['Den hab ich vom Matze!'],
+    'micha:back': ['Autsch. Falsch abgelegt.', 'Das war kein sauberer Satz.'], 'micha:ache': ['Kurz Satzpause!', 'Uff. Wo ist mein Shake?'], 'micha:sprint': ['Cardio! Mein größter Feind!', 'Ich pumpe, ich laufe nicht!'], 'micha:fall': ['Zu breit für das Loch. Eigentlich.', 'Das war Absicht. Fast.'], 'micha:hexe': ['Muskelkater! Überall!'],
+    'micha:win': ['Krass, wie breit ich geworden bin!', 'Und jetzt ein Eiweißshake!', 'Schau dir meinen Bizeps an!'], 'micha:idle': ['Dreimal die Woche pumpen, Bruder!', 'Pause. Der Muskel wächst in der Ruhe.', 'Ich muss schräg durch die Tür, wegen meiner Schultern!'], 'micha:low': ['Ich humpel nicht. Ich hab Style.', 'Zieht ein bisschen im Oberschenkel.'], 'micha:revive': ['Noch eine Wiederholung!', 'Unkraut vergeht nicht. Kreuz auch nicht.'], 'micha:pitkill': ['Und tschüss!', 'Zu schmal zum Festhalten!'],
     rage: ['ICH! BIN! NICHT! ALT!', 'Rente? Mit 46? NIEMALS!', 'Doppelter Espresso, doppelter Ärger!'],
     knee: ['Knie an Großhirn!', 'Das Knie hat noch Garantie!', 'Orthopäden hassen diesen Trick!'],
     double: ['Doppelt hält besser!', 'Links! Rechts! Rundherum!', 'Zwei Beine, zwei Meinungen!'],
@@ -59,5 +63,6 @@
     { look: 'matze', pose: ['win', 8], theme: 'finale', t: 'Matze zog die Handschuhe an. Und die Kniebandage. Zwei Beine. Keine Gnade.' }
   ];
   OM.WORDS = ['ZACK!', 'BÄM!', 'WUMMS!', 'KLATSCH!', 'PATSCH!', 'KRACH!', 'BOING!', 'AUTSCH!', 'KNACKS!'];
-  OM.quote = (() => { const last = {}; return k => { const a = Q[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length); if (a.length > 1 && i === last[k]) i = (i + 1) % a.length; last[k] = i; return a[i]; }; })();
+  /** Zufälliger Spruch zu einem Anlass; hat die Figur eigene Sprüche dafür, gelten die. */
+  OM.quote = (() => { const last = {}; return (k, who) => { if (who && Q[who + ':' + k]) k = who + ':' + k; const a = Q[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length); if (a.length > 1 && i === last[k]) i = (i + 1) % a.length; last[k] = i; return a[i]; }; })();
 })(globalThis.OM);

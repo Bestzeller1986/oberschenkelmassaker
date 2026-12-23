@@ -46,10 +46,10 @@
     /** Matze macht mit Wahrscheinlichkeit p nach `wait` Bildern einen Micha-Spruch und lacht sich mit `ha` kaputt. Nur Bild und Ton, die Spiellogik merkt nichts davon. */
     joke(a, p, wait, ha = .35) { if (!a || !a.look.startsWith('matze') || this.gag || this.t < (this.gagT || 0) || Math.random() > p) return; this.gag = { a, t: this.t + wait, ha: Math.random() < ha, rare: a.move === 'thigh' && Math.random() < .16 }; }
     /** Micha, frisch am Oberschenkel getroffen. */
-    aua() { return OM.quote(this.w.fighters.some(f => f.kind === 'matze') ? 'schenkel' : 'schenkelX'); }
+    aua() { return OM.quote(!this.w.L && this.w.fighters.some(f => f.kind === 'matze') ? 'schenkel' : 'schenkelX'); }
     jokes() {
       // Micha zeigt im Stehen gern den Bizeps und redet darüber
-      const m = this.t % 60 === 0 && !this.w.L && this.w.phase === 'fight' && this.w.fighters.find(f => f.kind === 'micha' && f.anim === 'idle' && f.at > 24); if (m && this.t > (this.pumpT || 0) && Math.random() < .5) { this.pumpT = this.t + 600; this.say(m, OM.quote('pump')); }
+      const m = this.t % 60 === 0 && (this.w.L ? !this.w.cut && !this.w.over : this.w.phase === 'fight') && this.w.fighters.find(f => f.kind === 'micha' && f.anim === 'idle' && f.at > 24); if (m && this.t > (this.pumpT || 0) && Math.random() < .5) { this.pumpT = this.t + 600; this.say(m, OM.quote('pump')); }
       const g = this.gag; if (!g || this.t < g.t) return; const a = g.a; if (a.dead || a.state !== 'free') { if (a.dead || this.t > g.t + 90) this.gag = null; return; }
       this.gag = null; this.gagT = this.t + 420; this.say(a, OM.quote(this.w.fighters.some(f => f.kind === 'micha') ? g.rare ? 'michaDuSpaet' : 'michaDu' : g.rare ? 'michaSpaet' : Math.random() < .55 ? this.w.L ? 'michaRuf' : 'michaRuf1' : 'micha'));
       if (g.ha) { this.snd('laugh', a.x, { vary: .06 }); const v = this.views.get(a.id); if (v) v.laugh = 105; }
@@ -61,7 +61,7 @@
       switch (e.type) {
         case 'swing': { const m = OM.MOVES[e.m]; this.snd(m.special ? 'swing2' : 'swing', a.x, { vol: a.team ? .5 : .8 }); if (a.team === 0 && Math.random() < .25) this.snd(OM.pick(['ha', 'hu']), a.x, { vol: .45, rate: a.look.startsWith('matze') ? .95 : 1.15 }); break; }
         case 'special': this.snd('special', a.x); if (e.m === 'thigh' || e.m === 'eThigh') { this.snd('windup', a.x, { at: .1 }); this.snd('hai', a.x, { at: .28, rate: a.team ? .75 : .95 }); } if (e.m === 'rage') { this.snd('ragestart', a.x); this.snd('roar', a.x); this.addShake(5); } if (e.m === 'back') this.snd('hai', a.x, { rate: 1.2 });
-          this.ring(a.x, a.y - 44, .8, e.m === 'rage' ? 0xff4a2a : 0xffd84a); if (!e.quiet && Math.random() < .55 && e.m !== 'backland' && OM.QUOTES[e.m] && (a.look.startsWith('matze') || e.m === 'breit')) this.say(a, OM.quote(e.m)); break;
+          this.ring(a.x, a.y - 44, .8, e.m === 'rage' ? 0xff4a2a : 0xffd84a); if (!e.quiet && Math.random() < .55 && e.m !== 'backland' && OM.QUOTES[e.m] && (OM.HEROES[a.kind] || e.m === 'breit')) this.say(a, OM.quote(e.m, a.kind)); break;
         case 'cine': this.zoomTo(a.x + a.dir * 34, a.y - 56, .5, 34); this.dark = 1; this.speed = 26; OM.Audio.duck(.35, .5); break;
         case 'hit': this.hit(e); break;
         case 'block': this.snd('block', a.x); this.burst(a.x + a.dir * 18, top, 'burst3', .7); this.spray(4, 'px', a.x + a.dir * 18, top, { c: [0xffffff, 0x9ad8ff], v: 3 }); break;
@@ -103,7 +103,7 @@
         case 'finisher': this.snd('bell', a.x); this.addShake(8); break;
         case 'bossdead': case 'ko': if (e.type === 'ko' && e.time) { this.snd('bell', this.cx); break; } this.snd('ko', this.cx); this.addShake(14); this.flashA = 1; this.dark = 1; this.speed = 50; OM.Audio.duck(.1, 1.2); if (a) { this.zoomTo(a.x, a.y - 60, .45, 80); this.snd('ko0', a.x, { at: .3, rate: .7 }); } break;
         case 'revive': this.snd('ragestart', a.x); this.ring(a.x, a.y - 40, 2, 0xffd84a); this.say(a, OM.quote('revive')); break;
-        case 'say': { const p = { ache: 1, sprint: 1, back: .9, win: 1, call: 1, pitkill: 1, duelwin: 1 }[e.k]; if (e.force || Math.random() < (p === undefined ? 1 : p)) this.say(a, OM.quote((e.k === 'win' || e.k === 'duelwin') && a.look.startsWith('matze') && Math.random() < .15 ? 'michaSpaet' : a.kind === 'micha' ? 'pump' : e.k), { force: e.force }); if (e.k === 'ache' || e.k === 'sprint') this.snd('groan', a.x, { vol: .7 }); break; }
+        case 'say': { const p = { ache: 1, sprint: 1, back: .9, win: 1, call: 1, pitkill: 1, duelwin: 1 }[e.k]; if (e.force || Math.random() < (p === undefined ? 1 : p)) this.say(a, OM.quote((e.k === 'win' || e.k === 'duelwin') && a.look.startsWith('matze') && Math.random() < .15 ? 'michaSpaet' : a.kind === 'micha' && e.k === 'duelwin' ? 'pump' : e.k, a.kind), { force: e.force }); if (e.k === 'ache' || e.k === 'sprint') this.snd('groan', a.x, { vol: .7 }); break; }
       }
     }
     voice(a) { return { flitzer: 1.5, springer: 1.35, protz: .72, baron: .75, toni: .68, micha: .85, quad: .6, arthrose: 1.2, treter: 1.1, dodger: 1.15 }[a.kind] || 1; }
@@ -123,7 +123,7 @@
       else if (hit.word || dmg > 11) this.word(x + dir * 14, y - 30, OM.pick(OM.WORDS), 20 + Math.min(12, dmg * .5), pl ? '#ff8a7a' : OM.pick(['#ffe04a', '#ff9a3a', '#ffffff']));
       this.word(a.x + OM.rnd(-12, 12), a.y - a.h - 8, String(Math.max(1, Math.round(dmg))), 13, pl ? '#ff6a5a' : '#ffffff', { r: 0, vy: -1, life: 26 });
       if (a.kind === 'micha') { if (!die && hit.low && Math.random() < (hit.big ? .8 : .12)) this.say(a, this.aua()); } else if (a.look.startsWith('matze') === false && a.team === 1 && !die && Math.random() < .07) { this.say(a, OM.quote('ehurt')); this.joke(by, .3, 50); } if (by && by.move === 'thigh') this.joke(by, .45, 45, .75); else if (die) this.joke(by, .15, 20);
-      if (by && by.team === 0 && by.look.startsWith('matze') && die && !this.gag && Math.random() < .22) this.say(by, OM.quote('hit'));
+      if (by && by.team === 0 && OM.HEROES[by.kind] && die && !this.gag && Math.random() < .22) this.say(by, OM.quote('hit', by.kind));
       const v = this.views.get(a.id); if (v) v.flash = 4;
     }
 

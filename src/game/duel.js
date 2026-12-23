@@ -4,7 +4,7 @@
   // Jeder Duell-Kämpfer hat eine eigene Hauptattacke (kit) auf der Spezialtaste.
   OM.ROSTER = [
     { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschläger', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
-    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schräg durch die Tür', hp: 96, spd: .9, pow: .95, weight: 1.35, info: 'Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
+    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schräg durch die Tür', hp: 108, spd: .95, pow: 1.03, weight: 1.35, info: 'Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
     { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
     { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
     { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 110, spd: 0.8, pow: 1.04, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },
@@ -19,6 +19,8 @@
     { id: 'arthrose', name: 'DR. ARTHROSE', look: 'arthrose', kit: 'stab', sp: 'Spritztour', hp: 98, spd: 1.08, pow: .94, weight: .95, lock: 4, info: 'Die Praxis ist eröffnet. Freischalten: Level 4.' },
     { id: 'quad', name: 'QUADFATHER', look: 'quad2', kit: 'eThigh', sp: 'Quadrizeps-Quittung', hp: 96, spd: .9, pow: .87, weight: 1.4, lock: 5, info: 'Ein Angebot, das du nicht ablehnen kannst. Freischalten: Level 5.' }
   ];
+  /** Wer in der Story antreten kann. */
+  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: .97, pow: 1.08, weight: 1.25 } };
   OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 36 };
   OM.STAGES = [['strasse', 'Ludwigsburger Straße'], ['hinterhof', 'Hinterhof'], ['studio', 'Kickbox-Studio'], ['nacht', 'Regennacht'], ['finale', 'Dachterrasse']];
 

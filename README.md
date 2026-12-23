@@ -92,3 +92,7 @@ Highscores, Fortschritt, Kostüme und Einstellungen liegen nur im Browser des Ge
 
 Phaser (MIT), PeerJS (MIT), Schriften Bangers und Barlow Semi Condensed (SIL Open Font License 1.1).
 Die Lizenztexte liegen in `lib/licenses/`. Grafiken, Musik und Geräusche sind eigens für dieses Spiel erzeugt.
+
+## Neue Fassung veröffentlichen
+
+`node tools/version.js 1.5.0` trägt die Nummer überall ein, danach committen und auf `main` pushen.

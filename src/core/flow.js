@@ -12,7 +12,14 @@
   const once = async fn => { if (F.busy) return; F.busy = true; try { await fn(); } finally { F.busy = false; } };
   const sheet = (look, anims) => [anims.length, () => OM.makeSheet(sc(), look, anims)], track = id => [12, () => OM.Audio.load(id)], theme = (t, L, id) => [20, () => OM.makeTheme(sc(), t, L, id)];
 
+  /** Nach einem Update hält der Browser manche Dateien noch bis zu zehn Minuten fest. Gibt es eine neuere Fassung, einmal frisch laden. */
+  F.fresh = async function () {
+    if (!/^http/.test(location.protocol)) return false; const u = new URL(location.href);
+    try { const c = new AbortController(); setTimeout(() => c.abort(), 2500); const v = (await (await fetch('version.txt?' + Date.now(), { cache: 'no-store', signal: c.signal })).text()).trim(); if (/^\d+\.\d+\.\d+$/.test(v) && v !== OM.VERSION && u.searchParams.get('v') !== v) { u.searchParams.set('v', v); location.replace(u); return true; } } catch (e) { }
+    if (u.searchParams.has('v')) { u.searchParams.delete('v'); history.replaceState(null, '', u); } return false;
+  };
   F.boot = async function () {
+    if (await F.fresh()) return;
     await Promise.all(['24px Bangers', '12px "Barlow Semi Condensed"', 'bold 12px "Barlow Semi Condensed"'].map(f => document.fonts.load(f).catch(() => { })));
     await F.load([[8, () => OM.makeCommon(sc())], [30, () => OM.Audio.prepare()], ...F.titleSteps(), track('menu')], 'Matze dehnt sich noch kurz.');
     F.game.scene.start('Title'); OM.UI.show('start'); F.hash();
@@ -23,7 +30,7 @@
 
   // ---------- Story ----------
   F.story = (level, o = {}) => once(async () => {
-    await F.halt(); const L = OM.LEVELS[level], d = Object.assign({ level, diff: S().diff, look: S().look, lives: 3, score: 0 }, o), kinds = new Set();
+    await F.halt(); const L = OM.LEVELS[level], d = Object.assign({ level, diff: S().diff, lives: 3, score: 0 }, o), kinds = new Set(); d.hero = d.hero || S().hero; d.look = d.hero === 'micha' ? 'micha' : S().look;
     for (const w of L.waves) for (const g of w.g) for (const s of g.split(' ')) kinds.add(s.split(':')[0]); L.gags.forEach(g => kinds.add(g.t)); kinds.add(L.boss.t); const m = OM.ENEMIES[L.boss.t].minion; if (m) kinds.add(m);
     const need = [[d.look, OM.animsFor(d.look)]]; for (const k of kinds) { const e = OM.ENEMIES[k], an = OM.animsFor(k); for (const l of e.forms ? e.forms.map(f => f.look) : [e.look]) need.push([l, an]); }
     OM.dropSheets(sc(), need.map(n => n[0])); await F.load([...need.map(n => sheet(...n)), theme(L.theme, L, 'L' + level), track(L.music), track(L.boss.t === 'quad' ? 'quad' : 'boss'), track('win'), track('lose')]);

@@ -58,7 +58,7 @@
     finish() { this.ended = true; setTimeout(() => OM.Flow.levelDone(this.w, this.o), 500); }
     update(t, dt) {
       if (this.paused) return;
-      const inp = OM.Input.read(0), w = this.w; if (OM.Input.charge) OM.Input.charge(w.player.energy); const easy = OM.Input.easy(); step(this, dt, () => { w.tick(easy ? this.as.tick(inp, w, w.player) : inp); for (const e of w.drain()) this.ev(e); if (!inp && !w.cut) { if (++this.idle === 60 * 9) { this.st.say(w.player, OM.quote('idle')); this.idle = 0; } } else this.idle = 0; if (w.player.hp < 22 && !this.low) { this.low = 1; this.st.say(w.player, OM.quote('low')); } if (w.player.hp > 50) this.low = 0; });
+      const inp = OM.Input.read(0), w = this.w; if (OM.Input.charge) OM.Input.charge(w.player.energy); const easy = OM.Input.easy(); step(this, dt, () => { w.tick(easy ? this.as.tick(inp, w, w.player) : inp); for (const e of w.drain()) this.ev(e); if (!inp && !w.cut) { if (++this.idle === 60 * 9) { this.st.say(w.player, OM.quote('idle', w.player.kind)); this.idle = 0; } } else this.idle = 0; if (w.player.hp < 22 && !this.low) { this.low = 1; this.st.say(w.player, OM.quote('low', w.player.kind)); } if (w.player.hp > 50) this.low = 0; });
       if (this.title++ === 14) { this.hud.slam(w.L.name, { s: 38, y: 122, life: 130, r: -3 }); this.sub = 1; } if (this.title === 34) this.hud.slam(w.L.sub, { s: 17, y: 160, life: 110, r: 0, grad: 0, c: '#ffffff' });
       this.st.draw(); this.hud.g && this.hud.draw();
     }
