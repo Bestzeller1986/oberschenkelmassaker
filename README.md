@@ -1,6 +1,6 @@
 # OBERSCHENKELMASSAKER
 
-**45 Jahre. Zwei Beine. Keine Gnade.**
+**46 Jahre. Zwei Beine. Keine Gnade.**
 
 Ein 2D-Beat-'em-up für den Browser: Matze, Kickboxer, verteidigt die Ludwigsburger Straße 11.
 Fünf Level, fünf Bosse, neun Gegnertypen, Duelle im Stil klassischer Prügelspiele, auch online.

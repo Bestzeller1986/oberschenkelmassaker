@@ -4,7 +4,7 @@
   const btn = (a, t, o = {}) => `<button class="b ${o.c || ''}" data-a="${a}"${o.v !== undefined ? ` data-v="${o.v}"` : ''}${o.off ? ' disabled' : ''}${o.f ? ' data-f' : ''}><span>${t}</span></button>`;
   const page = (title, body, foot = btn('back', 'Zurück', { c: 'sm' }), c = '') => `<div class="page ${c}"><h2>${title}</h2><div class="body scroll">${body}</div><div class="foot">${foot}</div></div>`;
   const num = n => Math.round(n).toLocaleString('de-DE'), time = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, img = (s, c = '') => `<img class="${c}" src="${s}" alt="" draggable="false">`;
-  const logo = `<div class="logo" aria-label="Oberschenkelmassaker"><b data-t="OBERSCHENKEL">OBERSCHENKEL</b><b data-t="MASSAKER">MASSAKER</b><em>45 Jahre. Zwei Beine. Keine Gnade.</em></div>`;
+  const logo = `<div class="logo" aria-label="Oberschenkelmassaker"><b data-t="OBERSCHENKEL">OBERSCHENKEL</b><b data-t="MASSAKER">MASSAKER</b><em>46 Jahre. Zwei Beine. Keine Gnade.</em></div>`;
   const N = OM.Net, fighters = (sel, a) => `<div class="roster">${OM.ROSTER.map(r => { const off = r.lock && D().open < r.lock; return `<button class="ch ${sel === r.id ? 'on' : ''}" data-a="${a}" data-v="${r.id}" ${off ? 'disabled' : ''}>${img(OM.face(r.id === 'matze' ? D().look : r.look))}${off ? '<i>🔒</i>' : ''}</button>`; }).join('')}</div>`;
   const stat = (n, v) => `<div class="stat"><span>${n}</span><i><b style="width:${OM.clamp(v, 8, 100)}%"></b></i></div>`;
   const info = (id, look) => { const r = OM.ROSTER.find(q => q.id === id); return `<div class="finfo">${img(OM.pic(id === 'matze' ? look || D().look : r.look, 'idle', 0))}<div><h3>${r.name}</h3>${stat('Kraft', (r.pow - .8) * 260)}${stat('Tempo', (r.spd - .7) * 160)}${stat('Leben', (r.hp - 80) * 2.4)}<p>${r.info}</p><p class="sp">Spezial: ${r.sp}</p></div></div>`; };
@@ -28,7 +28,7 @@
       ['Schwabenschleuder', ['punch', '+', 'kick'], ['throw', 4], 'Beide Tasten gleichzeitig. Wurf, hilft gegen Blocker.']]],
     ['Spezialattacken (kosten Energie)', [
       ['OBERSCHENKELSCHLÄGER', ['spec'], ['thigh', 7], '35 Energie. Der Grund, warum du hier bist.'],
-      ['45er-Kniehammer', ['sprint', '+', 'spec'], ['knee', 5], '20 Energie. Sprungknie mit Garantie.'],
+      ['46er-Kniehammer', ['sprint', '+', 'spec'], ['knee', 5], '20 Energie. Sprungknie mit Garantie.'],
       ['Doppel-Oberschenkel', ['down', '+', 'spec'], ['double', 6], '45 Energie. Links und rechts, trifft rundherum.'],
       ['Rücken ist egal', ['jump', '>', 'spec'], ['back', 4], '30 Energie. In der Luft. Danach ist der Rücken nicht mehr egal.'],
       ['Rentner-Rage', ['up', '+', 'spec'], ['rage', 6], '75 Energie. Fünf Sekunden schneller und stärker.']]],
