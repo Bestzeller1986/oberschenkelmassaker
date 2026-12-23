@@ -105,6 +105,8 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 14rem; he
 @media (pointer: coarse) { .canfull.playing:not(.menu) #fullbtn { display: none; } }
 .portrait #fullbtn { top: auto; bottom: max(1.6rem, env(safe-area-inset-bottom)); right: 50%; transform: translateX(50%); }
 .two2 [data-v=matze] img { height: 7.6rem !important; margin-top: 2.2rem; } .two2 [data-v=micha] img { height: 9.8rem !important; }
+.two3 { grid-template-columns: 1fr 1fr; max-width: 46rem; margin-inline: auto; } .pair { display: flex; justify-content: center; align-items: flex-end; } .pair img { height: 5.8rem !important; } .pair img + img { height: 7.1rem !important; margin-left: -1.6rem; }
+.seg button:disabled { opacity: .45; } .seg button.on:disabled { opacity: 1; }
 .two2 { grid-template-columns: 1fr 1fr !important; max-width: 44rem; margin-inline: auto; }
 .steps { text-align: left; margin: .4rem 0 0 1.4rem; font-size: 1.15rem; line-height: 1.5; }
 @media (pointer: coarse) { .playing #touch { display: block; } } .playing.touchy #touch { display: block; } .playing.duo #touch { display: none; } body:has(#dialog.on) #touch, .menu #touch, .menu #pausebtn { display: none !important; }

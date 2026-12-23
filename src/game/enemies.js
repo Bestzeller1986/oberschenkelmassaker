@@ -85,13 +85,20 @@
     }
   };
 
+  /** Kleine Auftritte vor den Kämpfen (Gags). Namen statt Funktionen am Gegner, damit der Zustand übertragbar bleibt. */
+  OM.SCRIPTS = {
+    trip(a, w) { if (a.anim === 'trip') { a.vx *= .9; if (a.st > 82) { a.gag = 0; a.hp *= .5; a.set('free', 'idle'); } } else { a.dir = -1; a.vx = -2.6; if (a.x < a.bin + 14) { a.set('script', 'trip'); a.vx = -2.4; const b = w.props.find(q => q.x === a.bin); if (b && !b.dead) { b.dead = true; w.emit('break', { k: 'bin', x: b.x, y: b.y, prop: 1 }); } w.emit('say', { a, k: 'trip', force: 1 }); } } },
+    flee(a, w) { const P = w.near(a), d = Math.abs(P.x - a.x); if (!a.told && d < 210) { a.told = a.st; w.emit('say', { a, k: 'fear', force: 1 }); } if (a.told && a.st > a.told + 50) { a.dir = 1; a.vx = 3.6; a.play('flee', true); if (a.x > P.x + 560) a.gone = true; } },
+    stand(a, w) { const d = Math.abs(w.near(a).x - a.x); if (!a.told && d < 230) { a.told = a.st; w.emit('say', { a, k: a.line, force: 1 }); } if (a.told && a.st > a.told + 90 || d < 80) { a.gag = 0; a.set('free', 'idle'); } }
+  };
+
   OM.Enemy = class extends OM.Actor {
     constructor(w, type, x, dir, lvl) {
       const d = OM.ENEMIES[type], L = lvl || { iq: 0, hp: 1, pow: 1 };
       super(w, { look: d.look, kind: type, x, dir, team: 1, hp: Math.round(d.hp * L.hp), weight: d.weight, pow: (d.pow || 1) * L.pow, spd: d.spd * (1 + L.iq * .18), poise: d.poise });
       this.def = d; this.iq = L.iq; this.removable = true; this.cd = 30 + (this.id * 17) % 40; this.slot = 78 + (this.id % 4) * 26; this.mode = ''; this.modeT = 0; this.entering = true; this.seen = 0; this.phase = 0; this.act = ''; this.act2 = 0; this.lieT = d.boss ? 18 : Math.round(34 - L.iq * 14); this.form = 0; this.volley = 0; this.lieB = this.lieT;
       if (d.forms) { this.hp = this.maxHp = Math.round(d.forms[0].hp * L.hp); this.hpMul = L.hp; }
-      this.target = w.fighters[0];
+      this.target = w.near(this);
     }
     get ph() { const d = this.def; return d.forms ? d.forms[this.form] : d.phases ? d.phases[this.phase] : d; }
     onStagger() { this.act = ''; this.hide = 0; this.volley = 0; this.w.tokens.delete(this.id); }
@@ -101,7 +108,7 @@
       if (r && this.dead) {
         const d = this.def;
         if (d.forms && this.form < d.forms.length - 1) { this.dead = false; this.hp = 1; this.set('fly', 'fly'); this.morph = 1; this.w.emit('formdown', { a: this }); }
-        else if (d.finisher && !this.final) { this.dead = false; this.hp = 1; this.final = 1; this.ground = this.y >= OM.GROUND; this.dizzy(1e6); this.w.emit('finisher', { a: this }); }
+        else if (d.finisher && !this.final) { this.dead = false; this.hp = 1; this.final = 1; this.ground = this.y >= OM.GROUND; this.dizzy(1e6); for (const f of this.w.fighters) f.energy = 100; this.w.emit('finisher', { a: this }); }
         else this.w.killed(this);
       }
       return r;
@@ -114,14 +121,14 @@
       w.spawnProj(k, o);
     }
     tick() {
-      const w = this.w, d = this.def, P = this.target = w.fighters[0];
+      const w = this.w, d = this.def, P = this.target = w.aim(this);
       if (this.state === 'getup') this.lieT = this.lieB;
       if (this.common()) {
         if (this.state === 'lie' && this.morph) { this.morph = 0; this.set('morph', 'getup'); }
         this.physics(); return;
       }
       if (this.state === 'morph') { this.vx = 0; this.inv = 3; if (this.st === 24) this.play('taunt'); if (this.st === 62) { this.form++; const f = d.forms[this.form]; this.look = f.look; const s = OM.LOOKS[f.look].scale; this.scale = s; this.hw = 13 * s; this.h = 88 * s; if (f.spd) this.spd = f.spd; this.maxHp = Math.round(f.hp * this.hpMul); w.emit('morph', { a: this }); } if (this.st > 62) this.hp = Math.min(this.maxHp, this.maxHp * (this.st - 62) / 50); if (this.st > 114) { this.hp = this.maxHp; this.set('free', 'idle'); this.cd = 20; } this.physics(); return; }
-      if (this.state === 'script') { this.script(this, w); this.physics(); return; }
+      if (this.state === 'script') { OM.SCRIPTS[this.scr](this, w); this.physics(); return; }
       if (P.dead || w.over) { this.vx *= .8; this.set('free', 'taunt', true); this.physics(); return; }
       if (this.act) {
         const go = ACT[this.act](this, w, ++this.actT); if (!go && this.act) { this.act = ''; this.cd = this.coolTime(); w.tokens.delete(this.id); if (this.state === 'act') this.set('free', 'idle'); }

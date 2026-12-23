@@ -32,13 +32,15 @@
   const PAD = [[14, I.L], [15, I.R], [12, I.U], [13, I.D], [0, I.JUMP], [2, I.PUNCH], [1, I.KICK], [3, I.SPEC], [4, I.DODGE], [5, I.SPRINT], [6, I.D], [7, I.SPRINT]], PADE = PAD.map(([i, v]) => i === 6 ? [6, I.UPPER] : i === 7 ? [7, I.BIG] : i === 5 ? [5, I.DODGE] : [i, v]);
   N.pads = () => { try { return [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(g => g && g.connected); } catch (e) { return []; } };
   const padBits = g => { let b = 0; for (const [i, v] of N.easy('pad') ? PADE : PAD) if (g.buttons[i] && g.buttons[i].pressed) b |= v; const x = g.axes[0] || 0, y = g.axes[1] || 0; if (x < -.4) b |= I.L; if (x > .4) b |= I.R; if (y < -.55) b |= I.U; if (y > .55) b |= I.D; return b; };
+  /** Weiterblättern per Tipp im Online-Wortwechsel. */
+  N.poke = () => { N.pokeT = performance.now() + 60; };
   /** Aktuelle Eingabebits für Spieler 0 oder 1. */
   N.read = function (p = 0) {
     let b = 0; const m = N.map(p);
     for (const k in XTRA) for (const c of m[k] || []) if (N.down.has(c)) b |= XTRA[k];
     for (const [k, , v] of ACT) for (const c of m[k] || []) if (N.down.has(c)) b |= v;
     const g = N.pads(); if (N.duo) { const q = g.length > 1 ? g[p] : p === 1 ? g[0] : null; if (q) b |= padBits(q); } else for (const q of g) b |= padBits(q);
-    if (p === 0) b |= N.touch;
+    if (p === 0) b |= N.touch; if (p === 0 && N.pokeT > performance.now()) b |= I.JUMP;
     if ((b & I.L) && (b & I.R)) b &= ~(I.L | I.R);
     // Doppeltippen in eine Richtung = Sprint
     const t = N.tap[p] = N.tap[p] || { d: 0, at: 0, on: 0 }, d = b & (I.L | I.R), now = performance.now();

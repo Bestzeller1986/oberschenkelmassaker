@@ -14,6 +14,8 @@
 
   OM.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   OM.lerp = (a, b, t) => a + (b - a) * t;
+  /** Sinus aus Grundrechenarten: liefert auf jedem Gerät exakt dasselbe (Math.sin darf je Browser abweichen). */
+  OM.sin = x => { const T = Math.PI * 2; x -= Math.floor(x / T + .5) * T; if (x > Math.PI / 2) x = Math.PI - x; else if (x < -Math.PI / 2) x = -Math.PI - x; const q = x * x; return x * (1 - q / 6 * (1 - q / 20 * (1 - q / 42 * (1 - q / 72 * (1 - q / 110))))); };
   OM.sign = v => (v < 0 ? -1 : 1);
   OM.pick = a => a[Math.floor(Math.random() * a.length)];
   OM.rnd = (a, b) => a + Math.random() * (b - a);

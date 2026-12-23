@@ -27,24 +27,27 @@
     constructor() { super('Story'); }
     init(o) { this.o = o; }
     create() {
-      this.as = new OM.Assist(); this.acc = 0; this.paused = false; this.ended = false; OM.Input.duo = false; const o = this.o, L = OM.LEVELS[o.level];
+      this.as = [new OM.Assist(), new OM.Assist()]; this.acc = 0; this.paused = false; this.ended = false; const o = this.o, two = !!o.heroes; OM.Input.duo = o.mode === 'local'; const L = OM.LEVELS[o.level];
       this.w = new OM.StoryWorld(o.level, o); this.st = new OM.Stage(this, this.w, L.theme); const I = OM.Input, K = a => I.label(a), touch = I.isTouch || matchMedia('(pointer: coarse)').matches; if (touch) I.isTouch = true;
-      const tips = o.level === 0 && !OM.Save.data.tip && !o.check ? [{ t: () => touch ? 'Linker Daumen: ziehen zum Laufen.' : `${K('left')} / ${K('right')} oder Pfeiltasten: laufen.`, ok: p => p.x > 190 }, { t: () => OM.Input.easy() ? `${K('punch')}: tippen oder gedrückt halten. Die Kombos macht Matze.` : `${K('punch')}: schlagen, ${K('kick')}: treten. Beides mischen!`, ok: p => p.combo >= 2 || p.score > 60 }, { t: () => OM.Input.easy() ? 'Alles loslassen: Matze deckt sich selbst.' : `${K('down')} halten: blocken. Kurz vor dem Treffer = Konter!`, ok: p => p.state === 'block' }, ...(OM.Input.easy() && !touch ? [{ t: () => `${K('kick')}: Low Kick. Vier davon machen den Oberschenkel blau.`, ok: p => p.move === 'lowkick' }] : []), { t: () => `Gelbe Leiste voll genug? ${K('spec')} = OBERSCHENKELSCHLÄGER!`, ok: p => p.used > 0 }] : [];
-      this.scene.launch('Hud', { w: this.w, mode: 'story', tips }); this.hud = this.scene.get('Hud'); this.st.onLabel = (s, big) => { if (big) this.hud.slam(s, { s: 62, y: 118, life: 84 }); };
-      OM.Audio.music(L.music); OM.UI.play(true); this.title = 0; this.idle = 0;
+      const tips = !two && o.level === 0 && !OM.Save.data.tip && !o.check ? [{ t: () => touch ? 'Linker Daumen: ziehen zum Laufen.' : `${K('left')} / ${K('right')} oder Pfeiltasten: laufen.`, ok: p => p.x > 190 }, { t: () => OM.Input.easy() ? `${K('punch')}: tippen oder gedrückt halten. Die Kombos macht Matze.` : `${K('punch')}: schlagen, ${K('kick')}: treten. Beides mischen!`, ok: p => p.combo >= 2 || p.score > 60 }, { t: () => OM.Input.easy() ? 'Alles loslassen: Matze deckt sich selbst.' : `${K('down')} halten: blocken. Kurz vor dem Treffer = Konter!`, ok: p => p.state === 'block' }, ...(OM.Input.easy() && !touch ? [{ t: () => `${K('kick')}: Low Kick. Vier davon machen den Oberschenkel blau.`, ok: p => p.move === 'lowkick' }] : []), { t: () => `Gelbe Leiste voll genug? ${K('spec')} = OBERSCHENKELSCHLÄGER!`, ok: p => p.used > 0 }] : [];
+      this.scene.launch('Hud', { w: this.w, mode: 'story', tips, names: o.names || (two ? o.heroes.map(h => OM.HEROES[h].name) : null) }); this.hud = this.scene.get('Hud'); this.st.onLabel = (s, big) => { if (big) this.hud.slam(s, { s: 62, y: 118, life: 84 }); };
+      this.rb = o.mode === 'online' ? new OM.Rollback(this.w, o.me, m => OM.Net.fast(m)) : null; OM.Net.rb = this.rb;
+      OM.Audio.music(L.music); OM.UI.play(true, o.mode, 'story'); this.title = 0; this.idle = 0;
     }
     ev(e) {
       const h = this.hud, w = this.w; this.st.handle(e);
       switch (e.type) {
         case 'wave': break; case 'clear': h.go = 230; OM.Audio.play('go'); break;
-        case 'bossintro': OM.Audio.music(this.w.L.boss.t === 'quad' ? 'quad' : 'boss'); OM.UI.dialog(OM.DIALOG[e.a.kind], e.a, w.player, () => { w.endCut(); h.slam(e.a.def.name, { s: 40, y: 140, life: 80 }); OM.Audio.play('bell'); }); break;
+        case 'bossintro': OM.Audio.music(this.w.L.boss.t === 'quad' ? 'quad' : 'boss'); this.bossName = e.a.def.name; OM.UI.dialog(OM.DIALOG[e.a.kind], e.a, w.fighters.slice().sort((a, b) => (b.kind === 'matze') - (a.kind === 'matze')), w.net ? null : () => w.endCut()); break;
+        case 'line': OM.UI.dialogLine(e.i); break;
+        case 'fight': OM.UI.dialogOff(); h.slam(this.bossName, { s: 40, y: 140, life: 80 }); OM.Audio.play('bell'); break;
         case 'comboend': if (e.n >= 10) h.slam(`${e.n}er-KOMBO`, { s: 26, y: 200, life: 50, r: 3 }); break;
-        case 'finisher': h.slam('GIB IHM DEN REST!', { s: 40, y: 80, life: 70 }); w.player.energy = 100; break;
+        case 'finisher': h.slam('GIB IHM DEN REST!', { s: 40, y: 80, life: 70 }); break;
         case 'bossdead': if (e.a.kind === 'quad') this.grand(e.a); else h.slam('K.O.!', { s: 84, y: 150, life: 110 }); OM.Audio.music(''); setTimeout(() => this.w === w && !this.ended && OM.Audio.music('win'), 1500); break;
         case 'morph': h.slam(['', 'JACKETT AUS!', 'VOLLE QUADRIZEPSE!'][e.a.form], { s: 38, y: 120 }); break;
         case 'phase': h.slam('JETZT WIRD ER SAUER!', { s: 30, y: 110, life: 60 }); break;
-        case 'levelend': this.finish(); break;
-        case 'gameover': this.ended = true; OM.Audio.music('lose'); setTimeout(() => OM.Flow.gameover(this.w, this.o), 700); break;
+        case 'levelend': if (!this.ended) this.finish(); break;
+        case 'gameover': if (this.ended) break; this.ended = true; OM.Audio.music('lose'); setTimeout(() => OM.Flow.gameover(this.w, this.o), 700); break;
         case 'kill': OM.Save.data.stats.kills++; break; case 'special': if (e.m === 'thigh' && e.a.team === 0) OM.Save.data.stats.thigh++; break;
         case 'noenergy': break;
       }
@@ -55,10 +58,17 @@
       for (let i = 0; i < 6; i++) at(i * 230, () => { st.flashA = .8; st.addShake(14); st.ring(a.x, a.y - 60, 1.4 + i * .5, i % 2 ? 0xff4a2a : 0xffd84a); st.burst(a.x + OM.rnd(-40, 40), a.y - OM.rnd(20, 110), 'burst2', 1.2 + i * .12); st.spray(14, 'star', a.x, a.y - 60, { v: 7, g: .16, life: 60 }); st.snd(i % 2 ? 'heavy' : 'thigh', a.x); });
       h.slam('DAS FINALE', { s: 40, y: 76, life: 190, r: -3 }); at(260, () => h.slam('OBERSCHENKEL', { s: 88, y: 146, life: 180 })); at(560, () => h.slam('MASSAKER!', { s: 104, y: 236, life: 165, r: 3 })); at(1700, () => st.snd('crowd', a.x));
     }
+    /** Online-Koop: die andere Seite ist weg. */
+    alone(why) { const w = this.w; if (this.rb) { this.rb = null; OM.Net.rb = null; w.leave(1 - w.me); if (w.cut) { OM.UI.dialogOff(); w.endCut(); w.drain(); } } if (this.hud) { this.hud.note = why || ''; this.noteT = 300; } }
     finish() { this.ended = true; setTimeout(() => OM.Flow.levelDone(this.w, this.o), 500); }
     update(t, dt) {
       if (this.paused) return;
-      const inp = OM.Input.read(0), w = this.w; if (OM.Input.charge) OM.Input.charge(w.player.energy); const easy = OM.Input.easy(); step(this, dt, () => { w.tick(easy ? this.as.tick(inp, w, w.player) : inp); for (const e of w.drain()) this.ev(e); if (!inp && !w.cut) { if (++this.idle === 60 * 9) { this.st.say(w.player, OM.quote('idle', w.player.kind)); this.idle = 0; } } else this.idle = 0; if (w.player.hp < 22 && !this.low) { this.low = 1; this.st.say(w.player, OM.quote('low', w.player.kind)); } if (w.player.hp > 50) this.low = 0; });
+      const inp = OM.Input.read(0), w = this.w; if (OM.Input.charge) OM.Input.charge(w.player.energy); const easy = OM.Input.easy(), in2 = this.o.mode === 'local' ? OM.Input.read(1) : 0;
+      const one = (k, raw) => { const f = this.rb || !w.duo ? w.player : w.fighters.find(q => q.no === k); return easy && f && !w.cut ? this.as[k].tick(raw, w, f) : raw; };
+      step(this, dt, () => {
+        if (this.rb) { if (this.ended) { if (this.tail++ % 6 === 0) this.rb.packet(); return; } this.tail = 0; for (const e of this.rb.advance(one(0, inp))) this.ev(e); this.hud.note = this.rb.stall > 40 ? 'Verbindung stockt. Warte auf die andere Seite.' : this.noteT > 0 ? this.hud.note : ''; }
+        else { const a = one(0, inp), b = this.o.mode === 'local' ? one(1, in2) : 0; if (w.duo || w.player.no === 0) w.tick(a, b); else w.tick(0, a); for (const e of w.drain()) this.ev(e); if (this.noteT > 0 && --this.noteT === 0) this.hud.note = ''; }
+        if (!inp && !w.cut) { if (++this.idle === 60 * 9) { this.st.say(w.player, OM.quote('idle', w.player.kind)); this.idle = 0; } } else this.idle = 0; if (w.player.hp < 22 && !this.low) { this.low = 1; this.st.say(w.player, OM.quote('low', w.player.kind)); } if (w.player.hp > 50) this.low = 0; });
       if (this.title++ === 14) { this.hud.slam(w.L.name, { s: 38, y: 122, life: 130, r: -3 }); this.sub = 1; } if (this.title === 34) this.hud.slam(w.L.sub, { s: 17, y: 160, life: 110, r: 0, grad: 0, c: '#ffffff' });
       this.st.draw(); this.hud.g && this.hud.draw();
     }
@@ -88,7 +98,7 @@
     update(t, dt) {
       if (this.paused) return; const w = this.w, a = OM.Input.read(0), b = this.o.mode === 'local' ? OM.Input.read(1) : 0;
       const F = w.fighters, me = this.rb ? this.o.me : 0, ez = OM.Input.easy(), in0 = () => ez ? this.as[0].tick(a, w, F[me]) : a, in1 = () => ez ? this.as[1].tick(b, w, F[1]) : b; if (OM.Input.charge) OM.Input.charge(F[me].energy);
-      step(this, dt, () => { if (this.rb) { if (this.ended) return; for (const e of this.rb.advance(in0())) this.ev(e); this.hud.note = this.rb.stall > 40 ? 'Verbindung stockt. Warte auf die andere Seite.' : ''; } else { w.tick(in0(), this.o.train ? 0 : this.cpu ? this.cpu.think(w, 1) : in1()); if (this.o.train) this.train(w); for (const e of w.drain()) this.ev(e); } });
+      step(this, dt, () => { if (this.rb) { if (this.ended) { this.tail = (this.tail || 0) + 1; if (this.tail % 6 === 0 && this.tail < 240) this.rb.packet(); return; } for (const e of this.rb.advance(in0())) this.ev(e); this.hud.note = this.rb.stall > 40 ? 'Verbindung stockt. Warte auf die andere Seite.' : ''; } else { w.tick(in0(), this.o.train ? 0 : this.cpu ? this.cpu.think(w, 1) : in1()); if (this.o.train) this.train(w); for (const e of w.drain()) this.ev(e); } });
       this.st.draw(); this.hud.g && this.hud.draw();
     }
   };

@@ -44,14 +44,16 @@
 
     // ---------- Running Gag: Micha ----------
     /** Matze macht mit Wahrscheinlichkeit p nach `wait` Bildern einen Micha-Spruch und lacht sich mit `ha` kaputt. Nur Bild und Ton, die Spiellogik merkt nichts davon. */
-    joke(a, p, wait, ha = .35) { if (!a || !a.look.startsWith('matze') || this.gag || this.t < (this.gagT || 0) || Math.random() > p) return; this.gag = { a, t: this.t + wait, ha: Math.random() < ha, rare: a.move === 'thigh' && Math.random() < .16 }; }
+    joke(a, p, wait, ha = .35) { if (!a || !a.look || !a.look.startsWith('matze') || this.gag || this.t < (this.gagT || 0) || Math.random() > p) return; this.gag = { a, t: this.t + wait, ha: Math.random() < ha, rare: a.move === 'thigh' && Math.random() < .16 }; }
     /** Micha, frisch am Oberschenkel getroffen. */
     aua() { return OM.quote(!this.w.L && this.w.fighters.some(f => f.kind === 'matze') ? 'schenkel' : 'schenkelX'); }
     jokes() {
+      if (this.back && this.t > this.back[0]) { this.say(this.back[1], OM.quote('antwort')); this.back = null; }
       // Micha zeigt im Stehen gern den Bizeps und redet darüber
       const m = this.t % 60 === 0 && (this.w.L ? !this.w.cut && !this.w.over : this.w.phase === 'fight') && this.w.fighters.find(f => f.kind === 'micha' && f.anim === 'idle' && f.at > 24); if (m && this.t > (this.pumpT || 0) && Math.random() < .5) { this.pumpT = this.t + 600; this.say(m, OM.quote('pump')); }
       const g = this.gag; if (!g || this.t < g.t) return; const a = g.a; if (a.dead || a.state !== 'free') { if (a.dead || this.t > g.t + 90) this.gag = null; return; }
-      this.gag = null; this.gagT = this.t + 420; this.say(a, OM.quote(this.w.fighters.some(f => f.kind === 'micha') ? g.rare ? 'michaDuSpaet' : 'michaDu' : g.rare ? 'michaSpaet' : Math.random() < .55 ? this.w.L ? 'michaRuf' : 'michaRuf1' : 'micha'));
+      this.gag = null; this.gagT = this.t + 420; this.say(a, OM.quote(!this.w.L && this.w.fighters.some(f => f.kind === 'micha') ? g.rare ? 'michaDuSpaet' : 'michaDu' : g.rare ? 'michaSpaet' : Math.random() < .55 ? this.w.L ? 'michaRuf' : 'michaRuf1' : 'micha'));
+      const mi = this.w.L && this.w.fighters.find(f => f.kind === 'micha' && !f.dead); if (mi && Math.random() < .7) this.back = [this.t + 80, mi];   // Micha steht daneben und hört alles
       if (g.ha) { this.snd('laugh', a.x, { vary: .06 }); const v = this.views.get(a.id); if (v) v.laugh = 105; }
     }
 
@@ -67,6 +69,7 @@
         case 'block': this.snd('block', a.x); this.burst(a.x + a.dir * 18, top, 'burst3', .7); this.spray(4, 'px', a.x + a.dir * 18, top, { c: [0xffffff, 0x9ad8ff], v: 3 }); break;
         case 'parry': this.snd('parry', a.x); this.burst(a.x + a.dir * 20, top, 'burst3', 1.3); this.ring(a.x + a.dir * 20, top, 1, 0x8ad8ff); this.word(a.x, a.y - 118, 'KONTER!', 24, '#8ae0ff'); break;
         case 'limp': this.word(a.x, a.y - 124, 'BLAUER OBERSCHENKEL!', 19, '#9a8aff', { life: 56, r: -5 }); this.say(a, a.kind === 'micha' ? this.aua() : a.look.startsWith('matze') || a.team === 0 ? 'Mein Schenkel!' : OM.quote('limp')); this.snd('ow5', a.x); this.joke(w.fighters.find(f => f !== a && f.team !== a.team), .5, 80); break;
+        case 'helped': this.snd('heal', a.x); this.word(a.x, a.y - 110, 'WEITER GEHT\'S!', 22, '#8ae04a'); this.ring(a.x, a.y - 40, 1.4, 0x8ae04a); this.say(e.by || a, OM.quote('helped', (e.by || a).kind), { force: 1 }); break;
         case 'talk': { if (!e.i) this.chat = OM.pick(OM.TALK); const [k, s] = (this.chat || OM.TALK[0])[e.i]; this.say(w.fighters.find(f => f.kind === k), s, { force: 1 }); break; }
         case 'jump': this.snd(e.dbl ? 'djump' : 'jump', a.x); if (e.dbl) this.ring(a.x, a.y, .3, 0xffffff, .3); else this.dust(a.x, a.y, 4); break;
         case 'land': this.snd('land', a.x); this.dust(a.x, a.y, e.v > 8 ? 6 : 3); break;
@@ -130,7 +133,7 @@
     // ---------- Bild für Bild ----------
     camera() {
       const w = this.w, F = w.fighters, vw = this.vw = OM.viewW; let tx, lo = w.x0, hi = w.x1;
-      if (w.L) { const P = F[0]; tx = P.x + P.dir * 34 + P.vx * 8; if (w.lock) { lo = w.lock[0]; hi = w.lock[1]; if (hi - lo < vw) { const m = (lo + hi) / 2; lo = m - vw / 2; hi = m + vw / 2; } } lo = Math.max(0, lo); hi = Math.min(w.L.len, hi); if (hi - lo < vw) { if (lo <= 0) hi = vw; else lo = hi - vw; } }
+      if (w.L) { const P = w.player || F[0]; tx = F.length > 1 ? (F[0].x + F[1].x) / 2 : P.x + P.dir * 34 + P.vx * 8; if (w.lock) { lo = w.lock[0]; hi = w.lock[1]; if (hi - lo < vw) { const m = (lo + hi) / 2; lo = m - vw / 2; hi = m + vw / 2; } } lo = Math.max(0, lo); hi = Math.min(w.L.len, hi); if (hi - lo < vw) { if (lo <= 0) hi = vw; else lo = hi - vw; } }
       else tx = (F[0].x + F[1].x) / 2;
       if (OM.sidePad) { tx += OM.sidePad * .4; hi += OM.sidePad; }
       tx = OM.clamp(tx, lo + vw / 2, Math.max(lo + vw / 2, hi - vw / 2)); if (this.cx === 0) this.cx = tx; this.cx += OM.clamp((tx - this.cx) * .1, -11, 11);
@@ -162,6 +165,8 @@
       if (a.state === 'dizzy' && this.t % 2 === 0) { const q = this.t * .16; for (const k of [0, 2.1, 4.2]) this.part('star', a.x + Math.cos(q + k) * 20, a.y - a.h - 12 + Math.sin(q + k) * 5, { life: 3, s: .8, fade: 0, d: this.D.act + 6 }); }
       if (a.state === 'tired' && this.t % 14 === 0) this.part('px', a.x + a.dir * 14, a.y - 74, { c: 0xbfe8ff, vy: .2, g: .1, vx: a.dir * .5, s: 2, life: 26 });
       if (a.limp > 0) this.part('bruise', a.x + a.dir * 7 * sc, a.y - 38 * sc, { life: 2, fade: 0, d: this.D.act + 5.5, s: sc });
+      // Koop: wer liegt, wartet auf Hilfe
+      if (a.team === 0 && a.down > 0 && this.w.fighters.length > 1) { const g = this.hzG, X = a.x - 26, Y = a.y - 54; g.fillStyle(0x140a18).fillRect(X - 2, Y - 2, 56, 11); g.fillStyle(0x3a2a48).fillRect(X, Y, 52, 7); g.fillStyle(0x8ae04a).fillRect(X, Y, 52 * a.help / 70, 7); if ((this.t >> 4) % 2 || a.help) g.fillStyle(0x8ae04a).fillTriangle(a.x - 7, Y - 16, a.x + 7, Y - 16, a.x, Y - 6); }
       // kleine Lebensleiste über angeschlagenen Gegnern
       if (this.w.L && a.team === 1 && !a.def.boss && a.hp < a.maxHp && !a.dead) { const g = this.hzG, X = a.x - 16, Y = a.y - a.h - 14; g.fillStyle(0x1a1020).fillRect(X - 1, Y - 1, 34, 5); g.fillStyle(0x5a2030).fillRect(X, Y, 32, 3); g.fillStyle(0xff5a3a).fillRect(X, Y, 32 * a.hp / a.maxHp, 3); }
     }
@@ -194,7 +199,7 @@
     draw() {
       const w = this.w; this.t++; this.jokes(); this.hzG.clear(); this.camera();
       const live = new Set(); for (const a of w.actors()) { live.add(a.id); this.actor(a); } for (const [id, v] of this.views) if (!live.has(id)) { this.kill(v); this.views.delete(id); }
-      if (this.props) this.props.forEach((im, i) => { const p = w.props[i]; if (p.dead) im.setVisible(false); else if (p.hurt && w.t - p.hurt < 12) im.setAngle(Math.sin((w.t - p.hurt) * 1.4) * 9); else im.setAngle(0); });
+      if (this.props) this.props.forEach((im, i) => { const p = w.props[i]; im.setVisible(!p.dead); if (p.dead) return; else if (p.hurt && w.t - p.hurt < 12) im.setAngle(Math.sin((w.t - p.hurt) * 1.4) * 9); else im.setAngle(0); });
       const seen = new Set();
       for (const q of w.picks || []) { seen.add(q.id); let v = this.picks.get(q.id); if (!v) { v = this.s.add.image(0, 0, 'i_' + q.k).setOrigin(.5, 1).setDepth(this.D.prop + 2); v.gl = this.s.add.image(0, 0, 'glow').setBlendMode('ADD').setScale(.42).setAlpha(.3).setTint(q.k === 'knie' ? 0xffd040 : 0xffffff).setDepth(this.D.prop + 1); this.picks.set(q.id, v); } const y = q.y - 3 - Math.abs(Math.sin(q.t * .05)) * 5; v.setPosition(q.x, y); v.gl.setPosition(q.x, y - 13); if (q.k === 'knie') { v.setScale(Math.cos(q.t * .06), 1); if (q.t % 24 === 0) this.part('px', q.x + OM.rnd(-12, 12), y - OM.rnd(0, 26), { life: 14, s: 1.5, c: 0xfff4b0 }); } }
       for (const [id, v] of this.picks) if (!seen.has(id)) { v.gl.destroy(); v.destroy(); this.picks.delete(id); }

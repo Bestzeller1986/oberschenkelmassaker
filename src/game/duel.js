@@ -90,6 +90,7 @@
       F.forEach((f, i) => { const c = s.fighters[i]; for (const k of Object.keys(f)) if (!SKIP.has(k) && !(k in c)) delete f[k]; for (const k of Object.keys(c)) f[k] = Array.isArray(c[k]) ? c[k].slice() : c[k]; });
       this.projs = s.projs.map(copy);
     }
+    sum(s) { return OM.DuelWorld.prototype.hash.call(s); }
     hash() { let h = 0; for (const f of this.fighters) for (const v of [f.x, f.y, f.hp, f.energy, f.st, f.at, f.dir]) h = (Math.imul(h, 31) + Math.round(v * 16)) | 0; return (Math.imul(h, 31) + this.time) | 0; }
   };
 

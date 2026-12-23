@@ -31,9 +31,11 @@
   // ---------- Story ----------
   F.story = (level, o = {}) => once(async () => {
     await F.halt(); const L = OM.LEVELS[level], d = Object.assign({ level, diff: S().diff, lives: 3, score: 0 }, o), kinds = new Set(); d.hero = d.hero || S().hero; d.look = d.hero === 'micha' ? 'micha' : S().look;
+    if (d.heroes) d.looks = d.heroes.map((h, i) => h === 'micha' ? 'micha' : d.mode === 'online' ? (d.looks && d.looks[i]) || 'matze' : S().look);
     for (const w of L.waves) for (const g of w.g) for (const s of g.split(' ')) kinds.add(s.split(':')[0]); L.gags.forEach(g => kinds.add(g.t)); kinds.add(L.boss.t); const m = OM.ENEMIES[L.boss.t].minion; if (m) kinds.add(m);
-    const need = [[d.look, OM.animsFor(d.look)]]; for (const k of kinds) { const e = OM.ENEMIES[k], an = OM.animsFor(k); for (const l of e.forms ? e.forms.map(f => f.look) : [e.look]) need.push([l, an]); }
+    const need = [...new Set(d.looks || [d.look])].map(l => [l, OM.animsFor(l)]); for (const k of kinds) { const e = OM.ENEMIES[k], an = OM.animsFor(k); for (const l of e.forms ? e.forms.map(f => f.look) : [e.look]) need.push([l, an]); }
     OM.dropSheets(sc(), need.map(n => n[0])); await F.load([...need.map(n => sheet(...n)), theme(L.theme, L, 'L' + level), track(L.music), track(L.boss.t === 'quad' ? 'quad' : 'boss'), track('win'), track('lose')]);
+    if (d.mode === 'online') { OM.UI.loading(1, 'Warte auf die andere Seite …'); if (!await OM.Net.sync()) return; }
     F.playing = 'story'; F.run = d; F.game.scene.start('Story', d);
   });
   F.levelDone = function (w, o) {
@@ -42,12 +44,21 @@
     r.unlocks = OM.Save.checkUnlocks().map(c => 'Kostüm: ' + c.name); if (first) r.unlocks.push(...OM.ROSTER.filter(q => q.lock === o.level + 1).map(q => 'Duell-Kämpfer: ' + q.name)); OM.Save.store();
     F.run = Object.assign({}, o, { score: total, lives: Math.min(5, r.lives + 1), check: 0 }); r.total = total; r.level = o.level; OM.UI.result(r, w);
   };
-  F.next = () => { const r = F.run; if (r.level + 1 < OM.LEVELS.length) F.story(r.level + 1, { score: r.score, lives: r.lives, diff: r.diff }); else OM.UI.show('credits'); };
-  F.gameover = function (w, o) { F.run = Object.assign({}, o, { score: w.player.score, check: w.check }); OM.Save.store(); OM.UI.show('gameover'); };
-  F.retry = () => { const r = F.run; F.story(r.level, { score: Math.floor(r.score / 2), lives: 3, check: r.check, diff: r.diff }); };
-  F.restart = () => { const o = F.scene().o; if (F.playing === 'story') F.story(o.level, { score: o.score, lives: Math.max(3, o.lives), diff: o.diff }); else F.duel(o); };
+  /** Was von Level zu Level mitgeht. */
+  const keep = r => ({ diff: r.diff, hero: r.hero, heroes: r.heroes, looks: r.looks, mode: r.mode, me: r.me, names: r.names });
+  /** Level starten; im Online-Koop gibt der Gastgeber den Startschuss für beide. */
+  const go = (level, o) => { if (o.mode === 'online') OM.Net.coop(level, o); else F.story(level, o); };
+  F.next = () => { const r = F.run; if (r.level + 1 < OM.LEVELS.length) go(r.level + 1, Object.assign(keep(r), { score: r.score, lives: r.lives })); else OM.UI.show('credits'); };
+  /** Online-Koop: die andere Seite ist weg, allein weiterspielen. */
+  F.alone = function (why) {
+    const s = F.scene(), r = F.run; if (r) { if (r.heroes) { r.hero = r.heroes[r.me || 0]; r.look = r.looks[r.me || 0]; } delete r.heroes; delete r.looks; delete r.mode; delete r.me; delete r.names; }
+    if (s && F.playing === 'story') { s.alone(why); s.o = Object.assign({}, r); } if (['result', 'gameover'].includes(OM.UI.cur)) OM.UI.refresh();
+  };
+  F.gameover = function (w, o) { F.run = Object.assign({}, o, { score: w.score, check: w.check }); OM.Save.store(); OM.UI.show('gameover'); };
+  F.retry = () => { const r = F.run; go(r.level, Object.assign(keep(r), { score: Math.floor(r.score / 2), lives: r.heroes ? 4 : 3, check: r.check })); };
+  F.restart = () => { const o = F.scene().o; if (F.playing === 'story') F.story(o.level, Object.assign(keep(o), { score: o.score, lives: Math.max(3, o.lives) })); else F.duel(o); };
   /** Durchgang beenden: Highscore eintragen, wenn es reicht. */
-  F.endRun = async function () { const r = F.run, w = F.playing === 'story' && F.scene() && F.scene().w; if (r && w && !F.scene().ended) r.score = w.player.score; const s = r ? r.score : 0; await F.title(OM.Save.qualifies(s) ? 'name' : 'title'); if (s <= 0) F.run = null; };
+  F.endRun = async function () { const r = F.run, w = F.playing === 'story' && F.scene() && F.scene().w; if (r && w && !F.scene().ended) r.score = w.score; const s = r ? r.score : 0; if (r && r.mode === 'online') OM.Net.stop(); await F.title(OM.Save.qualifies(s) ? 'name' : 'title'); if (s <= 0) F.run = null; };
 
   // ---------- Duell ----------
   F.duel = o => once(async () => {

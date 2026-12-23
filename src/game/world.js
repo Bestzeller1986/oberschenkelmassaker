@@ -68,7 +68,7 @@
     tickProjs() {
       for (const p of this.projs) {
         const d = OM.PROJ[p.k]; p.life--; p.rot += d.spin * OM.sign(p.vx);
-        if (d.home && p.life > 60) { const t = this.nearest(p, p.team === 0 ? this.enemies : this.fighters); if (t) { const dx = t.x - p.x, dy = t.y - 46 - p.y, l = Math.hypot(dx, dy) || 1; p.vx += dx / l * d.home * 2; p.vy += dy / l * d.home * 2; const v = Math.hypot(p.vx, p.vy); if (v > 3) { p.vx *= 3 / v; p.vy *= 3 / v; } } }
+        if (d.home && p.life > 60) { const t = this.nearest(p, p.team === 0 ? this.enemies : this.fighters); if (t) { const dx = t.x - p.x, dy = t.y - 46 - p.y, l = Math.sqrt(dx * dx + dy * dy) || 1; p.vx += dx / l * d.home * 2; p.vy += dy / l * d.home * 2; const v = Math.sqrt(p.vx * p.vx + p.vy * p.vy); if (v > 3) { p.vx *= 3 / v; p.vy *= 3 / v; } } }
         p.vy += d.g; p.x += p.vx; p.y += p.vy;
         const g = this.groundAt({ x: p.x, y: p.y }, p.y - p.vy - 1);
         if (!d.ground && p.y > g - p.r * .6) { if (d.bounce && p.life > 20) { p.y = g - p.r * .6; p.vy = -Math.abs(p.vy) * d.bounce; this.emit('bounce', { x: p.x, y: p.y }); } else { p.dead = true; this.emit('break', { k: p.k, x: p.x, y: g }); continue; } }

@@ -3,10 +3,10 @@
  * Geräten exakt gleich ablaufen und die Tests ohne Browser laufen. */
 (function (OM) {
   const G = .56, MAXF = 11.5;
-  let uid = 10; // 1 und 2 gehören den Spielfiguren
   OM.Actor = class {
     constructor(w, o) {
-      this.id = o.id || uid++; this.w = w; this.team = o.team || 0; this.look = o.look; this.kind = o.kind || '';
+      this.id = o.id || (w.uid = (w.uid || 9) + 1);   // 1 und 2 gehören den Spielfiguren
+      this.w = w; this.team = o.team || 0; this.look = o.look; this.kind = o.kind || '';
       this.x = o.x; this.y = o.y === undefined ? OM.GROUND : o.y; this.vx = 0; this.vy = 0; this.dir = o.dir || 1;
       const s = OM.LOOKS[o.look].scale || 1;
       this.scale = s; this.hw = 13 * s; this.h = 88 * s;

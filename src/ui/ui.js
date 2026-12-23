@@ -17,7 +17,7 @@
     else if (tip) ui.querySelector('p').textContent = tip; const b = ui.querySelector('.lbar i'); if (b) b.style.width = Math.round(v * 100) + '%';
   };
   U.fatal = e => { ui.className = 'on'; ui.innerHTML = `<div class="page slim"><h2>Autsch!</h2><p class="note">Das Spiel konnte nicht starten: ${OM.esc(e.message || e)}</p><nav><button class="b hot" onclick="location.reload()"><span>Neu laden</span></button></nav></div>`; };
-  U.play = function (on, mode) { U.hide(); document.body.classList.add('playing'); document.body.classList.toggle('duo', mode === 'local'); document.body.classList.toggle('duelmode', !!mode); U.touchStyle(); OM.resize(); };
+  U.play = function (on, mode, story) { U.hide(); document.body.classList.add('playing'); document.body.classList.toggle('duo', mode === 'local'); document.body.classList.toggle('duelmode', !!mode && !story); document.body.classList.toggle('coop', !!mode && !!story); U.touchStyle(); OM.resize(); };
   U.touchStyle = () => { const t = D().touch, r = document.documentElement.style; r.setProperty('--ts', t.size); r.setProperty('--ta', t.alpha); document.body.classList.toggle('swap', t.swap); document.body.classList.toggle('easy', OM.Input.easy('touch')); const b = $('.tb.punch span'); if (b) b.textContent = OM.Input.easy('touch') ? 'ANGRIFF' : 'SCHLAG'; };
   U.pause = function () { const s = OM.Flow.scene(); if (!s || U.cur || s.ended || dlg) return; if (s.o.mode !== 'online') s.paused = true; OM.Audio.play('menu'); U.show('pause'); };
   U.autoPause = () => { const s = OM.Flow.scene(); if (s && s.o.mode !== 'online' && !window.OM_TEST) U.pause(); };
@@ -35,12 +35,15 @@
   const fsSync = () => { const on = !!fsEl(), b = $('#fullbtn'); b.querySelector('span').textContent = on ? 'Fenster' : 'Vollbild'; b.classList.toggle('on', on); document.body.classList.toggle('canfull', !U.appMode()); OM.resize(); };
 
   // ---------- Boss-Dialoge ----------
-  U.dialog = function (lines, a, p, done) {
+  /** ps = Figuren, die antworten (abwechselnd). done fehlt online: dort blättern beide gemeinsam, siehe StoryWorld.talk. */
+  U.dialog = function (lines, a, ps, done) {
+    let said = 0;
     const el = $('#dialog'), bl = a.look; dlg = { i: -1, n: 0, at: performance.now() }; OM.Input.touchReset();
-    const next = () => { if (!dlg) return; if (dlg.n < dlg.len) { dlg.n = dlg.len; paint(); return; } dlg.i++; if (dlg.i >= lines.length) { U.dialogOff(); done(); return; } const w = lines[dlg.i][0], t = p.kind === 'micha' ? lines[dlg.i][1].replace('Matthias', 'Micha').replace('Herr Matze', 'Herr Micha') : lines[dlg.i][1]; dlg.len = t.length; dlg.n = 0; dlg.t = t; el.className = 'on ' + (w === 'b' ? 'boss' : 'me'); el.innerHTML = `<div class="dbox"><img src="${OM.face(w === 'b' ? bl : p.look)}" alt=""><div><b>${w === 'b' ? a.def.name : OM.HEROES[p.kind].name}</b><p><span></span><span class="gh"></span></p></div><i>▼</i></div><button class="skip">Überspringen</button>`; OM.Audio.speak(t, w === 'b' ? .7 : .95); paint(); };
+    const next = () => { if (!dlg) return; if (dlg.n < dlg.len) { dlg.n = dlg.len; paint(); return; } dlg.i++; if (dlg.i >= lines.length) { U.dialogOff(); if (done) done(); return; } const p = lines[dlg.i][0] === 'b' ? ps[0] : ps[said++ % ps.length], w = lines[dlg.i][0], t = p.kind === 'micha' ? lines[dlg.i][1].replace('Matthias', 'Micha').replace('Herr Matze', 'Herr Micha') : lines[dlg.i][1]; dlg.len = t.length; dlg.n = 0; dlg.t = t; el.className = 'on ' + (w === 'b' ? 'boss' : 'me'); el.innerHTML = `<div class="dbox"><img src="${OM.face(w === 'b' ? bl : p.look)}" alt=""><div><b>${w === 'b' ? a.def.name : OM.HEROES[p.kind].name}</b><p><span></span><span class="gh"></span></p></div><i>▼</i></div><button class="skip">Überspringen</button>`; OM.Audio.speak(t, w === 'b' ? .7 : .95); paint(); };
     const paint = () => { const s = el.querySelectorAll('p span'); if (s.length) { s[0].textContent = dlg.t.slice(0, dlg.n); s[1].textContent = dlg.t.slice(dlg.n); } };
-    dlg.next = next; dlg.skip = () => { U.dialogOff(); done(); }; dlg.iv = setInterval(() => { if (dlg && dlg.n < dlg.len) { dlg.n = Math.min(dlg.len, dlg.n + 1); paint(); } }, 24); next();
+    dlg.go = i => { dlg.n = dlg.len; dlg.i = i - 1; next(); }; dlg.next = done ? next : () => OM.Input.poke(); dlg.skip = done ? () => { U.dialogOff(); done(); } : dlg.next; dlg.iv = setInterval(() => { if (dlg && dlg.n < dlg.len) { dlg.n = Math.min(dlg.len, dlg.n + 1); paint(); } }, 24); next();
   };
+  U.dialogLine = i => { if (dlg && dlg.go) dlg.go(i); };
   U.dialogOff = () => { if (dlg) { clearInterval(dlg.iv); dlg = null; } const el = $('#dialog'); el.className = ''; el.innerHTML = ''; };
 
   // ---------- Ergebnisse ----------
@@ -49,10 +52,10 @@
 
   // ---------- Online ----------
   U.netMsg = m => { if (U.cur === 'online' || U.cur === 'lobby') U.st.msg = m; const e = $('#netmsg'); if (e) e.textContent = m; };
-  U.lobby = msg => { if (OM.Flow.playing || U.cur === 'loading') return; U.show('lobby', { msg: msg || '' }, true); U.stack = [['duel', {}]]; };
+  U.lobby = msg => { if (OM.Flow.playing || U.cur === 'loading') return; U.show('lobby', { msg: msg || '' }, true); U.stack = [[N.mode, {}]]; };
   U.netLost = function (was, why, stay) {
     if (!was && !why) return; const duel = OM.Flow.playing === 'duel' && OM.Flow.scene().o.mode === 'online', to = stay ? 'lobby' : 'online';
-    if (duel || U.cur === 'loading') { OM.Flow.busy = false; OM.Flow.title(to).then(() => { U.stack = [['duel', {}]]; if (why) U.netMsg(why); }); } else if (['online', 'lobby'].includes(U.cur)) { U.show(to, { msg: why || '', code: U.st.code }, true); }
+    if (duel || U.cur === 'loading') { OM.Flow.busy = false; OM.Flow.title(to).then(() => { U.stack = [[N.mode, {}]]; if (why) U.netMsg(why); }); } else if (['online', 'lobby'].includes(U.cur)) { U.show(to, { msg: why || '', code: U.st.code }, true); }
   };
   const nameIn = () => { const e = $('#pname'); if (e) { D().name = e.value.trim().slice(0, 12); OM.Save.store(); } };
 
@@ -63,18 +66,22 @@
     show: v => U.show(v, v === 'controls' ? { dev: OM.Input.isTouch ? 'touch' : OM.Input.pads().length ? 'pad' : 'key' } : {}), back: () => U.cur === 'chars' && sel.i ? (sel.i = 0, U.stack.pop(), pickChar(), U.stack.pop()) : U.back(),
     new: () => U.show('hero'), hero: v => { D().hero = v; OM.Save.store(); U.show('diff'); }, htoggle: () => { D().hero = D().hero === 'micha' ? 'matze' : 'micha'; OM.Save.store(); U.refresh(); }, diff: v => { D().diff = +v; OM.Save.store(); D().story ? OM.Flow.story(0) : U.show('story', { i: 0 }); }, storynext: () => { if (U.st.i < 3) U.show('story', { i: U.st.i + 1 }, true); else A.storyskip(); }, storyskip: () => { D().story = true; OM.Save.store(); OM.Flow.story(0); },
     level: v => OM.Flow.story(+v), dtoggle: () => { D().diff = (D().diff + 1) % 3; OM.Save.store(); U.refresh(); },
-    dmode: v => { if (v === 'online') { U.show('online'); return; } sel.mode = v; sel.i = 0; pickChar(); }, char: v => { sel.p[sel.i] = v; U.st.sel = v; U.refresh(); },
+    dmode: v => { if (v === 'online') { N.mode = 'duel'; U.show('online'); return; } sel.mode = v; sel.i = 0; pickChar(); }, char: v => { sel.p[sel.i] = v; U.st.sel = v; U.refresh(); },
     charok: () => { if (sel.i === 0) { sel.i = 1; U.stack.pop(); U.show('chars', { mode: sel.mode, i: 1, sel: sel.p[1] }, true); U.stack.push(['duel', {}]); } else { U.stack = [['duel', {}]]; U.show('stage', { mode: sel.mode, lvl: sel.lvl }, true); } },
     cpulvl: v => { sel.lvl = U.st.lvl = +v; U.refresh(); }, stage: v => OM.Flow.duel({ mode: sel.mode === 'train' ? 'cpu' : sel.mode, train: sel.mode === 'train', lvl: sel.lvl, p: sel.p.slice(), looks: [D().look, 'matze'], stage: v }), rechoose: () => { sel.i = 0; OM.Flow.title('duel').then(pickChar); },
     host: () => { nameIn(); N.mine.look = D().look; N.host(); }, join: () => { nameIn(); N.mine.look = D().look; const c = $('#code').value; U.st.code = c; N.join(c); }, nchar: v => N.choose({ char: v, look: D().look, ready: false }), nstage: v => { N.stage = v; U.refresh(); }, ready: () => N.choose({ ready: !N.mine.ready, look: D().look }),
-    leave: () => { const was = OM.Flow.playing; N.stop(); if (!was) { U.stack = [['duel', {}]]; U.show('online', {}, true); } }, rematch: () => OM.Flow.toLobby(true), tolobby: () => OM.Flow.toLobby(false),
-    share: async () => { const url = location.href.split(/[?#]/)[0] + location.search + '#' + N.code, text = `Duell bei OBERSCHENKELMASSAKER! Raum ${N.code}`; try { if (navigator.share) await navigator.share({ title: 'OBERSCHENKELMASSAKER', text, url }); else { await navigator.clipboard.writeText(url); U.netMsg('Link kopiert.'); } } catch (e) { if (e.name !== 'AbortError') U.netMsg('Link: ' + url); } },
+    leave: () => { const was = OM.Flow.playing; if (was === 'story') { OM.Flow.endRun(); return; } N.stop(); if (!was) { U.stack = [[N.mode, {}]]; U.show('online', {}, true); } }, rematch: () => OM.Flow.toLobby(true), tolobby: () => OM.Flow.toLobby(false),
+    share: async () => { const url = location.href.split(/[?#]/)[0] + location.search + '#' + N.code, text = `${N.mode === 'coop' ? 'Koop' : 'Duell'} bei OBERSCHENKELMASSAKER! Raum ${N.code}`; try { if (navigator.share) await navigator.share({ title: 'OBERSCHENKELMASSAKER', text, url }); else { await navigator.clipboard.writeText(url); U.netMsg('Link kopiert.'); } } catch (e) { if (e.name !== 'AbortError') U.netMsg('Link: ' + url); } },
+    // Koop: set gilt an einem Gerät für die eigene Auswahl, im Raum für beide
+    cmode: v => { N.mode = 'coop'; N.co.diff = D().diff; N.co.level = Math.min(N.co.level, D().open, 4); U.show(v === 'online' ? 'online' : 'coopset'); },
+    cset: v => { const [k, x] = v.split(':'), o = { [k]: k === 'hero' ? x : +x }; if (N.role) N.set(o); else { Object.assign(N.co, o); U.refresh(); } },
+    cgo: () => OM.Flow.story(N.co.level, { mode: 'local', heroes: N.co.hero === 'matze' ? ['matze', 'micha'] : ['micha', 'matze'], diff: N.co.diff, lives: 4 }),
     dev: v => { U.st.dev = v; U.refresh(); }, bind: v => { U.st.wait = v; U.refresh(); OM.Input.listen = c => { U.st.wait = null; if (c !== 'Escape') { const ks = OM.Input.keyset(), k = D()[ks] = D()[ks] || {}; const all = OM.Input.solo(), o = Object.keys(all).find(q => q !== v && all[q].includes(c)); if (o) { const rest = all[o].filter(x => x !== c); k[o] = rest.length ? rest : [all[v][0]]; } k[v] = [c]; OM.Save.store(); } if (U.cur === 'keys') U.refresh(); }; }, ctrl: v => { D()[OM.Input.ctl(U.st.dev)] = v; OM.Save.store(); U.touchStyle(); U.refresh(); }, keyreset: () => { D()[OM.Input.keyset()] = null; OM.Save.store(); U.refresh(); },
     tog: v => { if (v === 'swap') D().touch.swap = !D().touch.swap; else D()[v] = !D()[v]; OM.Save.store(); U.touchStyle(); U.refresh(); }, tips: () => { D().tip = false; D().story = false; OM.Save.store(); $('[data-a=tips] span').textContent = 'Kommt beim nächsten Spiel'; }, full: () => U.full(),
     wipe: () => { if (!V.wipe) { V.wipe = true; U.refresh(); return; } V.wipe = false; try { localStorage.removeItem('oberschenkelmassaker'); } catch (e) { } location.reload(); },
     cos: v => { if (D().look === v) return; D().look = v; OM.Save.store(); OM.Flow.lookChanged(); },
     resume: () => U.resume(), restart: () => OM.Flow.restart(), quit: () => OM.Flow.endRun(), home: () => OM.Flow.title(), next: () => OM.Flow.next(), retry: () => OM.Flow.retry(), finish: () => { OM.Flow.run.won = true; OM.Flow.endRun(); },
-    namesave: () => { const r = OM.Flow.run, n = ($('#hname').value.trim() || 'MATZE').slice(0, 12); D().name = n; const at = OM.Save.addScore({ n, p: r.score, l: r.won ? 6 : r.level + 1, d: r.diff }); OM.Flow.run = null; U.show('scores', { at }, true); U.stack = []; }
+    namesave: () => { const r = OM.Flow.run, n = ($('#hname').value.trim() || (r.heroes ? 'MATZE+MICHA' : 'MATZE')).slice(0, 12); D().name = n; const at = OM.Save.addScore({ n, p: r.score, l: r.won ? 6 : r.level + 1, d: r.diff }); OM.Flow.run = null; U.show('scores', { at }, true); U.stack = []; }
   };
   const act = b => { if (OM.Flow.busy || b.disabled) return; OM.Audio.unlock(); OM.Audio.play(b.classList.contains('hot') ? 'ok' : 'menu'); const f = A[b.dataset.a]; if (f) f(b.dataset.v); };
 

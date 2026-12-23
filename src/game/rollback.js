@@ -27,10 +27,10 @@
       const o = this.used[f] = this.guess(f), m = this.own[f] || 0;
       if (this.me === 0) w.tick(m, o); else w.tick(o, m);
       for (const e of w.events) {   // beim Nachrechnen nichts doppelt melden
-        const id = e.type + (e.a ? e.a.id : '') + (e.m || '') + (e.by ? e.by.move : ''), last = this.seen.get(id);
+        const id = e.type + (e.a ? e.a.id : '') + (e.m || e.k || '') + (e.by ? e.by.move : '') + (e.x === undefined ? '' : '@' + Math.round(e.x / 8)), last = this.seen.get(id);
         if (last === undefined || Math.abs(f - last) > 5) { this.seen.set(id, f); (this.out = this.out || []).push(e); }
       }
-      w.events = [];
+      w.events = []; if (this.seen.size > 300) for (const [k, t] of this.seen) if (f - t > 200) this.seen.delete(k);
     }
     flush() { const o = this.out || []; this.out = null; return o; }
     resim() {
@@ -44,7 +44,7 @@
       const c = Math.min(this.conf, this.f - 1); const k = c - c % 30; if (k > 0 && this.states[k] && this.back < 0) { const cur = this.states[k]; m.h = [k, this.sum(cur)]; }
       this.send(m);
     }
-    sum(s) { return OM.DuelWorld.prototype.hash.call(s); }
+    sum(s) { return this.w.sum(s); }
     receive(m) {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'i' && Array.isArray(m.i)) {
