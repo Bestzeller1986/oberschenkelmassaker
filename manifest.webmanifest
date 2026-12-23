@@ -1,0 +1,1 @@
+{ "name": "OBERSCHENKELMASSAKER", "short_name": "Oberschenkel", "lang": "de", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#1a0f26", "theme_color": "#1a0f26", "icons": [{ "src": "assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }] }

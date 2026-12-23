@@ -1,0 +1,48 @@
+/* Sprüche und Dialoge. Schlüssel werden von der Spiellogik ausgelöst. */
+(function (OM) {
+  const Q = OM.QUOTES = {
+    start1: ['Früher hätte ich das in fünf Minuten geschafft.', 'Runter von meinem Gehweg!'],
+    start2: ['Hinterhof. Hier hab ich 1995 mein Mofa verloren.', 'Riecht nach Ärger. Und Biomüll.'],
+    start3: ['Mein altes Studio. Der Schweiß ist noch derselbe.', 'Mitgliedskarte? Ich BIN die Karte.'],
+    start4: ['Es regnet gleich. Mein linkes Knie lügt nie.', 'Nachts tut alles doppelt weh.'],
+    start5: ['Fünf Stockwerke. Ohne Aufzug. Dafür büßt einer.', 'Oben angekommen. Jetzt nur kurz umfallen.'],
+    hit: ['Das gibt einen blauen Oberschenkel!', 'Einmal Oberschenkel, bitte!', 'Das war erst das Aufwärmen!', 'Mit Gruß vom Kniegelenk!', 'Zack, Wadenwickel!', 'Da brauchst du Franzbranntwein!'],
+    thigh: ['Jetzt gibt\'s Fleischbeschau!', 'Einmal Oberschenkel, bitte!', 'Das gibt einen blauen Oberschenkel!', 'Zum Mitnehmen oder hier essen?', 'Schenkelklopfer!', 'Morgen gehst du die Treppe rückwärts!'],
+    rage: ['ICH! BIN! NICHT! ALT!', 'Rente? Mit 45? NIEMALS!', 'Doppelter Espresso, doppelter Ärger!'],
+    knee: ['Knie an Großhirn!', 'Das Knie hat noch Garantie!', 'Orthopäden hassen diesen Trick!'],
+    double: ['Doppelt hält besser!', 'Links! Rechts! Rundherum!', 'Zwei Beine, zwei Meinungen!'],
+    back: ['Autsch. Rücken ist doch nicht egal.', 'Das war eine schlechte Idee.', 'Ich spür meine Beine nicht. Ah, doch.', 'Kann mich wer aufheben?', 'Bandscheibe sagt: Gute Nacht.'],
+    ache: ['Früher ging das noch schneller!', 'Uff. Kurz den Rücken einrenken.', 'Warte, ich muss kurz meine Knie sortieren.', 'Kombo super. Kreuz kaputt.'],
+    sprint: ['Ich brauch kurz Sauerstoff!', 'Seitenstechen! Klassiker!', 'Wer hat die Straße so lang gemacht?'],
+    fall: ['Das Knie war\'s!', 'Die Brille! Ich brauch die Brille!', 'Das war Absicht. Fast.'],
+    hexe: ['HEXENSCHUSS! Keiner bewegt sich!', 'Zefix, das Kreuz!', 'Ich brauch Magnesium. Oder einen Kran.'],
+    win: ['Und jetzt erst mal Wärmepflaster.', 'Mit 45 fängt der Spaß erst an!', 'Ich bin nicht alt, ich bin erfahren!', 'Oberschenkel eins, Rest der Welt null!'],
+    idle: ['Ich steh hier nur wegen der Knie.', 'Pause ist auch Training.', 'Mit 45 fängt der Spaß erst an!'],
+    low: ['Das zieht jetzt aber schon ein bisschen.', 'Wo ist mein Wärmekissen?'],
+    pitkill: ['Und tschüss!', 'Tiefbau, meine Spezialität.'],
+    revive: ['Nochmal von vorn. Kenn ich vom Aufstehen.', 'So schnell geht Matze nicht in Rente!'],
+    pflaster: ['Ahhh, Wärme!', 'Klebt. Wirkt.'], brezel: ['Butter wär schön gewesen.', 'Kohlenhydrate, meine alten Freunde!'], espresso: ['Jetzt bin ich wach!', 'Doppelt. Schwarz. Gefährlich.'], magnesium: ['Krampf lass nach!'], knie: ['Eine goldene Kniescheibe! Passt sogar!', 'Ersatzteile kann man immer brauchen.'],
+    shout: ['Nicht schon wieder dieser Oberschenkel!'], shout2: ['Das ist UNSER Hinterhof, Opa!'], shout3: ['Ü45-Kurs ist erst am Mittwoch, Opa!'],
+    trip: ['Wer stellt denn hier eine Mülltonne hiiiin?!'], fear: ['Der Matze! Rette sich, wer Beine hat!'], call: ['Jungs! JUNGS!', 'Holt Verstärkung!'],
+    limp: ['Mein Schenkel ist BLAU!', 'Ich spür das Bein bis in die Zähne!', 'Mama, er hat\'s wieder getan!'],
+    ehurt: ['Aua!', 'Uff!', 'Nicht da!', 'Autsch!', 'Mein Bein!', 'Unfair!'],
+    baron: ['Mein Bordstein! MEIN BORDSTEIN!'], toni: ['Dich sortier ich in den Restmüll!'], siggi: ['Deckung hoch, Matthias!'], arthrose: ['Der Nächste, bitte!'], quad1: ['Niemand schlägt meine Quadrizepse.'], quad2: ['Du hast meinen Anzug ruiniert!'], quad3: ['JETZT WIRD GESTAMPFT!'],
+    duelwin: ['Mit 45 fängt der Spaß erst an!', 'War das alles?', 'Der Nächste, bitte!', 'Kühlpacks gibt\'s an der Theke.']
+  };
+  // Dialoge vor den Bosskämpfen: [Sprecher, Text]
+  OM.DIALOG = {
+    baron: [['b', 'Stehen bleiben! Dieser Gehweg gehört jetzt mir. Inklusive Bordstein.'], ['m', 'Junge, ich hab schon auf diesen Gehweg geblutet, da warst du noch Quark im Schaufenster.'], ['b', 'Und was willst du machen, Opa?'], ['m', 'Einmal Oberschenkel. Zum Mitnehmen.']],
+    toni: [['b', 'Ich bin Tonnen-Toni. Ich bringe den Müll raus. Heute bist du dran.'], ['m', 'Du riechst, als hättest du\'s selber schon vergessen.'], ['b', 'Das ist der Biomüll!'], ['m', 'Genau. Getrennt wird hier trotzdem. Und zwar dein Knie vom Rest.']],
+    siggi: [['b', 'Matthias! Dreißig Jahre Training und immer noch die Deckung unten!'], ['m', 'Siggi? Du trainierst jetzt DIE?'], ['b', 'Die zahlen pünktlich. Zeig mir, was dein Schenkel noch taugt!'], ['m', 'Tut mir leid, Trainer. Das wird jetzt Physiotherapie.']],
+    arthrose: [['b', 'Ah, Herr Matze. Ihre Knie haben einen Termin bei mir.'], ['m', 'Ich hab keinen Überweisungsschein.'], ['b', 'Brauchen Sie nicht. Ich bin die Überweisung! Muahaha!'], ['m', 'Kassenpatient schlägt Privatpraxis. Pass auf.']],
+    quad: [['b', 'Du kommst zu mir, am Tag meiner Dachterrassen-Einweihung, und bittest um Respekt?'], ['m', 'Ich bitte um gar nichts. Ich wohne hier. Im dritten Stock. Du parkst auf meinem Platz.'], ['b', 'Ich mache dir ein Angebot, das dein Oberschenkel nicht ablehnen kann.'], ['m', 'Zwei Beine. Keine Gnade. Und danach trägst du meinen Einkauf hoch.']]
+  };
+  OM.STORY = [
+    { look: 'matze_robe', pose: ['idle', 0], theme: 'strasse', t: 'Das ist Matze. 45 Jahre alt. Ein ganz normaler Typ. Sagt er.' },
+    { look: 'matze', pose: ['thigh', 7], theme: 'studio', t: 'Aber im Studio nannten sie ihn nur: das Massaker. Wegen der Oberschenkel.' },
+    { look: 'schlaeger', look2: 'protz', pose: ['taunt', 2], theme: 'strasse', t: 'Dann kamen sie. In die Ludwigsburger Straße 11. Vor SEIN grünes Haus.' },
+    { look: 'matze', pose: ['win', 8], theme: 'finale', t: 'Matze zog die Handschuhe an. Und die Kniebandage. Zwei Beine. Keine Gnade.' }
+  ];
+  OM.WORDS = ['ZACK!', 'BÄM!', 'WUMMS!', 'KLATSCH!', 'PATSCH!', 'KRACH!', 'BOING!', 'AUTSCH!', 'KNACKS!'];
+  OM.quote = (() => { const last = {}; return k => { const a = Q[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length); if (a.length > 1 && i === last[k]) i = (i + 1) % a.length; last[k] = i; return a[i]; }; })();
+})(globalThis.OM);
