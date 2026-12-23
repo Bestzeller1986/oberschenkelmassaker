@@ -131,7 +131,7 @@
     headFn: h => { skull(h, { jaw: 4 }); h.new(true); h.e(HAIR.black, -2, -7, 8.8, 5.6, { r: -6 }); h.e(HAIR.black, 3, -10, 4.6, 2.8, { r: -14 }); h.e(HAIR.black, -7, -1, 3, 5, {}); h.new(true); face(h, {}); h.poly(BLACK, [[-1, -2.8], [8.4, -3], [7.8, 1], [5, 1], [4.2, -.8], [3.2, 1], [0, 1]], { tone: 0 }); h.c(r('#e05ab0'), .6, -1.6, 2.2, -1.2, .6, .6, { tone: 4 }); h.c(r('#e05ab0'), 5.6, -1.8, 7, -1.4, .6, .6, { tone: 4 }); h.c(BLACK, -1, -2, -4, -1, .5, .5, { tone: 0 }); } };
 
   /* ---------- Micha: dreimal die Woche im Studio, passt nur noch schräg durch die Tür ---------- */
-  L.micha = { skin: r('#d6935f'), scale: 1.16, swap: { idle: 'mIdle', walk: 'mWalk', win: 'mWin', taunt: 'mWin' },
+  L.micha = { skin: r('#d6935f'), scale: 1.31, swap: { idle: 'mIdle', walk: 'mWalk', win: 'mWin', taunt: 'mWin' },
     build: { thigh: 21, shin: 21, torso: 29, ua: 14.5, fa: 13.5, rTh: [9, 6.6], rSh: [6, 3.8], rUa: [8.6, 6.4], rFa: [6.6, 4.2], chest: 17, waist: 8.4, shW: 15.5, fist: 5.4, head: 1.04, neck: 2 },
     top: { type: 'bare', paint: ({ line, b, ell, at }) => { const S = r('#d6935f'), x = b.waist * .35;   // Sixpack
       for (let i = 0; i < 3; i++) for (const q of [-1, 1]) ell(S, at(x + q * 2.7, b.torso - 14.4 - i * 4.1), 2.3, 1.7, 0, { tone: 4 });

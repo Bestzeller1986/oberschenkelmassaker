@@ -104,6 +104,7 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 14rem; he
 .canfull.playing:not(.menu) #fullbtn { left: calc(50% + 1.7rem); right: auto; top: calc(var(--gt) + .4rem); height: 2.4rem; padding: 0 .65rem; background: #160a1a88; color: var(--cream); border: 0; } .playing:not(.menu) #fullbtn span { display: none; } .duelmode.canfull.playing:not(.menu) #fullbtn { top: calc(var(--gt) + 4.6rem); }
 @media (pointer: coarse) { .canfull.playing:not(.menu) #fullbtn { display: none; } }
 .portrait #fullbtn { top: auto; bottom: max(1.6rem, env(safe-area-inset-bottom)); right: 50%; transform: translateX(50%); }
+.two2 [data-v=matze] img { height: 7.6rem !important; margin-top: 2.2rem; } .two2 [data-v=micha] img { height: 9.8rem !important; }
 .two2 { grid-template-columns: 1fr 1fr !important; max-width: 44rem; margin-inline: auto; }
 .steps { text-align: left; margin: .4rem 0 0 1.4rem; font-size: 1.15rem; line-height: 1.5; }
 @media (pointer: coarse) { .playing #touch { display: block; } } .playing.touchy #touch { display: block; } .playing.duo #touch { display: none; } body:has(#dialog.on) #touch, .menu #touch, .menu #pausebtn { display: none !important; }
