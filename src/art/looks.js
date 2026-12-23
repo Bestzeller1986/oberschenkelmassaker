@@ -15,13 +15,14 @@
     };
     if (f === 'ko') { for (const u of [1.6, 6]) { h.c(I, u - 1.3, y - 1.3, u + 1.3, y + 1.3, .5, .5, { tone: 0 }); h.c(I, u + 1.3, y - 1.3, u - 1.3, y + 1.3, .5, .5, { tone: 0 }); } }
     else if (f === 'hurt') { h.c(I, .2, y - 1, 2.8, y + .4, .6, .6, { tone: 0 }); h.c(I, 2.8, y + .4, .4, y + 1.4, .5, .5, { tone: 0 }); eye(6, 1.2); }
-    else { const op = f === 'tired' ? .45 : f === 'blink' || f === 'smile' ? 0 : f === 'shout' ? 1.15 : .85; eye(1.6, op); eye(6, op); }
+    else { const op = f === 'tired' ? .45 : f === 'blink' || f === 'smile' || f === 'laugh' ? 0 : f === 'shout' ? 1.15 : .85; eye(1.6, op); eye(6, op); }
     if (!o.noBrow) {
       const a = f === 'grim' || f === 'shout' ? .9 : f === 'tired' || f === 'hurt' ? -1 : -.2, w = o.browW || 1;
       h.c(br, -.6, y - 2.6 - a, 3, y - 2.4 + a * .6, w, w * .8, { tone: 1 }); h.c(br, 4.8, y - 2.4 + a * .6, 7.6, y - 2.6 - a, w * .8, w, { tone: 1 });
     }
     const my = o.mouthY || 5.6;
-    if (f === 'shout') { h.e(I, 4.4, my, 2.7, 2.2, { tone: 0 }); h.c(W, 2.6, my - 1.4, 6.2, my - 1.4, .7, .7, { tone: 4 }); h.e(RED, 4.2, my + 1.2, 1.4, .8, { tone: 2 }); }
+    if (f === 'laugh') { h.poly(I, [[.8, my - 2.2], [8, my - 2.4], [7, my + 2], [4.4, my + 3.4], [2, my + 2]], { tone: 0 }); h.poly(W, [[1.6, my - 1.7], [7.3, my - 1.9], [6.8, my - .5], [2.1, my - .4]], { tone: 4 }); h.e(RED, 4.4, my + 1.8, 1.7, .9, { tone: 2 }); }
+    else if (f === 'shout') { h.e(I, 4.4, my, 2.7, 2.2, { tone: 0 }); h.c(W, 2.6, my - 1.4, 6.2, my - 1.4, .7, .7, { tone: 4 }); h.e(RED, 4.2, my + 1.2, 1.4, .8, { tone: 2 }); }
     else if (f === 'hurt' || f === 'ko') { h.e(I, 4.4, my, 1.9, 1.7, { tone: 0 }); if (f === 'ko') h.e(RED, 5.2, my + 1.4, 1.2, 1.5, { tone: 3 }); }
     else if (f === 'smile') { h.c(I, 2, my - .8, 4.4, my + .8, .6, .6, { tone: 0 }); h.c(I, 4.4, my + .8, 6.6, my - 1, .6, .6, { tone: 0 }); h.c(W, 3.2, my - .3, 5.6, my - .3, .6, .6, { tone: 4 }); }
     else if (f === 'grin') { h.poly(I, [[1.2, my - 2], [7.7, my - 2.1], [6.6, my + 1.1], [4.4, my + 1.9], [2.4, my + 1]], { tone: 0 }); h.poly(W, [[2, my - 1.4], [7, my - 1.5], [6.2, my + .3], [4.4, my + .7], [2.8, my + .3]], { tone: 4 }); }

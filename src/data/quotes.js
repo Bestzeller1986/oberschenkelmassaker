@@ -8,6 +8,10 @@
     start5: ['Fünf Stockwerke. Ohne Aufzug. Dafür büßt einer.', 'Oben angekommen. Jetzt nur kurz umfallen.'],
     hit: ['Das gibt einen blauen Oberschenkel!', 'Einmal Oberschenkel, bitte!', 'Das war erst das Aufwärmen!', 'Mit Gruß vom Kniegelenk!', 'Zack, Wadenwickel!', 'Da brauchst du Franzbranntwein!'],
     thigh: ['Jetzt gibt\'s Fleischbeschau!', 'Einmal Oberschenkel, bitte!', 'Das gibt einen blauen Oberschenkel!', 'Zum Mitnehmen oder hier essen?', 'Schenkelklopfer!', 'Morgen gehst du die Treppe rückwärts!'],
+    // Running Gag: Micha hat Matzes Tritte schon mehrmals abbekommen. Der erste Spruch kommt am häufigsten.
+    michaRuf: ['Ihr stellt euch ja an wie der Micha!'], michaRuf1: ['Du stellst dich ja an wie der Micha!'],
+    micha: ['Der Micha konnte fünf Tage nicht laufen!', 'Fünf Tage Sportverbot. Frag den Micha!', 'Hahaha! Genau so hat der Micha auch geguckt!'],
+    michaSpaet: ['Fünf Tage kein Missionar! Frag den Micha!', 'Beim Micha musste danach die Chefin nach oben!'], // selten
     rage: ['ICH! BIN! NICHT! ALT!', 'Rente? Mit 46? NIEMALS!', 'Doppelter Espresso, doppelter Ärger!'],
     knee: ['Knie an Großhirn!', 'Das Knie hat noch Garantie!', 'Orthopäden hassen diesen Trick!'],
     double: ['Doppelt hält besser!', 'Links! Rechts! Rundherum!', 'Zwei Beine, zwei Meinungen!'],
@@ -24,10 +28,10 @@
     pflaster: ['Ahhh, Wärme!', 'Klebt. Wirkt.'], brezel: ['Butter wär schön gewesen.', 'Kohlenhydrate, meine alten Freunde!'], espresso: ['Jetzt bin ich wach!', 'Doppelt. Schwarz. Gefährlich.'], magnesium: ['Krampf lass nach!'], knie: ['Eine goldene Kniescheibe! Passt sogar!', 'Ersatzteile kann man immer brauchen.'],
     shout: ['Nicht schon wieder dieser Oberschenkel!'], shout2: ['Das ist UNSER Hinterhof, Opa!'], shout3: ['Ü46-Kurs ist erst am Mittwoch, Opa!'],
     trip: ['Wer stellt denn hier eine Mülltonne hiiiin?!'], fear: ['Der Matze! Rette sich, wer Beine hat!'], call: ['Jungs! JUNGS!', 'Holt Verstärkung!'],
-    limp: ['Mein Schenkel ist BLAU!', 'Ich spür das Bein bis in die Zähne!', 'Mama, er hat\'s wieder getan!'],
+    limp: ['Mein Schenkel ist BLAU!', 'Ich spür das Bein bis in die Zähne!', 'Mama, er hat\'s wieder getan!', 'Jetzt weiß ich, wie\'s dem Micha ging!'],
     ehurt: ['Aua!', 'Uff!', 'Nicht da!', 'Autsch!', 'Mein Bein!', 'Unfair!'],
     baron: ['Mein Bordstein! MEIN BORDSTEIN!'], toni: ['Dich sortier ich in den Restmüll!'], siggi: ['Deckung hoch, Matthias!'], arthrose: ['Der Nächste, bitte!'], quad1: ['Niemand schlägt meine Quadrizepse.'], quad2: ['Du hast meinen Anzug ruiniert!'], quad3: ['JETZT WIRD GESTAMPFT!'],
-    duelwin: ['Mit 46 fängt der Spaß erst an!', 'War das alles?', 'Der Nächste, bitte!', 'Kühlpacks gibt\'s an der Theke.']
+    duelwin: ['Mit 46 fängt der Spaß erst an!', 'War das alles?', 'Der Nächste, bitte!', 'Kühlpacks gibt\'s an der Theke.', 'Fünf Tage Sportverbot. Frag den Micha!']
   };
   // Dialoge vor den Bosskämpfen: [Sprecher, Text]
   OM.DIALOG = {

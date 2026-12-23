@@ -59,6 +59,8 @@
     ...[0, 1, 2].flatMap(() => [[7, 2, P({ lean: -6, nt: 70, nk: 76, ft: 2, fk: 4, na: 96, ne: 50, fa: 128, fe: 34, f: 'smile' })], [4, 1, P({ lean: 6, nt: 78, nk: 84, ft: 4, fk: 8, na: 30, ne: 10, fa: 128, fe: 34, f: 'shout' })]]),
     [10, 3, P({ lean: -8, head: -8, nt: -14, nk: 2, ft: 16, fk: 4, na: 128, ne: 74, fa: 130, fe: 80, f: 'shout' })], [40, 1, P({ lean: -8, head: -8, nt: -14, nk: 2, ft: 16, fk: 4, na: 126, ne: 80, fa: 128, fe: 86, f: 'smile' })]]);
   cyc('taunt', 6, 44, a => P({ lean: -6 + sin(a) * 4, head: -8 + sin(a) * 5, nt: -12, nk: 6, ft: 16, fk: 8, na: -34, ne: 92, fa: 84 + 8 * sin(a), fe: 30, f: sin(a) > -.3 ? 'shout' : 'smile' }));
+  // Kaputtlachen: krümmt sich, hält den Bauch und klopft sich auf den Schenkel
+  cyc('laugh', 8, 40, a => P({ lean: 20 + sin(a) * 15, head: -16 + sin(a) * 12, nt: 10, nk: 26 + 8 * sin(a), ft: 26, fk: 30 + 8 * sin(a), na: 34 - 30 * max(0, cos(a)), ne: 38 + 62 * max(0, cos(a)), fa: 22, fe: 104, y: 1.5 * Math.abs(sin(a * 2)), f: 'laugh' }));
   cyc('dizzy', 6, 60, a => P({ lean: 14 + sin(a) * 14, head: 16 * cos(a), nt: -14 + 6 * sin(a), nk: 24, ft: 24, fk: 34, na: 4 + 10 * sin(a), ne: 12, fa: 10 - 10 * sin(a), fe: 12, f: 'ko' }));
   cyc('cower', 4, 16, a => P({ lean: 30, head: 24, nt: 14, nk: 80, ft: 46, fk: 84, na: 118, ne: 72, fa: 124, fe: 70, x: sin(a), f: 'hurt' }));
 

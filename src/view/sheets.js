@@ -4,7 +4,7 @@
   const FOE = ['idle', 'walk', 'run', 'limp', 'jump', 'fall', 'land', 'taunt', 'dizzy', 'hurtHi', 'hurtMid', 'hurtLow', 'fly', 'tumble', 'lie', 'getup', 'block'];
   /** Welche Animationen braucht dieser Kämpfer? */
   OM.animsFor = function (kind, duel) {
-    if (kind.startsWith('matze')) return [...FIGHT, 'double'];
+    if (kind.startsWith('matze')) return [...FIGHT, 'double', 'laugh'];
     if (duel) { const r = OM.ROSTER.find(q => q.id === kind); return r.kit ? [...FIGHT, OM.MOVES[r.kit].anim] : [...FIGHT, 'double']; }
     const d = OM.ENEMIES[kind], s = new Set(FOE), add = m => { if (m[0] === '@') { const k = m.slice(1); ({ charge: ['charge'], dropkick: ['crouch', 'dropkick'], flop: ['crouch', 'flop', 'backland'], quake: ['crouch', 'stomp'], roll: ['crouch', 'roll'], spin: ['spin'], tele: ['punchR'], orbs: [] })[k].forEach(a => s.add(a)); } else s.add(OM.MOVES[m].anim); };
     for (const l of [d.a, ...(d.phases || []).map(p => p.a), ...(d.forms || []).map(p => p.a)]) if (l) l.forEach(a => add(a[0]));
