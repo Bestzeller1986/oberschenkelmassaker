@@ -2,6 +2,9 @@
 (function (OM) {
   const step = (sc, dt, fn) => { sc.acc = Math.min(sc.acc + Math.min(dt, 100), OM.TICK * 4); let n = 0; while (sc.acc >= OM.TICK - .5) { sc.acc -= OM.TICK; fn(); n++; } return n; };
 
+  /** Ein Fehler bei Bild oder Ton darf das Spiel nicht anhalten: melden und weiterspielen. */
+  const safe = fn => { try { fn(); } catch (e) { console.error(e); } };
+
   // ---------- Titelbild: Matze trainiert vor dem grünen Haus ----------
   OM.TitleScene = class extends Phaser.Scene {
     constructor() { super('Title'); }
@@ -35,7 +38,7 @@
       OM.Audio.music(L.music); OM.UI.play(true, o.mode, 'story'); this.title = 0; this.idle = 0;
     }
     ev(e) {
-      const h = this.hud, w = this.w; this.st.handle(e);
+      const h = this.hud, w = this.w; safe(() => this.st.handle(e));
       switch (e.type) {
         case 'wave': break; case 'clear': h.go = 230; OM.Audio.play('go'); break;
         case 'bossintro': OM.Audio.music(this.w.L.boss.t === 'quad' ? 'quad' : 'boss'); this.bossName = e.a.def.name; OM.UI.dialog(OM.DIALOG[e.a.kind], e.a, w.fighters.slice().sort((a, b) => (b.kind === 'matze') - (a.kind === 'matze')), w.net ? null : () => w.endCut()); break;
@@ -70,7 +73,7 @@
         else { const a = one(0, inp), b = this.o.mode === 'local' ? one(1, in2) : 0; if (w.duo || w.player.no === 0) w.tick(a, b); else w.tick(0, a); for (const e of w.drain()) this.ev(e); if (this.noteT > 0 && --this.noteT === 0) this.hud.note = ''; }
         if (!inp && !w.cut) { if (++this.idle === 60 * 9) { this.st.say(w.player, OM.quote('idle', w.player.kind)); this.idle = 0; } } else this.idle = 0; if (w.player.hp < 22 && !this.low) { this.low = 1; this.st.say(w.player, OM.quote('low', w.player.kind)); } if (w.player.hp > 50) this.low = 0; });
       if (this.title++ === 14) { this.hud.slam(w.L.name, { s: 38, y: 122, life: 130, r: -3 }); this.sub = 1; } if (this.title === 34) this.hud.slam(w.L.sub, { s: 17, y: 160, life: 110, r: 0, grad: 0, c: '#ffffff' });
-      this.st.draw(); this.hud.g && this.hud.draw();
+      safe(() => this.st.draw()); if (this.hud.g) safe(() => this.hud.draw());
     }
   };
 
@@ -88,7 +91,7 @@
       OM.Audio.music(OM.pick(['boss', 'level5', 'level1', 'quad'])); OM.UI.play(true, o.mode);
     }
     ev(e) {
-      const h = this.hud; this.st.handle(e);
+      const h = this.hud; safe(() => this.st.handle(e));
       if (e.type === 'round') { h.slam(e.last ? 'LETZTE RUNDE' : `RUNDE ${e.n}`, { s: 52, y: 150, life: 62 }); OM.Audio.play('bell'); } else if (e.type === 'fight') { h.slam('AUF DIE SCHENKEL!', { s: 48, y: 150, life: 46 }); OM.Audio.play('hai'); }
       else if (e.type === 'ko') { h.slam(e.win < 0 ? 'DOPPEL-K.O.!' : e.time ? 'ZEIT VORBEI!' : 'K.O.!', { s: 80, y: 140, life: 100 }); if (e.perfect) setTimeout(() => h.g && h.slam('PERFEKT! OHNE KRATZER!', { s: 28, y: 200, life: 80 }), 700); OM.Audio.play('crowd', { at: .5, vol: .7 }); }
       else if (e.type === 'matchend' && !this.ended) { this.ended = true; OM.Flow.duelDone(e.win, this.o, this.w); } else if (e.type === 'comboend' && e.n >= 5) this.st.word(e.a.x, 120, `${e.n} TREFFER!`, 20);
@@ -99,7 +102,7 @@
       if (this.paused) return; const w = this.w, a = OM.Input.read(0), b = this.o.mode === 'local' ? OM.Input.read(1) : 0;
       const F = w.fighters, me = this.rb ? this.o.me : 0, ez = OM.Input.easy(), in0 = () => ez ? this.as[0].tick(a, w, F[me]) : a, in1 = () => ez ? this.as[1].tick(b, w, F[1]) : b; if (OM.Input.charge) OM.Input.charge(F[me].energy);
       step(this, dt, () => { if (this.rb) { if (this.ended) { this.tail = (this.tail || 0) + 1; if (this.tail % 6 === 0 && this.tail < 240) this.rb.packet(); return; } for (const e of this.rb.advance(in0())) this.ev(e); this.hud.note = this.rb.stall > 40 ? 'Verbindung stockt. Warte auf die andere Seite.' : ''; } else { w.tick(in0(), this.o.train ? 0 : this.cpu ? this.cpu.think(w, 1) : in1()); if (this.o.train) this.train(w); for (const e of w.drain()) this.ev(e); } });
-      this.st.draw(); this.hud.g && this.hud.draw();
+      safe(() => this.st.draw()); if (this.hud.g) safe(() => this.hud.draw());
     }
   };
 })(globalThis.OM);

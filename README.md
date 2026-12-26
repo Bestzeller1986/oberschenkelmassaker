@@ -16,7 +16,7 @@ Es gibt nichts zu installieren und nichts zu bauen.
 1. Projekt herunterladen (grüner Knopf „Code“, dann „Download ZIP“) und entpacken.
 2. `index.html` doppelklicken. Fertig.
 
-Für Online-Duelle muss das Spiel von einer Webadresse kommen. Lokal geht das zum Beispiel so:
+Für Online-Spiele muss das Spiel von einer Webadresse kommen. Lokal geht das zum Beispiel so:
 
 ```
 python3 -m http.server 8000
@@ -42,6 +42,10 @@ Auf Handy und iPad gibt es Stick und Knöpfe auf dem Bildschirm, wahlweise nur d
 
 In den Optionen lässt sich auf die Profi-Steuerung mit Tastenkombinationen umschalten. Tasten, Knopfgröße und
 Seitenwechsel für Linkshänder sind dort ebenfalls einstellbar. Die Befehlsliste steht unter „Steuerung“ und im Pausenmenü.
+
+## Koop
+
+Die Story geht auch zu zweit als Matze und Micha: online per Raumcode (jeder an seinem Gerät) oder an einem Gerät mit Tastatur und Gamepads. Es kommen mehr Gegner und die Bosse halten mehr aus. Wer liegt, steht wieder auf, wenn sich der andere kurz daneben stellt. Bricht online eine Seite ab, spielt die andere allein weiter. Weiter und Nochmal klickt der Gastgeber.
 
 ## Duell
 
@@ -70,7 +74,7 @@ tests/              Prüfungen für Node.js
 ```
 
 Die Logik läuft in festen Schritten von 1/60 Sekunde. Deshalb verhält sich das Spiel auf jedem Gerät gleich,
-und beide Seiten eines Online-Duells rechnen dasselbe.
+und beide Seiten eines Online-Spiels rechnen dasselbe.
 
 **Eigenes ändern:** Sprüche stehen in `src/data/quotes.js`, Level und Gegnerwellen in `src/data/levels.js`,
 Angriffswerte in `src/game/moves.js`, Gegnerwerte in `src/game/enemies.js`.
@@ -79,6 +83,7 @@ Bei Änderungen an der Spiellogik bitte `OM.VERSION` in `src/core/config.js` erh
 ## Tests
 
 ```
+node tests/coop.test.js      # Story zu zweit und Online-Abgleich
 node tests/duel.test.js      # Duell und Online-Abgleich mit künstlicher Verzögerung und Paketverlust
 node tests/easy.js 1 3       # dasselbe mit der einfachen Steuerung
 node tests/bot.js 1 3        # Bot spielt jedes Level dreimal auf mittlerer Schwierigkeit

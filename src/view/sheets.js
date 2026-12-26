@@ -13,20 +13,30 @@
     if (d.dodge) s.add('dodge'); if (kind === 'schlaeger') s.add('trip'); if (kind === 'flitzer' || kind === 'schlaeger') s.add('flee').add('cower');
     return [...s];
   };
+  /** Textur entfernen und die Zeichenfläche sofort freigeben; Safari räumt sonst zu spät auf und bricht ab. */
+  const drop = (scene, k) => { const im = scene.textures.get(k).getSourceImage(); scene.textures.remove(k); if (im && im.getContext) im.width = im.height = 1; };
   /** Generator: malt ein Sheet, Fortschritt per yield. Fehlende Animationen werden ergänzt. */
   OM.makeSheet = function* (scene, look, anims) {
-    const key = 'ch_' + look; if (scene.textures.exists(key)) { const have = scene.textures.get(key).om; if (anims.every(a => have.has(a))) return; scene.textures.remove(key); anims = [...new Set([...have, ...anims])]; }
-    const L = OM.LOOKS[look], s = L.scale || 1, w = Math.ceil(FW * s), h = Math.ceil(FH * s), list = anims.flatMap(a => OM.ANIMS[a].frames.map((f, i) => [a, i, f.p])), cols = Math.floor(2040 / w), rows = Math.ceil(list.length / cols);
-    const cv = document.createElement('canvas'); cv.width = cols * w; cv.height = rows * h; const c = cv.getContext('2d'), R = new OM.Raster(w, h), im = new ImageData(R.rgba, w, h);
-    for (let i = 0; i < list.length; i++) { const p = list[i][2]; R.clear(); OM.drawFigure(R, L, p, OX * s, OY * s); R.finish(); c.putImageData(im, (i % cols) * w, Math.floor(i / cols) * h); if (i % 24 === 23) yield i / list.length; }
-    const t = scene.textures.addCanvas(key, cv); list.forEach(([a, i], n) => t.add(a + i, 0, (n % cols) * w, Math.floor(n / cols) * h, w, h)); t.om = new Set(anims); t.fw = w; t.fh = h;
+    const key = 'ch_' + look; if (scene.textures.exists(key)) { const have = scene.textures.get(key).om; if (anims.every(a => have.has(a))) return; drop(scene, key); anims = [...new Set([...have, ...anims])]; }
+    const L = OM.LOOKS[look], s = L.scale || 1, w = Math.ceil(FW * s), h = Math.ceil(FH * s), list = anims.flatMap(a => OM.ANIMS[a].frames.map((f, i) => [a, i, f.p])), R = new OM.Raster(w, h), px = new Uint32Array(R.rgba.buffer), cut = [];
+    // Jedes Bild auf seinen sichtbaren Teil beschneiden: spart etwa zwei Drittel Speicher, wichtig am Handy.
+    for (let i = 0; i < list.length; i++) {
+      R.clear(); OM.drawFigure(R, L, list[i][2], OX * s, OY * s); R.finish(); let x0 = w, x1 = 0, y0 = h, y1 = 0;
+      for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++, k++) if (px[k] >>> 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < x0) x0 = x1 = y0 = y1 = 0; const W = x1 - x0 + 1, H = y1 - y0 + 1, d = new ImageData(W, H), to = new Uint32Array(d.data.buffer); for (let y = 0; y < H; y++) to.set(px.subarray((y0 + y) * w + x0, (y0 + y) * w + x1 + 1), y * W);
+      cut.push({ n: list[i][0] + list[i][1], d, x0, y0, W, H }); if (i % 24 === 23) yield i / list.length;
+    }
+    // In Reihen packen, hohe Bilder zuerst, je ein Pixel Abstand
+    cut.sort((a, b) => b.H - a.H); let X = 0, Y = 0, row = 0; for (const c of cut) { if (X + c.W > 2040) { X = 0; Y += row + 1; row = 0; } c.X = X; c.Y = Y; X += c.W + 1; row = Math.max(row, c.H); }
+    const cv = document.createElement('canvas'); cv.width = 2040; cv.height = Y + row; const g = cv.getContext('2d'); for (const c of cut) g.putImageData(c.d, c.X, c.Y);
+    const t = scene.textures.addCanvas(key, cv); for (const c of cut) t.add(c.n, 0, c.X, c.Y, c.W, c.H).setTrim(w, h, c.x0, c.y0, c.W, c.H); t.om = new Set(anims); t.fw = w; t.fh = h;
   };
-  OM.dropSheets = function (scene, keep) { for (const k of scene.textures.getTextureKeys()) if (k.startsWith('ch_') && !keep.includes(k.slice(3))) scene.textures.remove(k); };
+  OM.dropSheets = function (scene, keep) { for (const k of scene.textures.getTextureKeys()) if (k.startsWith('ch_') && !keep.includes(k.slice(3))) drop(scene, k); };
   const tex = (scene, key, fn) => { if (!scene.textures.exists(key)) scene.textures.addCanvas(key, fn()); return key; };
   OM.tex = tex;
   /** Kulisse eines Themas; back wird in Kacheln zerlegt (Texturgrenze älterer iPads). */
   OM.makeTheme = function* (scene, theme, L, id) {
-    if (OM.curTheme === id) return; for (const k of scene.textures.getTextureKeys()) if (k.startsWith('bg_')) scene.textures.remove(k);
+    if (OM.curTheme === id) return; for (const k of scene.textures.getTextureKeys()) if (k.startsWith('bg_')) drop(scene, k);
     const T = OM.THEMES[theme], mk = (n, w, fn) => { const p = new OM.Paint(w, OM.H); fn(p); scene.textures.addCanvas('bg_' + n, p.cv); };
     mk('sky', OM.MAX_W + 8, p => T.sky(p)); yield .1; mk('far', 1200, p => T.far(p)); yield .2; mk('mid', 1400, p => T.mid(p)); yield .4; mk('front', 1600, p => OM.paintFront(p, theme)); yield .5;
     L = Object.assign({}, L, { len: L.len + 150 }); const b = new OM.Paint(L.len, OM.H), li = []; T.back(b, L, li); OM.themeLights = li; yield .8;
