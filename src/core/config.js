@@ -2,7 +2,7 @@
  * damit das Spiel auch per Doppelklick auf index.html (file://) startet. */
 (function (root) {
   const OM = root.OM = root.OM || {};
-  OM.VERSION = '1.7.1';
+  OM.VERSION = '1.7.2';
   OM.H = 360;             // sichtbare Höhe in Pixel-Art-Pixeln
   OM.MIN_W = 480;         // 4:3 (iPad)
   OM.MAX_W = 872;         // 21:9-Monitore und sehr breite Handys

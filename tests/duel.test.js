@@ -13,4 +13,6 @@ for (const [lat, loss] of [[2, 0], [6, .05], [11, .15]]) {
   assert.strictEqual(S[0].sum(S[0].states[c]), S[1].sum(S[1].states[c]), 'Zustände laufen auseinander');
   console.log(`Verzögerung ${lat * 17} ms, Verlust ${loss * 100} %: ${S[0].f} Ticks, ${S[0].rolls} Korrekturen, Abgleiche ${S[0].fixes}, Treffer ${ev}`);
 }
+for (const r of OM.ROSTER) if (r.id !== 'matze' && r.id !== 'micha') assert(r.hp <= R('matze').hp - 5 && r.pow <= R('matze').pow - .05, r.id + ' ist stärker als die Hauptdarsteller');
+assert(R('micha').hp > R('matze').hp && R('micha').pow > R('matze').pow, 'Micha ist der Kräftigere');
 console.log('Duell-Tests bestanden');

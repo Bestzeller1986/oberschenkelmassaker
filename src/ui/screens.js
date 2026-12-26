@@ -7,7 +7,7 @@
   const logo = `<div class="logo" aria-label="Oberschenkelmassaker"><b data-t="OBERSCHENKEL">OBERSCHENKEL</b><b data-t="MASSAKER">MASSAKER</b><em>46 Jahre. Zwei Beine. Keine Gnade.</em></div>`;
   const N = OM.Net, fighters = (sel, a) => `<div class="roster">${OM.ROSTER.map(r => { const off = r.lock && D().open < r.lock; return `<button class="ch ${sel === r.id ? 'on' : ''}" data-a="${a}" data-v="${r.id}" ${off ? 'disabled' : ''}>${img(OM.face(r.id === 'matze' ? D().look : r.look))}${off ? '<i>🔒</i>' : ''}</button>`; }).join('')}</div>`;
   const stat = (n, v) => `<div class="stat"><span>${n}</span><i><b style="width:${OM.clamp(v, 8, 100)}%"></b></i></div>`;
-  const info = (id, look) => { const r = OM.ROSTER.find(q => q.id === id); return `<div class="finfo">${img(OM.pic(id === 'matze' ? look || D().look : r.look, 'idle', 0))}<div><h3>${r.name}</h3>${['Kraft', 'Tempo', 'Leben'].map((n, i) => stat(n, r.show ? r.show[i] : [(r.pow - .8) * 260, (r.spd - .7) * 160, (r.hp - 80) * 2.4][i])).join('')}<p>${r.info}</p><p class="sp">Spezial: ${r.sp}</p></div></div>`; };
+  const info = (id, look) => { const r = OM.ROSTER.find(q => q.id === id); return `<div class="finfo">${img(OM.pic(id === 'matze' ? look || D().look : r.look, 'idle', 0))}<div><h3>${r.name}</h3>${['Kraft', 'Tempo', 'Leben'].map((n, i) => stat(n, [(r.pow - .7) * 235, (r.spd - .7) * 160, (r.hp - 70) * 2][i])).join('')}<p>${r.info}</p><p class="sp">Spezial: ${r.sp}</p></div></div>`; };
 
   // Befehlsliste: [Name, Tasten, Bild (Animation, Bildnummer), Beschreibung]
   const CMD = OM.COMMANDS = [
