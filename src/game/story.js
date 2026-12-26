@@ -110,7 +110,7 @@
         q.t++; if (!q.fix) { q.vy = Math.min(8, q.vy + .3); q.y += q.vy; const g = this.groundAt({ x: q.x, y: q.y }, q.y - q.vy - 1); if (q.y > g) { q.y = g; q.vy = 0; } }
         for (const P of this.up()) if (!q.dead && Math.abs(q.x - P.x) < 24 && q.y > P.y - 100 && q.y - 20 < P.y + 4) {
           q.dead = true;
-          if (q.k === 'pflaster') { P.hp = Math.min(100, P.hp + 25); P.joint = Math.max(0, P.joint - 50); P.ache = 0; } else if (q.k === 'brezel') P.hp = Math.min(100, P.hp + 60); else if (q.k === 'espresso') P.gain(35); else if (q.k === 'magnesium') { P.joint = 0; P.stam = 100; P.gain(50); P.limp = 0; } else if (q.k === 'knie') { this.knees++; P.score += 1000; }
+          if (q.k === 'pflaster') { P.hp = Math.min(P.maxHp, P.hp + 25); P.joint = Math.max(0, P.joint - 50); P.ache = 0; } else if (q.k === 'brezel') P.hp = Math.min(P.maxHp, P.hp + 60); else if (q.k === 'espresso') P.gain(35); else if (q.k === 'magnesium') { P.joint = 0; P.stam = 100; P.gain(50); P.limp = 0; } else if (q.k === 'knie') { this.knees++; P.score += 1000; }
           P.score += 50; this.emit('pick', { k: q.k, x: q.x, y: q.y });
         }
       }
@@ -225,7 +225,7 @@
       const F = this.fighters, sec = Math.round(this.time / 60), hp = Math.round(F.reduce((s, f) => s + Math.max(0, f.hp), 0) / F.length), combo = Math.max(...F.map(f => f.maxCombo));
       const b = [['Restliche Energie', hp * 30], ['Zeitbonus', Math.max(0, this.L.par - sec) * 40], ['Beste Kombo', combo * 60], ['Leben übrig', this.lives * 1000], ['Goldene Kniescheiben', this.knees * 500]];
       const bonus = Math.round(b.reduce((s, x) => s + x[1], 0) * this.D.mul);
-      const q = hp / 100 * 1.4 + (this.lives - 1) * .7 + Math.min(1.2, combo / 25) + OM.clamp((this.L.par - sec) / this.L.par, 0, .6) + this.knees * .25;
+      const q = Math.min(1, hp / 100) * 1.4 + (this.lives - 1) * .7 + Math.min(1.2, combo / 25) + OM.clamp((this.L.par - sec) / this.L.par, 0, .6) + this.knees * .25;
       return { sec, bonus, lines: b, score: this.score + bonus, rank: OM.clamp(Math.floor(q), 0, 4), combo, knees: this.knees, lives: this.lives };
     }
   };

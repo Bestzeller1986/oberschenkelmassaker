@@ -1,27 +1,28 @@
 /* Duell 1 gegen 1: Runden, Zeit, Computergegner und Zustandssicherung für Online-Rollback. */
 (function (OM) {
   const I = OM.IN;
+  // Matze und Micha sind die Hauptdarsteller: bei Kraft und Leben liegt niemand über ihnen. Prüft tests/duel.test.js.
   // Jeder Duell-Kämpfer hat eine eigene Hauptattacke (kit) auf der Spezialtaste.
   OM.ROSTER = [
-    { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschlag', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
-    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 92, spd: 1.05, pow: .9, weight: 1.1, info: 'Einen Kopf größer als Matze und etwas flotter. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, ist trotzdem schneller da.' },
-    { id: 'geli', name: 'GELI FRITZ', look: 'geli', kit: 'strich', sp: 'Schlussstrich', hp: 85, spd: 1.05, pow: .88, weight: .85, show: [55, 74, 34], info: 'Generalin der Buchhaltung. Lineal, Bleistift, Kippe. Digital ist ihr egal, ihr Kreuz macht sie mit Tinte.' },
-    { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
-    { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
-    { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 110, spd: 0.8, pow: 1.04, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },
-    { id: 'treter', name: 'TRETER', look: 'treter', kit: 'eDouble', sp: 'Drehtritt', hp: 98, spd: 1.08, pow: 1, weight: .95, info: 'Kickt öfter, als er denkt.' },
-    { id: 'boxer', name: 'BOXER', look: 'boxer', kit: 'combo3', sp: 'Dreierkombo', hp: 112, spd: 1.08, pow: 1.12, weight: 1, info: 'Drei Schläge, eine Meinung.' },
-    { id: 'springer', name: 'SPRINGER', look: 'springer', kit: 'eDash', sp: 'Sprungangriff', hp: 104, spd: 1.2, pow: 1.08, weight: .85, info: 'Bodenkontakt überbewertet.' },
-    { id: 'gang', name: 'HINTERHOF-GANG', look: 'gang', kit: 'bat', sp: 'Knüppel aus dem Sack', hp: 114, spd: 1.04, pow: 1.12, weight: 1, info: 'Hat Holz dabei.' },
-    { id: 'dodger', name: 'AUSWEICHER', look: 'dodger', kit: 'eDouble', sp: 'Konterdreher', hp: 102, spd: 1.18, pow: 1.06, weight: .9, info: 'Schon wieder weg.' },
-    { id: 'baron', name: 'BORDSTEIN-BARON', look: 'baron', kit: 'slam', sp: 'Bordsteinbeben', hp: 102, spd: 0.84, pow: 0.98, weight: 1.45, lock: 1, info: 'Chef vom Gehweg. Freischalten: Level 1.' },
-    { id: 'toni', name: 'TONNEN-TONI', look: 'toni', kit: 'stomp', sp: 'Tonnenstampfer', hp: 112, spd: 0.78, pow: 1, weight: 1.5, lock: 2, info: 'Riecht nach Sieg. Freischalten: Level 2.' },
-    { id: 'siggi', name: 'SIGGI SEHNE', look: 'siggi', kit: 'eDouble', sp: 'Meisterdreher', hp: 94, spd: 1.1, pow: 0.94, weight: 1.05, lock: 3, info: 'Matzes alter Trainer. Freischalten: Level 3.' },
+    { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschlag', hp: 110, spd: 1.03, pow: 1.06, weight: 1, info: 'Der Meister. Die besten Oberschenkel der Stadt, und das weiß er.' },
+    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 116, spd: 1.05, pow: 1.09, weight: 1.15, info: 'Einen Kopf größer als Matze, stärker und etwas flotter. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
+    { id: 'geli', name: 'GELI FRITZ', look: 'geli', kit: 'strich', sp: 'Schlussstrich', hp: 85, spd: 1.05, pow: .88, weight: .85, info: 'Generalin der Buchhaltung. Lineal, Bleistift, Kippe. Digital ist ihr egal, ihr Kreuz macht sie mit Tinte.' },
+    { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 104, spd: 1, pow: .99, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
+    { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 101, spd: 1.3, pow: .99, weight: .85, info: 'Schnell weg, schnell wieder da.' },
+    { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 102, spd: 0.8, pow: .98, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },
+    { id: 'treter', name: 'TRETER', look: 'treter', kit: 'eDouble', sp: 'Drehtritt', hp: 98, spd: 1.08, pow: .97, weight: .95, info: 'Kickt öfter, als er denkt.' },
+    { id: 'boxer', name: 'BOXER', look: 'boxer', kit: 'combo3', sp: 'Dreierkombo', hp: 102, spd: 1.08, pow: .99, weight: 1, info: 'Drei Schläge, eine Meinung.' },
+    { id: 'springer', name: 'SPRINGER', look: 'springer', kit: 'eDash', sp: 'Sprungangriff', hp: 101, spd: 1.2, pow: .98, weight: .85, info: 'Bodenkontakt überbewertet.' },
+    { id: 'gang', name: 'HINTERHOF-GANG', look: 'gang', kit: 'bat', sp: 'Knüppel aus dem Sack', hp: 103, spd: 1.04, pow: .99, weight: 1, info: 'Hat Holz dabei.' },
+    { id: 'dodger', name: 'AUSWEICHER', look: 'dodger', kit: 'eDouble', sp: 'Konterdreher', hp: 100, spd: 1.18, pow: .98, weight: .9, info: 'Schon wieder weg.' },
+    { id: 'baron', name: 'BORDSTEIN-BARON', look: 'baron', kit: 'slam', sp: 'Bordsteinbeben', hp: 100, spd: 0.84, pow: .96, weight: 1.45, lock: 1, info: 'Chef vom Gehweg. Freischalten: Level 1.' },
+    { id: 'toni', name: 'TONNEN-TONI', look: 'toni', kit: 'stomp', sp: 'Tonnenstampfer', hp: 102, spd: 0.78, pow: .97, weight: 1.5, lock: 2, info: 'Riecht nach Sieg. Freischalten: Level 2.' },
+    { id: 'siggi', name: 'SIGGI SEHNE', look: 'siggi', kit: 'eDouble', sp: 'Meisterdreher', hp: 94, spd: 1.1, pow: .94, weight: 1.05, lock: 3, info: 'Matzes alter Trainer. Freischalten: Level 3.' },
     { id: 'arthrose', name: 'DR. ARTHROSE', look: 'arthrose', kit: 'stab', sp: 'Spritztour', hp: 98, spd: 1.08, pow: .94, weight: .95, lock: 4, info: 'Die Praxis ist eröffnet. Freischalten: Level 4.' },
     { id: 'quad', name: 'QUADFATHER', look: 'quad2', kit: 'eThigh', sp: 'Quadrizeps-Quittung', hp: 96, spd: .9, pow: .87, weight: 1.4, lock: 5, info: 'Ein Angebot, das du nicht ablehnen kannst. Freischalten: Level 5.' }
   ];
   /** Wer in der Story antreten kann. */
-  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: 1.06, pow: 1, weight: 1.1 }, geli: { name: 'GELI', kit: 'strich', spd: 1.06, pow: 1, weight: .9 } };
+  OM.HEROES = { matze: { name: 'MATZE', hp: 110, spd: 1.03, pow: 1.12, weight: 1.05 }, micha: { name: 'MICHA', kit: 'breit', hp: 120, spd: 1.06, pow: 1.24, weight: 1.25 }, geli: { name: 'GELI', kit: 'strich', spd: 1.06, pow: 1, weight: .9 } };
   /** Zwei verschiedene Koop-Figuren aus einer unsicheren Angabe. */
   OM.pair = (a, b) => { const K = Object.keys(OM.HEROES); if (!K.includes(a)) a = 'matze'; if (!K.includes(b) || a === b) b = K.find(k => k !== a); return [a, b]; };
   OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 35, strich: 36 };
