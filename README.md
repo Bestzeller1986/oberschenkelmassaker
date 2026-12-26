@@ -33,7 +33,7 @@ Am PC reicht eine Taste je Aktion. Sprinten, Decken, Umdrehen und die Kombos mac
 | Laufen | A / D | Pfeiltasten | | Stick |
 | Angriff (tippen oder halten) | J | X | links | X |
 | Low Kick, dann High Kick | K | C | | B |
-| Oberschenkelschläger | L | V | rechts | Y |
+| Oberschenkelschlag | L | V | rechts | Y |
 | Springen (auch doppelt) | Leertaste oder W | Pfeil hoch | | A |
 
 Extras, jeweils eine Taste: **I** Rentner-Rage, **U** Kinnhaken, **E** Rolle, **S** selbst blocken, **Esc** oder **P** Pause, **F** Vollbild.

@@ -46,7 +46,7 @@
       this.strikeWorld(a, box, hit, back);
       return any;
     }
-    freeze(hit) { this.stop = Math.max(this.stop, hit.stop); if (hit.slow) this.slow = Math.max(this.slow, hit.slow); }
+    freeze(hit) { this.stop = Math.max(this.stop, Math.round(hit.stop * .65)); if (hit.slow) this.slow = Math.max(this.slow, hit.slow); }
     strikeWorld(a, box) {   // Geschosse zurückschlagen
       for (const p of this.projs) {
         if (p.team === a.team || !OM.PROJ[p.k].reflect || p.dead) continue;

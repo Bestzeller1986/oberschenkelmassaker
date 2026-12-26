@@ -19,9 +19,9 @@
     jumpkick: { name: 'Sprungkick', air: 1, box: [0, 66, 2, 58], hits: [H(12, 4.2, 2.6, 'Mid', { stop: 6, sfx: 'kick', shake: 2 })], next: {} },
     toss: { name: 'Schwabenschleuder', anim: 'throw', rate: 1.7, box: [0, 36, 10, 90], hits: [H(14, -6.4, 7, 'Mid', { stop: 10, sfx: 'throw', shake: 4, grab: 1, word: 1, label: 'SCHWABENSCHLEUDER!' })], next: {} },
     // ---- Spezialattacken ----
-    thigh: { name: 'Oberschenkelschläger', cost: 35, special: 1, armor: 1, box: [-6, 92, 4, 80], vel: [[20, 26, 5]], cine: 14, hits: [H(42, 10.5, 7.6, 'Low', { stop: 16, slow: 44, sfx: 'thigh', shake: 12, breaker: 1, label: 'OBERSCHENKELMASSAKER!', big: 1, low: 1 })], next: {} },
-    knee: { name: '46er-Kniehammer', cost: 20, special: 1, armor: 1, box: [-4, 50, 14, 104], vel: [[3, 14, 7]], hits: [H(24, 3, 9.4, 'Mid', { stop: 12, sfx: 'knee', shake: 7, breaker: 1, label: 'KNIEHAMMER!' })], next: {} },
-    double: { name: 'Doppel-Oberschenkel', cost: 45, special: 1, armor: 1, box: [-8, 78, 4, 78], vel: [[8, 14, 3], [22, 28, 3]], back: 1, hits: [H(14, .6, 0, 'Low', { stop: 8, sfx: 'slap', low: 1, shake: 4 }), H(14, .6, 0, 'Low', { stop: 8, sfx: 'slap', low: 1, shake: 4 }), H(22, 8.6, 6.4, 'Low', { stop: 13, slow: 16, sfx: 'double', shake: 9, breaker: 1, label: 'DOPPEL-OBERSCHENKEL!' })], next: {} },
+    thigh: { name: 'Oberschenkelschlag', rate: 1.3, cost: 35, special: 1, armor: 1, box: [-6, 92, 4, 80], vel: [[18, 26, 7]], cine: 14, hits: [H(42, 10.5, 7.6, 'Low', { stop: 16, slow: 30, sfx: 'thigh', shake: 12, breaker: 1, label: 'OBERSCHENKELSCHLAG!', big: 1, low: 1 })], next: {} },
+    knee: { name: '46er-Kniehammer', rate: 1.2, cost: 20, special: 1, armor: 1, box: [-4, 50, 14, 104], vel: [[3, 14, 7]], hits: [H(24, 3, 9.4, 'Mid', { stop: 12, sfx: 'knee', shake: 7, breaker: 1, label: 'KNIEHAMMER!' })], next: {} },
+    double: { name: 'Doppel-Oberschenkel', rate: 1.2, cost: 45, special: 1, armor: 1, box: [-8, 78, 4, 78], vel: [[8, 14, 3], [22, 28, 3]], back: 1, hits: [H(14, .6, 0, 'Low', { stop: 8, sfx: 'slap', low: 1, shake: 4 }), H(14, .6, 0, 'Low', { stop: 8, sfx: 'slap', low: 1, shake: 4 }), H(22, 8.6, 6.4, 'Low', { stop: 13, slow: 16, sfx: 'double', shake: 9, breaker: 1, label: 'DOPPEL-OBERSCHENKEL!' })], next: {} },
     rage: { name: 'Rentner-Rage', cost: 75, special: 1, armor: 1, inv: 1, box: [-6, 74, 4, 100], vel: [[18, 60, 1.9]], hits: [...Array.from({ length: 7 }, (_, i) => H(8, .3, 0, i % 3 ? 'Hi' : 'Low', { stop: 2, sfx: i % 2 ? 'kick' : 'slap', stun: 26, low: i % 3 ? 0 : 1 })), H(24, 9.4, 7, 'Hi', { stop: 13, slow: 18, sfx: 'heavy', shake: 9, breaker: 1, label: 'RENTNER-RAGE!' })], next: {} },
     back: { name: 'Rücken ist egal', cost: 30, special: 1, air: 1, armor: 1, inv: 1, box: [-46, 62, 0, 62], hits: [H(30, 6, 7, 'Mid', { stop: 11, sfx: 'back', shake: 9, breaker: 1, label: 'RÜCKEN IST EGAL!' })], next: {}, land: 'backland' },
     backland: { name: '', special: 1, box: [-70, 78, 0, 40], armor: 1, hits: [H(14, 4, 5, 'Low', { stop: 7, sfx: 'thud', shake: 8 })], next: {} },
@@ -39,7 +39,7 @@
     eThigh: { anim: 'thigh', rate: .72, special: 1, armor: 1, box: [-6, 92, 4, 80], cine: 0, hits: [H(30, 9, 7, 'Low', { stop: 14, sfx: 'thigh', shake: 11, label: 'QUADRIZEPS-QUITTUNG!' })], vel: [[26, 34, 4]] },
     eDouble: { anim: 'double', rate: .85, box: [-8, 76, 4, 78], back: 1, hits: [H(9, .6, 0, 'Low', { sfx: 'slap' }), H(9, .6, 0, 'Low', { sfx: 'slap' }), H(14, 6, 5, 'Mid', { stop: 8, sfx: 'heavy', shake: 5 })], vel: [[9, 16, 2.6], [24, 30, 2.6]] },
     eDash: { anim: 'dashkick', rate: .8, box: [0, 78, 14, 62], vel: [[6, 30, 5.6]], hits: [H(13, 5, 4.4, 'Mid', { stop: 7, sfx: 'kick', shake: 4 })] },
-    breit: { name: 'Schräg durch die Tür', special: 1, armor: 1, box: [-6, 66, 8, 104], vel: [[23, 38, 7]], hits: [H(27, 9.5, 6.4, 'Mid', { stop: 13, slow: 18, sfx: 'heavy', shake: 10, breaker: 1, label: 'SCHRÄG DURCH DIE TÜR!', big: 1 })] },
+    breit: { name: 'Schrankwand', rate: 1.15, special: 1, armor: 1, box: [-6, 66, 8, 104], vel: [[23, 38, 9]], hits: [H(27, 9.5, 6.4, 'Mid', { stop: 13, slow: 18, sfx: 'heavy', shake: 10, breaker: 1, label: 'SCHRANKWAND!', big: 1 })] },
     sumBin: { anim: 'taunt', total: 50, active: [], box: [0, 0, 0, 0], hits: [], summon: 1 }
   };
   for (const [k, m] of Object.entries(OM.MOVES)) {

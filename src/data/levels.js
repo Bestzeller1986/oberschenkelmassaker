@@ -49,9 +49,9 @@
       boss: { x: 3380, t: 'quad' } }
   ];
   OM.DIFF = [
-    { name: 'GEMÜTLICH', sub: 'Für Leute mit Rücken', pow: .62, hp: .85, iq: 0, calm: 1.4, tok: 0, mul: .7 },
-    { name: 'MATZE-MODUS', sub: 'So wie früher', pow: .8, hp: 1, iq: .08, calm: 1, tok: 0, mul: 1 },
-    { name: 'OBERSCHENKELHÖLLE', sub: 'Morgen ist Muskelkater', pow: 1.25, hp: 1.2, iq: .3, calm: .75, tok: 1, mul: 1.5 }
+    { name: 'GEMÜTLICH', sub: 'Für Leute mit Rücken', pow: .5, hp: .8, iq: 0, calm: 1.5, tok: 0, mul: .7 },
+    { name: 'MATZE-MODUS', sub: 'So wie früher', pow: .64, hp: .95, iq: .06, calm: 1.15, tok: 0, mul: 1 },
+    { name: 'OBERSCHENKELHÖLLE', sub: 'Morgen ist Muskelkater', pow: 1.15, hp: 1.15, iq: .3, calm: .8, tok: 1, mul: 1.5 }
   ];
   OM.RANKS = [['WADENWICKEL', '#9aa4b8'], ['KNIESTRUMPF', '#8fd0a0'], ['STRAMMER SCHENKEL', '#6fc3ff'], ['MUSKELFASERRISS', '#ffb43a'], ['OBERSCHENKELMASSAKER', '#ff4a4a']];
 })(globalThis.OM);

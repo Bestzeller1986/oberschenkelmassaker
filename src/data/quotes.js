@@ -15,12 +15,12 @@
     // Matze zu Micha persönlich
     michaDu: ['Na Micha, wieder fünf Tage Pause?', 'Hahaha! Genau so hast du letztes Mal auch geguckt!', 'Oben Schrank, unten Aua!', 'Micha! Du stellst dich ja an wie der Micha!'], michaDuSpaet: ['Fünf Tage kein Missionar, Micha!', 'Sag der Chefin, sie muss wieder nach oben!'],
     // Micha selbst
-    breit: ['Ich muss schräg durch die Tür, wegen meiner Schultern!', 'Platz da, hier kommt mein Kreuz!'], pump: ['Krass, wie breit ich geworden bin!', 'Schau dir meinen Bizeps an!', 'Dreimal die Woche pumpen, Bruder!', 'Ich muss schräg durch die Tür, wegen meiner Schultern!'],
+    breit: ['Achtung, Schrankwand!', 'Breite Lieferung!', 'Platz da, hier kommt mein Kreuz!'], pump: ['Krass, wie breit ich geworden bin!', 'Schau dir meinen Bizeps an!', 'Dreimal die Woche pumpen, Bruder!', 'Die Tür war zu schmal. Jetzt ist sie weg!'],
     schenkel: ['Nicht schon wieder der Oberschenkel, Matze!', 'Aua! Matze! Ich hab morgen Training!', 'Das sind wieder fünf Tage, Matze!'], schenkelX: ['Nicht schon wieder der Oberschenkel!', 'Aua! Ich hab morgen Training!', 'Und morgen ist Beintag!'],
     'micha:start1': ['Ich bin breiter als der Gehweg!', 'Matze hat heute frei. Ich mach das.'], 'micha:start2': ['Passt mein Kreuz überhaupt in den Hinterhof?'], 'micha:start3': ['Mein Wohnzimmer! Wer hat meine Hantel?'], 'micha:start4': ['Nachts wächst der Muskel.', 'Es regnet. Gut, dass ich kein Shirt hab.'], 'micha:start5': ['Fünf Stockwerke? Und morgen ist Beintag!'],
     'micha:hit': ['Schau dir meinen Bizeps an!', 'Das war nur der Aufwärmsatz!', 'Noch eine Wiederholung?', 'Dreimal die Woche, Bruder!'], 'micha:thigh': ['Den hab ich vom Matze!', 'Jetzt weißt du, wie sich das anfühlt!'], 'micha:rage': ['ICH! BIN! BREIT!', 'Booster kickt!'], 'micha:knee': ['Den hab ich vom Matze!'],
     'micha:back': ['Autsch. Falsch abgelegt.', 'Das war kein sauberer Satz.'], 'micha:ache': ['Kurz Satzpause!', 'Uff. Wo ist mein Shake?'], 'micha:sprint': ['Cardio! Mein größter Feind!', 'Ich pumpe, ich laufe nicht!'], 'micha:fall': ['Zu breit für das Loch. Eigentlich.', 'Das war Absicht. Fast.'], 'micha:hexe': ['Muskelkater! Überall!'],
-    'micha:win': ['Krass, wie breit ich geworden bin!', 'Und jetzt ein Eiweißshake!', 'Schau dir meinen Bizeps an!'], 'micha:idle': ['Dreimal die Woche pumpen, Bruder!', 'Pause. Der Muskel wächst in der Ruhe.', 'Ich muss schräg durch die Tür, wegen meiner Schultern!'], 'micha:low': ['Ich humpel nicht. Ich hab Style.', 'Zieht ein bisschen im Oberschenkel.'], 'micha:revive': ['Noch eine Wiederholung!', 'Unkraut vergeht nicht. Kreuz auch nicht.'], 'micha:pitkill': ['Und tschüss!', 'Zu schmal zum Festhalten!'],
+    'micha:win': ['Krass, wie breit ich geworden bin!', 'Und jetzt ein Eiweißshake!', 'Schau dir meinen Bizeps an!'], 'micha:idle': ['Dreimal die Woche pumpen, Bruder!', 'Pause. Der Muskel wächst in der Ruhe.', 'Die Tür war zu schmal. Jetzt ist sie weg!'], 'micha:low': ['Ich humpel nicht. Ich hab Style.', 'Zieht ein bisschen im Oberschenkel.'], 'micha:revive': ['Noch eine Wiederholung!', 'Unkraut vergeht nicht. Kreuz auch nicht.'], 'micha:pitkill': ['Und tschüss!', 'Zu schmal zum Festhalten!'],
     // Koop
     antwort: ['Ich steh direkt neben dir, Matze!', 'Hey! Das hab ich gehört!', 'Sehr witzig, Matze.', 'Das waren höchstens vier Tage!'],
     down: ['Micha! Hilf mir mal hoch!', 'Ich lieg hier nur kurz. Hilf mir!', 'Kann mich wer aufheben?'], 'micha:down': ['Matze! Zieh mich hoch!', 'Hilf mir auf! Ich wieg halt was!', 'Das ist der Oberschenkel! Hilf mir!'],
@@ -50,7 +50,7 @@
   OM.TALK = [
     [['micha', 'Krass, wie breit ich geworden bin! Schau dir meinen Bizeps an!'], ['matze', 'Schön. Und was macht der Oberschenkel?']],
     [['matze', 'Micha! Na, kannst du wieder laufen?'], ['micha', 'Dreimal die Woche pumpen, Bruder! Heute bist DU dran!']],
-    [['micha', 'Ich musste schräg durch die Tür, wegen meiner Schultern!'], ['matze', 'Raus trägt man dich dann quer. Hahaha!']]
+    [['micha', 'Meine Schultern passen durch keine Tür mehr!'], ['matze', 'Raus trägt man dich dann quer. Hahaha!']]
   ];
   // Dialoge vor den Bosskämpfen: [Sprecher, Text]
   OM.DIALOG = {

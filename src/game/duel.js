@@ -3,8 +3,8 @@
   const I = OM.IN;
   // Jeder Duell-Kämpfer hat eine eigene Hauptattacke (kit) auf der Spezialtaste.
   OM.ROSTER = [
-    { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschläger', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
-    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schräg durch die Tür', hp: 94, spd: .91, pow: .94, weight: 1.35, show: [92, 40, 78], info: 'Einen Kopf größer als Matze. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
+    { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschlag', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
+    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 94, spd: .91, pow: .94, weight: 1.35, show: [92, 40, 78], info: 'Einen Kopf größer als Matze. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
     { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
     { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
     { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 110, spd: 0.8, pow: 1.04, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },

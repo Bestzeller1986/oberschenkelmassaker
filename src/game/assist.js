@@ -7,7 +7,7 @@
   const I = OM.IN, LR = I.L | I.R, ATT = I.PUNCH | I.KICK;
   const CHAIN = [[I.PUNCH, I.PUNCH, I.KICK], [I.KICK, I.KICK, I.KICK], [I.PUNCH, I.PUNCH, I.PUNCH]];
   OM.Assist = class {
-    constructor(guard = .85) { this.prev = 0; this.guard = guard; this.hold = 0; this.want = 0; this.pulse = 0; this.gap = 0; this.n = 0; this.c = 0; this.bit = 0; this.sp = 0; this.run = false; this.id = 0; this.seen = {}; this.dg = 0; }
+    constructor(guard = .85) { this.prev = 0; this.guard = guard; this.hold = 0; this.want = 0; this.pulse = 0; this.gap = 0; this.n = 0; this.c = 0; this.bit = 0; this.sp = 0; this.run = false; this.id = 0; this.seen = {}; this.dg = 0; this.rest = 0; }
     /** raw = gedrückte Tasten, w = Welt, f = eigener Kämpfer. Einmal je Tick aufrufen. */
     tick(raw, w, f) {
       const press = raw & ~this.prev; this.prev = raw; let out = I.EASY | raw & (LR | I.JUMP), lr = raw & LR, near = null, m = 1e9;
@@ -17,7 +17,7 @@
 
       // Sprinten: Richtung kurz halten. Vor der Erschöpfung wird von selbst langsamer gelaufen.
       this.hold = lr && lr === this.lr ? this.hold + 1 : 0; this.lr = lr; const low = this.run ? 12 : 55;
-      this.run = this.hold > 14 && f.stam > low && !(near && side === lr && dist < 70); if (this.run) out |= I.SPRINT;
+      this.run = this.hold > 8 && f.stam > low && !(near && side === lr && dist < 70); if (this.run) out |= I.SPRINT;
 
       // Rolle: unten + Sprung, oder die Ausweich- bzw. Sprinttaste
       if (press & (I.DODGE | I.SPRINT) || (press & I.JUMP && raw & I.D && f.ground && !w.onPlatform(f))) this.dg = 2;
@@ -26,16 +26,16 @@
 
       if (press & (I.SPEC | I.BIG)) {
         this.sp = 3; this.spm = press & I.BIG ? I.U : raw & (I.U | I.D);
-        // Umzingelt: der Oberschenkelschläger wird zum Rundumschlag
+        // Umzingelt: der Oberschenkelschlag wird zum Rundumschlag
         const c = foes.filter(e => Math.abs(e.x - f.x) < 95 && e.state !== 'lie'); if (!this.spm && !f.kit && f.ground && f.energy >= OM.COST('double') && (c.length > 2 || c.some(e => e.x > f.x) && c.some(e => e.x < f.x))) this.spm = I.D;
       }
-      if (this.sp > 0) { this.sp--; return out | I.SPEC | this.spm | (!lr && dist < 130 ? side : 0); }
+      if (this.sp > 0) { this.sp--; return out | I.SPEC | this.spm | (!lr && dist < 170 ? side : 0); }
 
       // Angriff: halten oder tippen, der Helfer drückt im richtigen Takt
       if (press & I.UPPER) this.up = 34; if (this.up > 0) { this.up--; if (f.ground && f.state !== 'move') return out | I.U | (this.up % 4 > 1 ? I.PUNCH : 0); if (f.state === 'move' && f.move === 'uppercut') this.up = 0; }
       if (press & ATT) { this.want = 2; this.kick = !!(press & I.KICK); } const on = raw & ATT || this.want > 0;
       if (f.state !== 'move') { if (f.state !== 'free' && f.state !== 'block') this.n = 0; } else if (f.moveId !== this.id) { this.id = f.moveId; this.n++; }
-      if (f.state === 'free' && !on) { if (this.n) this.c = (this.c + 1) % 3; this.n = 0; }
+      if (f.state === 'free' && !on) { if (++this.rest > 16) { if (this.n) this.c = (this.c + 1) % 3; this.n = 0; } } else this.rest = 0;   // kurze Pausen beim Tippen gehören zur Kombo
       if (this.pulse > 0) { this.pulse--; if (!this.pulse) this.gap = 3; return out | this.bit; }
       if (this.gap > 0) this.gap--;
       else if (on) {
@@ -49,7 +49,7 @@
         else if (free && (f.sprinting || f.sprintT > 0)) b = I.KICK;
         else if (this.kick) b = free ? I.D | I.KICK : I.KICK;                                     // Tritt-Taste: Low Kick, dann High Kick
         else b = CHAIN[this.c][Math.min(this.n, 2)];
-        if (!lr && dist < 110) b |= side;                                                         // zum Gegner drehen
+        if (dist < 140 && (!lr || lr !== side && dist < 60 && this.hold < 8)) b = b & ~LR | side, out &= ~LR;                                                         // zum Gegner drehen
         this.bit = b; this.pulse = 2; return out | b;
       }
       if (on) return out;

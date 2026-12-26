@@ -136,7 +136,7 @@
       if (w.L) { const P = w.player || F[0]; tx = F.length > 1 ? (F[0].x + F[1].x) / 2 : P.x + P.dir * 34 + P.vx * 8; if (w.lock) { lo = w.lock[0]; hi = w.lock[1]; if (hi - lo < vw) { const m = (lo + hi) / 2; lo = m - vw / 2; hi = m + vw / 2; } } lo = Math.max(0, lo); hi = Math.min(w.L.len, hi); if (hi - lo < vw) { if (lo <= 0) hi = vw; else lo = hi - vw; } }
       else tx = (F[0].x + F[1].x) / 2;
       if (OM.sidePad) { tx += OM.sidePad * .4; hi += OM.sidePad; }
-      tx = OM.clamp(tx, lo + vw / 2, Math.max(lo + vw / 2, hi - vw / 2)); if (this.cx === 0) this.cx = tx; this.cx += OM.clamp((tx - this.cx) * .1, -11, 11);
+      tx = OM.clamp(tx, lo + vw / 2, Math.max(lo + vw / 2, hi - vw / 2)); if (this.cx === 0) this.cx = tx; this.cx += OM.clamp((tx - this.cx) * .14, -14, 14);
       if (this.zoomT > 0) this.zoomT--; this.zoom += ((this.zoomT > 0 ? this.zoomW : 0) - this.zoom) * .2;
       // Im Duell rückt die Kamera heran, wenn die beiden nah beieinander sind
       const near = w.L ? 0 : OM.clamp(Math.min(vw / (Math.abs(F[0].x - F[1].x) + 300), 330 / (OM.GROUND + 46 - Math.min(F[0].y, F[1].y) + 190)) - 1, 0, .34); this.near = (this.near || 0) + (near - (this.near || 0)) * .05;

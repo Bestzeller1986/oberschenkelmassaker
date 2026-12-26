@@ -34,7 +34,7 @@
       if (m.armor && t <= m.lastActive) this.armor = 2;
       if (m.inv && t <= m.lastActive) this.inv = Math.max(this.inv, 2);
       if (m.vel) for (const [a, b, v] of m.vel) if (t >= a && t < b) this.vx = this.dir * v * (this.ground ? 1 : .9);
-      if (m.cine && !this.fired && t >= m.cine) { this.fired = 1; if (w.anyIn(this, [-6, 116, 0, 100])) { w.slow = Math.max(w.slow, 22); w.emit('cine', { a: this }); } }
+      if (m.cine && !this.fired && t >= m.cine) { this.fired = 1; if (w.anyIn(this, [-6, 116, 0, 100])) { w.slow = Math.max(w.slow, 12); w.emit('cine', { a: this }); } }
       for (let i = 0; i < m.active.length; i++) {
         const [a, b] = m.active[i];
         if (t < a || t >= b) continue;
@@ -125,7 +125,7 @@
           return true;
         }
         case 'lie': this.vx *= .8; if (this.dead) { if (this.st > 60 && this.removable) this.gone = true; } else if (this.st > (this.lieT || 26)) { this.juggle = 0; this.set('getup', 'getup'); } return true;
-        case 'getup': this.vx = 0; if (this.st >= 22) { this.set('free', 'idle'); this.inv = 14; } return true;
+        case 'getup': this.vx = 0; if (this.st >= (this.upT || 22)) { this.set('free', 'idle'); this.inv = this.safe || 14; } return true;
         case 'dizzy': this.vx *= .8; this.play('dizzy', true); if (this.st >= this.stun) this.set('free', 'idle'); return true;
       }
       return false;
