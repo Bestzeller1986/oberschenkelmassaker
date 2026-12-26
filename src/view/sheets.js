@@ -5,9 +5,10 @@
   /** Welche Animationen braucht dieser Kämpfer? */
   OM.animsFor = function (kind, duel) {
     if (kind.startsWith('matze')) return [...FIGHT, 'double', 'laugh'];
-    if (duel) { const r = OM.ROSTER.find(q => q.id === kind); return r.kit ? [...new Set([...FIGHT, OM.MOVES[r.kit].anim, ...Object.values(OM.LOOKS[r.look].swap || {})])] : [...FIGHT, 'double']; }
-    if (kind === 'micha') duel = 1;
-    if (duel) { const r = OM.ROSTER.find(q => q.id === kind); return [...new Set([...FIGHT, OM.MOVES[r.kit].anim, ...Object.values(OM.LOOKS[r.look].swap || {})])]; }
+    const own = Object.values(OM.OWN[kind] || {}).map(m => OM.MOVES[m].anim);
+    if (duel) { const r = OM.ROSTER.find(q => q.id === kind); return r.kit ? [...new Set([...FIGHT, OM.MOVES[r.kit].anim, ...Object.values(OM.LOOKS[r.look].swap || {}), ...own])] : [...FIGHT, 'double']; }
+    if (OM.HEROES[kind]) duel = 1;
+    if (duel) { const r = OM.ROSTER.find(q => q.id === kind); return [...new Set([...FIGHT, OM.MOVES[r.kit].anim, ...Object.values(OM.LOOKS[r.look].swap || {}), ...own])]; }
     const d = OM.ENEMIES[kind], s = new Set(FOE), add = m => { if (m[0] === '@') { const k = m.slice(1); ({ charge: ['charge'], dropkick: ['crouch', 'dropkick'], flop: ['crouch', 'flop', 'backland'], quake: ['crouch', 'stomp'], roll: ['crouch', 'roll'], spin: ['spin'], tele: ['punchR'], orbs: [] })[k].forEach(a => s.add(a)); } else s.add(OM.MOVES[m].anim); };
     for (const l of [d.a, ...(d.phases || []).map(p => p.a), ...(d.forms || []).map(p => p.a)]) if (l) l.forEach(a => add(a[0]));
     if (d.dodge) s.add('dodge'); if (kind === 'schlaeger') s.add('trip'); if (kind === 'flitzer' || kind === 'schlaeger') s.add('flee').add('cower');

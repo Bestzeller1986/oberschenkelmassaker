@@ -1,11 +1,11 @@
 /* Einfache Steuerung: jede Aktion ist ein einzelner Tastendruck, nichts muss kombiniert werden. Alles andere erledigt dieser Helfer.
  * Er macht aus den wenigen Tasten die vollen Eingabebits; die Spiellogik (und das Online-Duell) sieht nur diese.
- *  - Angriff antippen oder halten: wechselnde Kombos, passende Technik je nach Abstand und Richtung
+ *  - Schlag oder Tritt antippen oder halten: Kombos, passende Technik je nach Lage. Schlag bleibt Schlag, Tritt bleibt Tritt, gemischt gibt es den Doppelkick
  *  - Richtung länger halten: sprinten, ohne dass die Puste ausgeht
  *  - nichts drücken: Matze deckt sich selbst */
 (function (OM) {
   const I = OM.IN, LR = I.L | I.R, ATT = I.PUNCH | I.KICK;
-  const CHAIN = [[I.PUNCH, I.PUNCH, I.KICK], [I.KICK, I.KICK, I.KICK], [I.PUNCH, I.PUNCH, I.PUNCH]];
+  const KICKS = [I.D | I.KICK, I.KICK, I.D | I.KICK];   // Low Kick zuerst, jede zweite Folge beginnt mit dem Frontkick
   OM.Assist = class {
     constructor(guard = .85) { this.prev = 0; this.guard = guard; this.hold = 0; this.want = 0; this.pulse = 0; this.gap = 0; this.n = 0; this.c = 0; this.bit = 0; this.sp = 0; this.run = false; this.id = 0; this.seen = {}; this.dg = 0; this.rest = 0; }
     /** raw = gedrückte Tasten, w = Welt, f = eigener Kämpfer. Einmal je Tick aufrufen. */
@@ -33,7 +33,7 @@
 
       // Angriff: halten oder tippen, der Helfer drückt im richtigen Takt
       if (press & I.UPPER) this.up = 34; if (this.up > 0) { this.up--; if (f.ground && f.state !== 'move') return out | I.U | (this.up % 4 > 1 ? I.PUNCH : 0); if (f.state === 'move' && f.move === 'uppercut') this.up = 0; }
-      if (press & ATT) { this.want = 2; this.kick = !!(press & I.KICK); } const on = raw & ATT || this.want > 0;
+      if (press & ATT) { this.want = 1; this.kick = !!(press & I.KICK); } const on = raw & ATT || this.want > 0;
       if (f.state !== 'move') { if (f.state !== 'free' && f.state !== 'block') this.n = 0; } else if (f.moveId !== this.id) { this.id = f.moveId; this.n++; }
       if (f.state === 'free' && !on) { if (++this.rest > 16) { if (this.n) this.c = (this.c + 1) % 3; this.n = 0; } } else this.rest = 0;   // kurze Pausen beim Tippen gehören zur Kombo
       if (this.pulse > 0) { this.pulse--; if (!this.pulse) this.gap = 3; return out | this.bit; }
@@ -42,13 +42,13 @@
         if (this.want > 0) this.want--;
         if (this.n > 2 && f.state !== 'move') { this.n = 0; this.c = (this.c + 1) % 3; }
         let b; const free = f.state !== 'move';
-        if (!f.ground) b = !this.kick && near && dist < 44 && near.y > f.y + 24 ? I.PUNCH : I.KICK;
+        if (!f.ground) b = this.kick ? I.KICK : I.PUNCH;
         else if (free && near && dist < 46 && near.state === 'block') b = ATT;                    // Deckung? Werfen!
         else if (free && raw & I.U) b = I.U | I.PUNCH;
         else if (free && raw & I.D) b = I.D | I.KICK;
-        else if (free && (f.sprinting || f.sprintT > 0)) b = I.KICK;
-        else if (this.kick) b = free ? I.D | I.KICK : I.KICK;                                     // Tritt-Taste: Low Kick, dann High Kick
-        else b = CHAIN[this.c][Math.min(this.n, 2)];
+        else if (free && (f.sprinting || f.sprintT > 0)) b = this.kick ? I.KICK : I.PUNCH;                // aus dem Lauf: fliegender Kick oder Rammbock
+        else if (this.kick) b = free && !this.n ? KICKS[this.c] : I.KICK;
+        else b = I.PUNCH;
         if (dist < 140 && (!lr || lr !== side && dist < 60 && this.hold < 8)) b = b & ~LR | side, out &= ~LR;                                                         // zum Gegner drehen
         this.bit = b; this.pulse = 2; return out | b;
       }

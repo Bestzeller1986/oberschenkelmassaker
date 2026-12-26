@@ -5,12 +5,12 @@
 (function (OM) {
   const ST = { lean: 10, head: -4, tw: 0, hip: 0, nt: -20, nk: 24, ft: 32, fk: 24, na: 26, ne: 104, fa: 52, fe: 84, x: 0, y: 0, f: 'grim' };
   const P = (o, b = ST) => Object.assign({}, b, o);
-  const NUM = ['lean', 'head', 'tw', 'hip', 'nt', 'nk', 'ft', 'fk', 'na', 'ne', 'fa', 'fe', 'x', 'y', 'abs', 'rot', 'lie', 'toe', 'wp'];
+  const NUM = ['lean', 'head', 'tw', 'hip', 'nt', 'nk', 'ft', 'fk', 'na', 'ne', 'fa', 'fe', 'x', 'y', 'abs', 'rot', 'lie', 'toe', 'wp', 'wq'];
   const mix = (a, b, t) => {
     const o = Object.assign({}, b);
     for (const k of NUM) {
       if (b[k] === undefined && a[k] === undefined) continue;
-      if (k === 'abs' || k === 'lie' || k === 'wp') { o[k] = b[k] === undefined ? undefined : a[k] === undefined ? b[k] : a[k] + (b[k] - a[k]) * t; continue; }
+      if (k === 'abs' || k === 'lie' || k === 'wp' || k === 'wq') { o[k] = b[k] === undefined ? undefined : a[k] === undefined ? b[k] : a[k] + (b[k] - a[k]) * t; continue; }
       o[k] = (a[k] || 0) + ((b[k] || 0) - (a[k] || 0)) * t;
     }
     if (t < .5) o.f = a.f;
@@ -100,6 +100,18 @@
   def('mWin', [[10, 3, LAT], [12, 3, FLEX], ...[0, 1, 2].flatMap(() => [[8, 2, P({ ne: -114, fe: 116, y: 2, f: 'shout' }, FLEX)], [10, 2, FLEX]]), [40, 1, P({ ne: -112, fe: 114 }, FLEX)]]);
   const DOOR = P({ lean: 40, head: -22, tw: 1.3, hip: .8, x: 12, nt: -44, nk: 10, ft: 52, fk: 46, na: 26, ne: 128, fa: -30, fe: 70, f: 'shout' });
   def('breit', [[8, 3, FLEX], [8, 2, P({ ne: -114, fe: 116, y: 2, f: 'shout' }, FLEX)], [7, 2, P({ lean: 22, tw: -.6, x: -8, nt: 4, nk: 60, ft: 50, fk: 74, na: -40, ne: 90, fa: 60, fe: 90 })], [6, 2, DOOR, 'h'], [8, 2, P({ nt: -20, nk: 40, ft: 34, fk: 30 }, DOOR), 'h'], [6, 1, DOOR, 'h'], [16, 3, P({})]]);
+
+  // Geli Fritz: steht kerzengerade, klopft mit dem Lineal in die Hand und zieht zum Schluss den Strich
+  const GS = P({ lean: 3, head: 2, nt: -10, nk: 6, ft: 14, fk: 10, na: 18, ne: 74, fa: 34, fe: 62, wp: 30, wq: 60 });
+  cyc('gIdle', 8, 56, a => P({ lean: 3 + sin(a), na: 18, ne: 74 + 9 * max(0, sin(a * 2)), wp: -4 - 22 * max(0, sin(a * 2)), nk: 6 + 3 * sin(a), fk: 10 + 3 * sin(a), wave: sin(a) * .8 }, GS));
+  cyc('gWalk', 8, 32, a => P({ lean: 12, head: 2, nt: 21 * sin(a), nk: 8 + 30 * max(0, cos(a)), ft: -21 * sin(a), fk: 8 + 30 * max(0, -cos(a)), tw: -.2 * sin(a), na: 14 - 14 * sin(a), ne: 66, fa: 20 + 16 * sin(a), fe: 72, wp: 36, wave: sin(a * 2) }, GS));
+  def('gWin', [[10, 3, P({ lean: -2, head: 6, na: 58, ne: 50, wp: 80, fa: 70, fe: 60 }, GS)], ...[0, 1, 2].flatMap(() => [[7, 2, P({ lean: 4, head: 10, na: 58, ne: 50, wp: 80, fa: 84, fe: 44, wq: 40 }, GS)], [6, 2, P({ lean: 2, head: 8, na: 58, ne: 50, wp: 80, fa: 62, fe: 62, wq: 70 }, GS)]]), [10, 3, P({ lean: -5, head: -6, na: 146, ne: 24, wp: 10, fa: -30, fe: 96 }, GS)], [40, 1, P({ lean: -5, head: -6, na: 148, ne: 22, wp: 8, fa: -30, fe: 98 }, GS)]]);
+  def('gHieb', [[4, 2, P({ na: 150, ne: 40, wp: 40, tw: -.6, lean: 0, x: -2 }, GS)], [3, 1, P({ na: 80, ne: -4, wp: 8, tw: 1, lean: 18, x: 8, nt: -28, nk: 10, ft: 34, fk: 24, f: 'shout' }, GS), 'h'], [3, 1, P({ na: 54, ne: 0, wp: -6, tw: 1, lean: 20, x: 9, nt: -28, nk: 10, ft: 34, fk: 26, f: 'shout' }, GS), 'h'], [8, 2, GS]]);
+  def('gRueck', [[4, 2, P({ na: -10, ne: 20, wp: 20, tw: 1, lean: 16, x: 4 }, GS)], [3, 1, P({ na: 96, ne: -8, wp: 10, tw: .2, lean: 8, x: 9, nt: -30, nk: 10, ft: 36, fk: 24, f: 'shout' }, GS), 'h'], [4, 1, P({ na: 124, ne: 0, wp: 6, tw: -.3, lean: 2, x: 9, nt: -30, nk: 10, ft: 36, fk: 24, f: 'shout' }, GS), 'h'], [9, 2, GS]]);
+  def('gStich', [[4, 1, P({ fa: -30, fe: 120, tw: .7, lean: 4, x: -2, wq: 0 }, GS)], [3, 1, P({ fa: 92, fe: -4, wq: 0, tw: -1.1, lean: 20, x: 10, nt: -34, nk: 10, ft: 42, fk: 28, f: 'shout' }, GS), 'h'], [4, 1, P({ fa: 94, fe: -2, wq: 0, tw: -1.1, lean: 21, x: 11, nt: -34, nk: 10, ft: 42, fk: 28, f: 'shout' }, GS), 'h'], [9, 2, GS]]);
+  def('gBuch', [[5, 2, P({ na: 166, ne: 24, wp: 40, lean: -4, x: -2 }, GS)], [3, 1, P({ na: 74, ne: 0, wp: 6, tw: 1, lean: 20, x: 8, nt: -28, nk: 10, ft: 36, fk: 26, f: 'shout' }, GS), 'h'], [2, 1, P({ na: 46, ne: 4, wp: 0, tw: 1, lean: 22, x: 9, nt: -28, nk: 10, ft: 36, fk: 26, f: 'shout' }, GS), 'h'], [4, 1, P({ na: 10, ne: 30, wp: 10, lean: 26, tw: .6, x: 10, nk: 46, nt: 4, ft: 46, fk: 60 }, GS)], [3, 1, P({ na: 120, ne: 0, wp: 8, tw: 1, lean: 0, x: 14, y: 3, nt: -22, nk: 4, ft: 22, fk: 8, tip: 1, f: 'shout' }, GS), 'h'], [6, 1, P({ na: 152, ne: 6, wp: 6, tw: 1, lean: -6, x: 14, y: 4, nt: -22, nk: 4, ft: 22, fk: 8, tip: 1, f: 'shout' }, GS), 'h'], [11, 3, GS]]);
+  const STRICH = P({ lean: 34, head: -18, tw: 1.2, hip: .6, x: 14, nt: -46, nk: 8, ft: 56, fk: 44, na: 88, ne: -2, wp: 0, fa: -50, fe: 30, f: 'shout', wave: 2 }, GS);
+  def('gStrich', [[8, 3, P({ lean: 0, head: 8, na: 60, ne: 60, wp: 70, fa: 80, fe: 46, wq: 30 }, GS)], [10, 3, P({ lean: 26, head: -10, tw: -1, x: -9, nt: 0, nk: 50, ft: 46, fk: 66, na: -64, ne: 30, wp: 10, fa: 70, fe: 40 }, GS)], [4, 2, STRICH, 'h'], [12, 2, P({ na: 94, x: 15 }, STRICH), 'h'], [16, 3, GS]]);
 
   // ---------- Treffer ----------
   def('hurtHi', [[3, 1, P({ lean: -20, head: -26, na: 60, ne: 30, fa: 76, fe: 20, nt: -30, ft: 26, nk: 14, x: -3, f: 'hurt' })], [9, 1, P({ lean: -16, head: -18, na: 50, ne: 40, fa: 66, fe: 30, nt: -30, nk: 16, ft: 28, x: -3, f: 'hurt' })], [6, 2, P({ f: 'hurt' })]]);

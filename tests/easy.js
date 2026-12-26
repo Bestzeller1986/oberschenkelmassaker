@@ -5,7 +5,7 @@ function hand(w, s) {
   const go = (b, n) => { s.b = b; s.t = n; return b; }, pit = w.pits.find(q => P.x > q[0] - 50 && P.x < q[1]);
   if (pit && (!t || m > 60)) return P.ground ? go(I.R | I.JUMP, 14) : P.vy > 2 && P.y > 215 && P.jumps < 2 ? go(I.R | I.JUMP, 10) : I.R;
   if (!t || m > 420 && !w.lock) return I.R; const dir = t.x > P.x ? I.R : I.L; if (m > 62) return go(dir, 3); const q = Math.random();
-  if (P.energy >= 35 && q < .3) return go(I.SPEC, 4); if (q < s.rest) return go(0, 26); return go(I.PUNCH, 22);
+  if (P.energy >= 35 && q < .3) return go(I.SPEC, 4); if (q < s.rest) return go(0, 26); return go(q < .8 ? I.PUNCH : I.KICK, 22);
 }
 const diff = +(process.argv[2] || 1), runs = +(process.argv[3] || 3), rest = process.argv[4] === undefined ? .3 : +process.argv[4];
 OM.LEVELS.forEach((L, l) => {

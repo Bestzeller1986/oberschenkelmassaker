@@ -142,6 +142,42 @@
       for (const [u, v, x, y, t] of [[7.4, -8.4, 4.4, -13.4, 4], [4.4, -7.8, .6, -12.6, 1], [1, -7.4, -3.4, -11.6, 4], [-2.4, -7, -6.8, -9.6, 1], [-5, -5.4, -8.6, -6.4, 4]]) h.c(t > 2 ? H : D, u, v, x, y, .7, .35, { tone: t > 2 ? 4 : 2 });
       h.new(true); h.face = h.p.f === 'grim' || !h.p.f || h.p.f === 'smile' ? 'grin' : h.p.f; face(h, { brow: D, browW: 1.2, mouthY: 5.8 }); if (h.face === 'grin') h.e(WHITE, 6.6, 4.9, .7, .7, { tone: 4 }); } };
 
+  /* ---------- Geli Fritz: Buchhalterin in Generalsuniform, Kippe im Mund, kämpft mit Lineal und Bleistift ---------- */
+  const UNI = r('#5c6440'), WOOD = r('#e6c06a'), STOCK = r('#b08e7c');
+  const stick = (o, ramp, back, len, ra, rb, off) => { const { cap, wr, el } = o, a = Math.atan2(wr[1] - el[1], wr[0] - el[0]) - off * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), P = l => [wr[0] + c * l, wr[1] + s * l]; cap(ramp, P(-back), P(len), ra, rb, {}); return P; };
+  L.geli = { skin: r('#e4bfa4'), scale: .98, swap: { idle: 'gIdle', walk: 'gWalk', win: 'gWin', taunt: 'gWin' },
+    build: { thigh: 20, shin: 21, torso: 24, ua: 13.5, fa: 13.5, rTh: [5, 4], rSh: [3.6, 2.6], rUa: [3.4, 2.9], rFa: [3, 2.5], chest: 7.6, waist: 6.2, shW: 5.8, fist: 3.6, foot: 9, head: 1.12, neck: 3 },
+    top: { type: 'shirt', ramp: UNI, sleeve: 1, paint: ({ line, b, R, T, at, ell }) => { const t = b.torso;
+      R.poly(WHITE, [at(2, t + 1), at(7.6, t - 1), at(5, t - 8)].map(T), { a: 3, b: 2, inside: true }); ell(INK, at(5, t - 4.4), .9, 2.6, 0, { tone: 1 }); line(UNI, 5, 1, 5, t - 9, 0);
+      for (const v of [5, 9, 13]) ell(GOLD, at(6.2, v), .8, .8, 0, { tone: 4 });
+      ell(RED, at(6.8, t - 4), .9, 1.5, .5, {}); ell(RED, at(2.8, t - 4), .9, 1.5, -.5, {});                       // rote Kragenspiegel
+      for (const [u, v, c] of [[-1.8, 14.6, RED], [.2, 14.6, GOLD], [2.2, 14.6, WHITE], [-1.8, 12.9, GOLD], [.2, 12.9, RED]]) ell(c, at(u, v), .95, .7, 0, { tone: 3 });
+      ell(GOLD, at(-.6, 9.6), 1.5, 1.5, 0, { tone: 4 }); ell(RED, at(-.6, 9.6), .6, .6, 0, { tone: 3 }); } }, belt: r('#4a3028'), buckle: GOLD,
+    front: ({ ell, j }) => { ell(GOLD, [j.ns[0] - .4, j.ns[1] - 2.6], 4.4, 1.7, Math.atan2(j.sd[1], j.sd[0]), { tone: 3 }); for (const u of [-3, -1, 1, 3]) ell(GOLD, [j.ns[0] - .4 + u, j.ns[1] - .6], .5, 1.2, 0, { tone: 2 }); },
+    pants: { type: 'long', ramp: STOCK, wide: .2 }, skirt: o => { coat(UNI, .92)(o); }, shoe: r('#4a3028'), sole: BLACK,
+    weapon: o => { o.R.group(); const f = o.p.wp === undefined ? 62 : o.p.wp, P = stick(o, WOOD, 4, 37, 2.2, 2.2, f); for (let i = 6; i < 37; i += 4) { const [x, y] = P(i); o.ell(INK, [x, y], .55, i % 8 === 6 ? 1.5 : .8, 0, { tone: 0 }); } },
+    weapon2: o => { o.R.group(); const P = stick(o, r('#f0b429'), 3, 12, 1.2, 1.2, o.p.wq === undefined ? 20 : o.p.wq); o.cap(WHITE, P(12), P(14), 1.1, .7, {}); o.cap(INK, P(14), P(16), .6, .4, { tone: 0 }); o.cap(RED, P(-5), P(-3), 1.2, 1.2, {}); },
+    headFn: h => {
+      const G = r('#b4b2ba'), GD = r('#8b8894'), w = h.p.wave || 0;
+      // Pferdeschwanz hinter dem Kopf
+      h.new(true); h.c(G, -8, -5, -13.5, -2 + w, 2.6, 3, {}); h.c(G, -13.5, -2 + w, -15, 7 + w * 1.8, 3, 1.2, {}); h.c(GD, -12.6, -1 + w, -14.4, 5.4 + w * 1.6, .6, .5, { tone: 1 });
+      skull(h, { jaw: 3.4 }); h.new(true);
+      h.poly(G, [[-9, -1], [-9.4, -6], [-6.4, -10], [-.6, -11.6], [4.8, -10.8], [7.8, -7.6], [7.4, -5.6], [2, -7], [-3, -4.4], [-4.6, .4], [-6.4, 2]], { a: 3.2, b: 2 });
+      for (const [u, v, x, y] of [[5.6, -8, -5.6, -5.4], [2.6, -10, -7, -6.8], [-1, -5.8, -7.6, -3.4]]) h.c(GD, u, v, x, y, .4, .4, { tone: 1 });
+      h.e(RED, -8.6, -4.9, 1.7, 2.1, {});
+      // Generalsmütze: roter Streifen, Goldkordel, Adler ohne Land
+      h.new(true); h.poly(UNI, [[-9, -8.4], [-11.4, -13.6], [-6, -16.6], [3, -18.4], [10.6, -16.4], [11.6, -13], [8.8, -8.6]], { a: 4, b: 2.4 }); h.c(RED, -8.6, -8.2, 8.4, -8.6, 1.9, 1.9, {}); h.c(GOLD, -1, -6.7, 9, -7, .7, .7, { tone: 4 });
+      h.c(INK, 4, -6, 13.4, -4.2, 1.5, .8, { tone: 1 }); h.e(GOLD, 6.4, -12.6, 1.9, 1.7, {}); h.c(GOLD, 3.4, -13.4, 9.4, -13.6, .6, .6, { tone: 4 }); h.e(RED, 6.4, -12.6, .7, .7, { tone: 3 });
+      h.new(true); const f = h.face; h.face = f === 'smile' ? 'grim' : f; face(h, { brow: GD, browW: 1.1, mouthY: 6 });
+      if (h.face === 'grim') { h.c(INK, 2, 7.4, 2.8, 6.5, .5, .5, { tone: 0 }); h.c(INK, 6, 6.2, 6.8, 7.2, .5, .5, { tone: 0 }); }
+      h.c(h.skin, .2, 3.6, 1.2, 6.4, .4, .4, { tone: 1 }); h.c(h.skin, -.8, 2, -2.2, 2.8, .35, .35, { tone: 1 });
+      // Brille: runde, dunkle Fassung auf der Nase
+      const rim = (u, v, q) => { for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, b = a + Math.PI / 5; h.c(INK, u + Math.cos(a) * q, v + Math.sin(a) * q, u + Math.cos(b) * q, v + Math.sin(b) * q, .45, .45, { tone: 0 }); } };
+      rim(1.6, -.6, 2.9); rim(6.9, -.6, 2.5); h.c(INK, -1.3, -1, -4, -.8, .45, .45, { tone: 0 });
+      // Die Kippe geht nie aus. Rauch und Glimmen macht die Bühne.
+      h.new(true); h.c(r('#c98a4a'), 6.4, 6.2, 8.2, 6.5, .8, .8, {}); h.c(WHITE, 8.2, 6.5, 12.4, 7.2, .8, .8, { tone: 4 }); h.e(RED, 13, 7.3, .95, .95, { tone: 4 }); h.p.kippe = h.L(13.4, 7.3);
+    } };
+
   /* ---------- Bosse ---------- */
   L.baron = { skin: SK.pale, scale: 1.3, build: { torso: 28, ua: 15, fa: 14, rTh: [8.6, 6.6], rSh: [5.6, 4], rUa: [7.4, 6], rFa: [6, 4.4], chest: 15, waist: 12, belly: 9, shW: 11.5, fist: 6.2, head: 1 }, top: { type: 'jacket', ramp: r('#5a2a34'), sleeve: 1, paint: ({ line, b, R, T, at, ell, s }) => { R.poly(WHITE, [at(1, b.torso), at(12, b.torso - 1), at(9, 5), at(5, 5)].map(T), { a: 4, b: 2, inside: true }); for (let i = 0; i < 7; i++) ell(GOLD, at(1 + i * 1.7, b.torso - 3 - Math.sin(i / 6 * Math.PI) * 7), 1.5, 1.4, 0, { tone: i % 2 ? 4 : 3 }); ell(GOLD, at(6.4, b.torso - 12.5), 3, 3, 0, {}); } },
     pants: { type: 'long', ramp: r('#30303c') }, belt: BLACK, buckle: GOLD, shoe: r('#8a4a2a'), sole: BLACK,

@@ -33,10 +33,11 @@
         const id = air ? 'back' : S ? 'knee' : up ? 'rage' : down ? 'double' : 'thigh';
         const k = this.kit ? (air ? 'back' : up ? 'thigh' : down ? 'knee' : S ? 'rage' : this.kit) : id, c = OM.COST(k);
         if (this.energy >= c) return k;
+        if (this.inp & I.EASY && !air) for (const q of this.kit ? [this.kit, 'knee'] : ['thigh', 'knee']) if (this.energy >= OM.COST(q)) return q;   // reicht es dafür nicht, kommt die nächstkleinere
         this.w.emit('noenergy', { a: this }); return '';
       }
       if (air) return b === 'p' ? 'airpunch' : 'jumpkick';
-      if (this.bP > 0 && this.bK > 0 && !busy) return 'toss';
+      if (this.bP > 0 && (this.inp & I.EASY ? this.bK === this.bP : this.bK > 0) && !busy) return 'toss';   // einfache Steuerung: nie aus Versehen werfen
       if (cur) { const n = cur[b]; return n || (b === 'k' ? 'frontkick' : 'punchL'); }
       if (S) return b === 'p' ? 'ram' : 'dashkick';
       if (up) return b === 'p' ? 'uppercut' : 'highkick';
@@ -44,14 +45,15 @@
       return b === 'p' ? 'punchL' : 'frontkick';
     }
     tryAttack(inp) {
-      const b = this.bS > 0 ? 's' : this.bK > 0 ? 'k' : this.bP > 0 ? 'p' : '';
+      const ez = inp & I.EASY, both = this.bP > 0 && this.bK > 0, first = ez && both && this.bP < this.bK;   // zwei Tasten gemerkt: die ältere zuerst
+      const b = this.bS > 0 ? 's' : this.bK > 0 && !first ? 'k' : this.bP > 0 ? 'p' : '';
       if (!b) return false;
-      const id = this.pick(b, !this.ground, inp & I.U, inp & I.D);
+      let id = this.pick(b, !this.ground, inp & I.U, inp & I.D); id = OM.OWN[this.kind] && OM.OWN[this.kind][id] || id;
       if (b === 's') this.bS = 0;
       if (!id) return false;
       // Schlagen und Treten fast gleichzeitig = Wurf: kurz auf die zweite Taste warten
       if (b !== 's' && !(inp & I.EASY) && this.ground && this.state !== 'move' && !(this.bP > 0 && this.bK > 0) && Math.max(this.bP, this.bK) > BUF - 2) return false;
-      this.bP = this.bK = 0;
+      if (ez && both && this.bP !== this.bK && b !== 's') { if (b === 'k') this.bK = 0; else this.bP = 0; } else this.bP = this.bK = 0;
       const m = OM.MOVES[id];
       if (m.special) { this.energy -= OM.COST(id); this.used++; if (id === 'rage') this.rageT = 300; }
       const wantDir = inp & I.L ? -1 : inp & I.R ? 1 : 0; if (wantDir && this.state !== 'move') this.dir = wantDir;

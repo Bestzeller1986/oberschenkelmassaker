@@ -30,8 +30,8 @@
 
   // ---------- Story ----------
   F.story = (level, o = {}) => once(async () => {
-    await F.halt(); const L = OM.LEVELS[level], d = Object.assign({ level, diff: S().diff, lives: 3, score: 0 }, o), kinds = new Set(); d.hero = d.hero || S().hero; d.look = d.hero === 'micha' ? 'micha' : S().look;
-    if (d.heroes) d.looks = d.heroes.map((h, i) => h === 'micha' ? 'micha' : d.mode === 'online' ? (d.looks && d.looks[i]) || 'matze' : S().look);
+    await F.halt(); const L = OM.LEVELS[level], d = Object.assign({ level, diff: S().diff, lives: 3, score: 0 }, o), kinds = new Set(); d.hero = d.hero || S().hero; d.look = d.hero === 'matze' ? S().look : d.hero;
+    if (d.heroes) d.looks = d.heroes.map((h, i) => h !== 'matze' ? h : d.mode === 'online' ? (d.looks && d.looks[i]) || 'matze' : S().look);
     for (const w of L.waves) for (const g of w.g) for (const s of g.split(' ')) kinds.add(s.split(':')[0]); L.gags.forEach(g => kinds.add(g.t)); kinds.add(L.boss.t); const m = OM.ENEMIES[L.boss.t].minion; if (m) kinds.add(m);
     const need = [...new Set(d.looks || [d.look])].map(l => [l, OM.animsFor(l)]); for (const k of kinds) { const e = OM.ENEMIES[k], an = OM.animsFor(k); for (const l of e.forms ? e.forms.map(f => f.look) : [e.look]) need.push([l, an]); }
     OM.dropSheets(sc(), need.map(n => n[0])); await F.load([...need.map(n => sheet(...n)), theme(L.theme, L, 'L' + level), track(L.music), track(L.boss.t === 'quad' ? 'quad' : 'boss'), track('win'), track('lose')]);

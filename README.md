@@ -31,8 +31,8 @@ Am PC reicht eine Taste je Aktion. Sprinten, Decken, Umdrehen und die Kombos mac
 | | Tastatur | andere Hand | Maus | Gamepad (Xbox) |
 |---|---|---|---|---|
 | Laufen | A / D | Pfeiltasten | | Stick |
-| Angriff (tippen oder halten) | J | X | links | X |
-| Low Kick, dann High Kick | K | C | | B |
+| Schlag (tippen oder halten) | J | X | links | X |
+| Tritt (Low Kick, dann High Kick) | K | C | | B |
 | Oberschenkelschlag | L | V | rechts | Y |
 | Springen (auch doppelt) | Leertaste oder W | Pfeil hoch | | A |
 
@@ -45,7 +45,7 @@ Seitenwechsel für Linkshänder sind dort ebenfalls einstellbar. Die Befehlslist
 
 ## Koop
 
-Die Story geht auch zu zweit als Matze und Micha: online per Raumcode (jeder an seinem Gerät) oder an einem Gerät mit Tastatur und Gamepads. Es kommen mehr Gegner und die Bosse halten mehr aus. Wer liegt, steht wieder auf, wenn sich der andere kurz daneben stellt. Bricht online eine Seite ab, spielt die andere allein weiter. Weiter und Nochmal klickt der Gastgeber.
+Die Story geht auch zu zweit mit zwei von drei Figuren (Matze, Micha, Geli Fritz): online per Raumcode (jeder an seinem Gerät) oder an einem Gerät mit Tastatur und Gamepads. Es kommen mehr Gegner und die Bosse halten mehr aus. Wer liegt, steht wieder auf, wenn sich der andere kurz daneben stellt. Bricht online eine Seite ab, spielt die andere allein weiter. Weiter und Nochmal klickt der Gastgeber.
 
 ## Duell
 

@@ -104,10 +104,9 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 14rem; he
 .canfull.playing:not(.menu) #fullbtn { left: calc(50% + 1.7rem); right: auto; top: calc(var(--gt) + .4rem); height: 2.4rem; padding: 0 .65rem; background: #160a1a88; color: var(--cream); border: 0; } .playing:not(.menu) #fullbtn span { display: none; } .duelmode.canfull.playing:not(.menu) #fullbtn { top: calc(var(--gt) + 4.6rem); }
 @media (pointer: coarse) { .canfull.playing:not(.menu) #fullbtn { display: none; } }
 .portrait #fullbtn { top: auto; bottom: max(1.6rem, env(safe-area-inset-bottom)); right: 50%; transform: translateX(50%); }
-.two2 [data-v=matze] img { height: 7.6rem !important; margin-top: 2.2rem; } .two2 [data-v=micha] img { height: 9.8rem !important; }
+.heroes [data-v=matze] img, .heroes [data-v=geli] img { height: 7.6rem; margin-top: 2.2rem; } .heroes [data-v=micha] img { height: 9.8rem; } .portrait .heroes .card img { height: 6.5rem; margin-top: 0; }
 .two3 { grid-template-columns: 1fr 1fr; max-width: 46rem; margin-inline: auto; } .pair { display: flex; justify-content: center; align-items: flex-end; } .pair img { height: 5.8rem !important; } .pair img + img { height: 7.1rem !important; margin-left: -1.6rem; }
 .seg button:disabled { opacity: .45; } .seg button.on:disabled { opacity: 1; }
-.two2 { grid-template-columns: 1fr 1fr !important; max-width: 44rem; margin-inline: auto; }
 .steps { text-align: left; margin: .4rem 0 0 1.4rem; font-size: 1.15rem; line-height: 1.5; }
 @media (pointer: coarse) { .playing #touch { display: block; } } .playing.touchy #touch { display: block; } .playing.duo #touch { display: none; } body:has(#dialog.on) #touch, .menu #touch, .menu #pausebtn { display: none !important; }
 #touch { position: fixed; inset: 0; z-index: 10; --u: calc(.86rem * var(--ts)); opacity: var(--ta); }
@@ -120,18 +119,19 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 14rem; he
 .portrait #touch::before { content: 'Quer gehalten wird alles größer.'; position: absolute; top: calc(var(--gb) + 3.6rem); left: 0; right: 0; text-align: center; color: #d8c0d8; font-size: .95rem; }
 .portrait #touch { --u: calc(1rem * var(--ts)); } .portrait .stick { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem); width: calc(var(--u) * 8.4); height: calc(var(--u) * 8.4); left: 1rem; } .portrait .btns { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3rem); right: .5rem; transform: scale(.98); transform-origin: 100% 100%; } .portrait.swap .stick { left: auto; right: 1rem; } .portrait.swap .btns { right: auto; left: .5rem; transform: scale(-.98, .98); transform-origin: 50% 100%; }
 
-body:not(.portrait) .s-chars .body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4rem; align-items: start; } .s-chars .roster { grid-template-columns: repeat(5, 1fr); } .s-chars .ch { height: 4.8rem; } .s-chars .finfo { margin: 0; }
+body:not(.portrait) .s-chars .body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4rem; align-items: start; } .s-chars .roster { grid-template-columns: repeat(6, 1fr); } .s-chars .ch { height: 4.8rem; } .s-chars .finfo { margin: 0; }
 .s-lobby .slot { min-height: 0; height: 7.6rem; width: 15rem; display: grid; grid-template-columns: 6rem 1fr; text-align: left; align-content: center; justify-items: start; column-gap: .5rem; } .s-lobby .slot img { grid-row: 1/4; height: 6.4rem; } .s-lobby .slot.wait { display: flex; } .s-duelres .slot { height: 8.6rem; min-height: 0; } .s-duelres .slot img { height: 5.2rem; } .s-duelres .lobby { margin: .2rem 0 0; }
 
-/* Einfache Steuerung: drei große Knöpfe */
-.easy .tb.kick, .easy .tb.block { display: none; }
-.easy .tb.dodge { right: calc(var(--u) * 10.6); bottom: calc(var(--u) * 5.4); width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); }
-.easy .btns { width: calc(var(--u) * 14.4); height: calc(var(--u) * 11); }
-.easy .tb.punch { right: 0; bottom: 0; width: calc(var(--u) * 6.8); height: calc(var(--u) * 6.8); font-size: calc(var(--u) * 1.55); }
-.easy .tb.jump { right: calc(var(--u) * 7.4); bottom: 0; width: calc(var(--u) * 5); height: calc(var(--u) * 5); font-size: calc(var(--u) * 1.2); }
-.easy .tb.spec { right: calc(var(--u) * 5); bottom: calc(var(--u) * 5.9); width: calc(var(--u) * 5.2); height: calc(var(--u) * 5.2); font-size: calc(var(--u) * 1.2); }
+/* Einfache Steuerung: fünf Knöpfe im Bogen um den rechten Daumen, Schlag am größten */
+.easy .tb.dodge { display: none; }
+.easy .btns { width: calc(var(--u) * 15); height: calc(var(--u) * 11.6); }
+.easy .tb.punch { right: calc(var(--u) * 0.90); bottom: calc(var(--u) * 0.40); width: calc(var(--u) * 5.8); height: calc(var(--u) * 5.8); font-size: calc(var(--u) * 1.5); }
+.easy .tb.kick { right: calc(var(--u) * 7.40); bottom: calc(var(--u) * 0.00); width: calc(var(--u) * 4.8); height: calc(var(--u) * 4.8); font-size: calc(var(--u) * 1.3); }
+.easy .tb.jump { right: calc(var(--u) * 0.35); bottom: calc(var(--u) * 7.05); width: calc(var(--u) * 4.3); height: calc(var(--u) * 4.3); font-size: calc(var(--u) * 1.1); }
+.easy .tb.block { right: calc(var(--u) * 5.70); bottom: calc(var(--u) * 5.50); width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); font-size: calc(var(--u) * 1.1); }
+.easy .tb.spec { right: calc(var(--u) * 10.90); bottom: calc(var(--u) * 5.30); width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); font-size: calc(var(--u) * 1); }
 .tb.spec.low { filter: grayscale(.8) brightness(.7); } .tb.spec.full { animation: ready .8s ease-in-out infinite; } @keyframes ready { 50% { box-shadow: inset 0 -.35rem 0 #0004, 0 0 0 .45rem #ffe04a; } }
-.easy .stick { opacity: .8; }
+.easy .stick { opacity: .8; } .portrait.easy #touch { --u: calc(.93rem * var(--ts)); }
 
 /* ---------- Hochformat ---------- */
 .portrait .title { background: none; padding: max(1.4rem, env(safe-area-inset-top)) 1rem 1rem; } .portrait .logo b { font-size: 3.7rem; } .portrait .logo b + b { font-size: 5.2rem; } .portrait .logo { transform-origin: 50% 50%; }

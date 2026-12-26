@@ -40,6 +40,12 @@
     eDouble: { anim: 'double', rate: .85, box: [-8, 76, 4, 78], back: 1, hits: [H(9, .6, 0, 'Low', { sfx: 'slap' }), H(9, .6, 0, 'Low', { sfx: 'slap' }), H(14, 6, 5, 'Mid', { stop: 8, sfx: 'heavy', shake: 5 })], vel: [[9, 16, 2.6], [24, 30, 2.6]] },
     eDash: { anim: 'dashkick', rate: .8, box: [0, 78, 14, 62], vel: [[6, 30, 5.6]], hits: [H(13, 5, 4.4, 'Mid', { stop: 7, sfx: 'kick', shake: 4 })] },
     breit: { name: 'Schrankwand', rate: 1.15, special: 1, armor: 1, box: [-6, 66, 8, 104], vel: [[23, 38, 9]], hits: [H(27, 9.5, 6.4, 'Mid', { stop: 13, slow: 18, sfx: 'heavy', shake: 10, breaker: 1, label: 'SCHRANKWAND!', big: 1 })] },
+    // ---- Geli Fritz: ersetzt die gleichnamigen Grundangriffe, siehe OM.OWN ----
+    gHieb: { name: 'Linealhieb', box: [4, 76, 26, 90], hits: [H(6, 1.6, 0, 'Hi', { stop: 3, sfx: 'slap' })], next: { p: 'punchR', k: 'lowkick' } },
+    gRueck: { name: 'Rückseite beachten', box: [4, 78, 30, 104], hits: [H(8, 2.2, 0, 'Hi', { stop: 4, sfx: 'slap' })], next: { p: 'uppercut', k: 'doublekick' } },
+    gStich: { name: 'Bleistiftstich', box: [6, 72, 34, 80], hits: [H(9, 3, 0, 'Mid', { stop: 5, sfx: 'stab' })], next: { k: 'lowkick', p: 'punchR' } },
+    gBuch: { name: 'Doppelte Buchführung', box: [4, 80, 6, 120], hits: [H(7, 1, 0, 'Hi', { stop: 5, sfx: 'slap' }), H(13, 4.6, 5.6, 'Hi', { stop: 8, sfx: 'bat', shake: 4, word: 1 })], next: {} },
+    strich: { name: 'Schlussstrich', anim: 'gStrich', rate: 1.2, special: 1, armor: 1, box: [-6, 96, 6, 96], vel: [[17, 30, 9]], hits: [H(28, 9, 6.6, 'Mid', { stop: 13, slow: 18, sfx: 'bat', shake: 9, breaker: 1, label: 'SCHLUSSSTRICH!', big: 1 })] },
     sumBin: { anim: 'taunt', total: 50, active: [], box: [0, 0, 0, 0], hits: [], summon: 1 }
   };
   for (const [k, m] of Object.entries(OM.MOVES)) {
@@ -47,6 +53,8 @@
     const a = OM.ANIMS[m.anim]; m.active = m.active || a.active; m.total = m.total || a.total; m.rate = m.rate || 1; m.next = m.next || null;
     m.lastActive = m.active.length ? m.active[m.active.length - 1][1] : 0;
   }
+  /** Eigene Grundangriffe einer Figur: Standardangriff -> Ersatz. */
+  OM.OWN = { geli: { punchL: 'gHieb', punchR: 'gRueck', frontkick: 'gStich', doublekick: 'gBuch' } };
   /** Fortlaufende Zustandsangriffe (Sprint, Sprung, Drehung). */
   OM.CONTACT = {
     charge: H(16, 6.5, 5, 'Mid', { stop: 8, sfx: 'heavy', shake: 6 }), flop: H(18, 5, 6, 'Mid', { stop: 9, sfx: 'thud', shake: 8 }),

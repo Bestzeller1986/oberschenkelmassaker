@@ -5,6 +5,7 @@
   OM.ROSTER = [
     { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschlag', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
     { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 94, spd: .91, pow: .94, weight: 1.35, show: [92, 40, 78], info: 'Einen Kopf größer als Matze. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
+    { id: 'geli', name: 'GELI FRITZ', look: 'geli', kit: 'strich', sp: 'Schlussstrich', hp: 85, spd: 1.05, pow: .88, weight: .85, show: [55, 74, 34], info: 'Generalin der Buchhaltung. Lineal, Bleistift, Kippe. Digital ist ihr egal, ihr Kreuz macht sie mit Tinte.' },
     { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
     { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
     { id: 'protz', name: 'MUSKELPROTZ', look: 'protz', kit: 'slam', sp: 'Bodenschelle', hp: 110, spd: 0.8, pow: 1.04, weight: 1.4, info: 'Langsam. Dafür tut alles weh.' },
@@ -20,8 +21,10 @@
     { id: 'quad', name: 'QUADFATHER', look: 'quad2', kit: 'eThigh', sp: 'Quadrizeps-Quittung', hp: 96, spd: .9, pow: .87, weight: 1.4, lock: 5, info: 'Ein Angebot, das du nicht ablehnen kannst. Freischalten: Level 5.' }
   ];
   /** Wer in der Story antreten kann. */
-  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: .97, pow: 1.08, weight: 1.25 } };
-  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 36 };
+  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: .97, pow: 1.08, weight: 1.25 }, geli: { name: 'GELI', kit: 'strich', spd: 1.06, pow: 1, weight: .9 } };
+  /** Zwei verschiedene Koop-Figuren aus einer unsicheren Angabe. */
+  OM.pair = (a, b) => { const K = Object.keys(OM.HEROES); if (!K.includes(a)) a = 'matze'; if (!K.includes(b) || a === b) b = K.find(k => k !== a); return [a, b]; };
+  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 36, strich: 36 };
   OM.STAGES = [['strasse', 'Ludwigsburger Straße'], ['hinterhof', 'Hinterhof'], ['studio', 'Kickbox-Studio'], ['nacht', 'Regennacht'], ['finale', 'Dachterrasse']];
 
   const SKIP = new Set(['w', 'def', 'look0']);
@@ -33,7 +36,7 @@
       this.rounds = o.rounds || 2; this.wins = [0, 0]; this.round = 1; this.limit = 60; this.phase = 'intro'; this.pt = 0; this.winner = -1; this.done = false;
       const mk = (r, i) => new OM.Fighter(this, { id: i + 1, look: r.look, kind: r.id, kit: r.kit, hp: Math.round(r.hp * 1.9), spd: r.spd, pow: r.pow * .86, weight: r.weight, x: i ? 500 : 260, dir: i ? -1 : 1, team: i });
       this.defs = [a, b]; this.fighters = [mk(a, 0), mk(b, 1)]; this.time = this.limit * 60; this.stats = [0, 0];
-      this.talk = a.id !== b.id && [a.id, b.id].every(k => k === 'matze' || k === 'micha');   // die zwei kennen sich: Wortwechsel vor Runde 1
+      this.talk = a.id !== b.id && OM.HEROES[a.id] && OM.HEROES[b.id];   // die drei kennen sich: Wortwechsel vor Runde 1
     }
     foesOf(a) { return [this.fighters[a.team ? 0 : 1]]; }
     tickProjsFor() { }

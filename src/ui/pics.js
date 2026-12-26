@@ -8,7 +8,7 @@
     R.clear(); OM.drawFigure(R, L, p, p.flip ? w + x : -x, -y); R.finish(); const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.putImageData(new ImageData(new Uint8ClampedArray(R.rgba), w, h), 0, 0);
     if (p.flip) { const d = document.createElement('canvas'); d.width = w; d.height = h; const q = d.getContext('2d'); q.translate(w, 0); q.scale(-1, 1); q.drawImage(c, 0, 0); return cache[k] = d.toDataURL(); } return cache[k] = c.toDataURL();
   };
-  OM.face = look => OM.pic(look, 'idle', 0, [-20, -106, 46, 44]);
+  OM.face = look => OM.pic(look, look === 'geli' ? 'gIdle' : 'idle', 0, look === 'geli' ? [-23, -115, 50, 48] : [-20, -106, 46, 44]);
   /** Vorschau einer Kulisse (Ausschnitt 480×360, verkleinert). */
   OM.scenePic = function (theme, x = 0) {
     const k = 'T' + theme + x; if (cache[k]) return cache[k]; const T = OM.THEMES[theme], c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d'); g.imageSmoothingEnabled = true;

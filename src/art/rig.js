@@ -120,7 +120,7 @@
       if (sl > 0 && sl < .5) cap(c1, sh, mix(sh, el, sl), b.rUa[0] + 1.4, b.rUa[0] + 1.5, { bias, t1: 1 });
       if (top.armStripe) cap(top.armStripe, sh, el, .8, .8, { tone: near ? 4 : 2 });
       // Waffe / Gegenstand
-      if (near && look.weapon && !p.unarmed) look.weapon({ R, T, s, cap, ell, wr, el, p, j });
+      if (near && look.weapon && !p.unarmed) look.weapon({ R, T, s, cap, ell, wr, el, p, j }); if (!near && look.weapon2 && !p.unarmed) look.weapon2({ R, T, s, cap, ell, wr, el, p, j });
       R.group();
       const d = [wr[0] - el[0], wr[1] - el[1]], dl = Math.hypot(...d) || 1, h = [wr[0] + d[0] / dl * 2.2, wr[1] + d[1] / dl * 2.2];
       if (look.glove) {
