@@ -44,7 +44,7 @@
 
     // ---------- Running Gag: Micha ----------
     /** Matze macht mit Wahrscheinlichkeit p nach `wait` Bildern einen Micha-Spruch und lacht sich mit `ha` kaputt. Nur Bild und Ton, die Spiellogik merkt nichts davon. */
-    joke(a, p, wait, ha = .35) { if (!a || !a.look.startsWith('matze') || this.gag || this.t < (this.gagT || 0) || Math.random() > p) return; this.gag = { a, t: this.t + wait, ha: Math.random() < ha, rare: a.move === 'thigh' && Math.random() < .16 }; }
+    joke(a, p, wait, ha = .35) { if (!a || !a.look || !a.look.startsWith('matze') || this.gag || this.t < (this.gagT || 0) || Math.random() > p) return; this.gag = { a, t: this.t + wait, ha: Math.random() < ha, rare: a.move === 'thigh' && Math.random() < .16 }; }
     /** Micha, frisch am Oberschenkel getroffen. */
     aua() { return OM.quote(!this.w.L && this.w.fighters.some(f => f.kind === 'matze') ? 'schenkel' : 'schenkelX'); }
     jokes() {
