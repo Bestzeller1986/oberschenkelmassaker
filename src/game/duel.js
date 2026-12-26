@@ -4,7 +4,7 @@
   // Jeder Duell-Kämpfer hat eine eigene Hauptattacke (kit) auf der Spezialtaste.
   OM.ROSTER = [
     { id: 'matze', name: 'MATZE', look: 'matze', kit: null, sp: 'Oberschenkelschlag', hp: 96, spd: 1, pow: .93, weight: 1, info: 'Der Meister. Ausgewogen, mit den besten Oberschenkeln.' },
-    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 94, spd: .91, pow: .94, weight: 1.35, show: [92, 40, 78], info: 'Einen Kopf größer als Matze. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, trifft aber wie ein Schrank.' },
+    { id: 'micha', name: 'MICHA', look: 'micha', kit: 'breit', sp: 'Schrankwand', hp: 92, spd: 1.05, pow: .9, weight: 1.1, info: 'Einen Kopf größer als Matze und etwas flotter. Dreimal die Woche pumpen. Humpelt noch vom letzten Mal, ist trotzdem schneller da.' },
     { id: 'geli', name: 'GELI FRITZ', look: 'geli', kit: 'strich', sp: 'Schlussstrich', hp: 85, spd: 1.05, pow: .88, weight: .85, show: [55, 74, 34], info: 'Generalin der Buchhaltung. Lineal, Bleistift, Kippe. Digital ist ihr egal, ihr Kreuz macht sie mit Tinte.' },
     { id: 'schlaeger', name: 'STRASSENSCHLÄGER', look: 'schlaeger', kit: 'haymaker', sp: 'Schwinger', hp: 118, spd: 1, pow: 1.12, weight: 1.1, info: 'Einfach, ehrlich, Faust.' },
     { id: 'flitzer', name: 'FLITZER', look: 'flitzer', kit: 'eDash', sp: 'Blitzflug', hp: 104, spd: 1.3, pow: 1.1, weight: .85, info: 'Schnell weg, schnell wieder da.' },
@@ -21,10 +21,10 @@
     { id: 'quad', name: 'QUADFATHER', look: 'quad2', kit: 'eThigh', sp: 'Quadrizeps-Quittung', hp: 96, spd: .9, pow: .87, weight: 1.4, lock: 5, info: 'Ein Angebot, das du nicht ablehnen kannst. Freischalten: Level 5.' }
   ];
   /** Wer in der Story antreten kann. */
-  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: .97, pow: 1.08, weight: 1.25 }, geli: { name: 'GELI', kit: 'strich', spd: 1.06, pow: 1, weight: .9 } };
+  OM.HEROES = { matze: { name: 'MATZE' }, micha: { name: 'MICHA', kit: 'breit', spd: 1.06, pow: 1, weight: 1.1 }, geli: { name: 'GELI', kit: 'strich', spd: 1.06, pow: 1, weight: .9 } };
   /** Zwei verschiedene Koop-Figuren aus einer unsicheren Angabe. */
   OM.pair = (a, b) => { const K = Object.keys(OM.HEROES); if (!K.includes(a)) a = 'matze'; if (!K.includes(b) || a === b) b = K.find(k => k !== a); return [a, b]; };
-  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 36, strich: 36 };
+  OM.KITCOST = { haymaker: 20, eDash: 22, slam: 32, eDouble: 32, combo3: 25, bat: 24, stomp: 30, stab: 24, eThigh: 38, breit: 35, strich: 36 };
   OM.STAGES = [['strasse', 'Ludwigsburger Straße'], ['hinterhof', 'Hinterhof'], ['studio', 'Kickbox-Studio'], ['nacht', 'Regennacht'], ['finale', 'Dachterrasse']];
 
   const SKIP = new Set(['w', 'def', 'look0']);
