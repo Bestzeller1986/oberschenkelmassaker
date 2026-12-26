@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bestenliste": {
+      ".read": true,
+      ".indexOn": "p",
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['n','p','l','d','h','t'])",
+        "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12" },
+        "p": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 1000000" },
+        "l": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6" },
+        "d": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
+        "h": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "t": { ".validate": "newData.val() === now" },
+        "$x": { ".validate": false }
+      }
+    }
+  }
+}

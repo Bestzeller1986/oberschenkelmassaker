@@ -61,9 +61,10 @@
 
   // ---------- Aktionen ----------
   const pickChar = () => U.show('chars', { mode: sel.mode, i: sel.i, sel: sel.p[sel.i] });
+  const board = () => { if (OM.Board.on()) OM.Board.load().then(() => { if (U.cur === 'scores') U.refresh(); }); if (U.cur === 'scores') U.refresh(); };
   const A = {
     go: () => { if (D().full && !fsEl() && !U.appMode()) U.full(true); OM.Audio.unlock(); OM.Audio.music('menu'); if (U.invite && N.can()) { U.show('title'); U.show('duel'); U.show('online', { code: U.invite, msg: 'Du wurdest eingeladen. Name eintragen und auf „Rein da“ tippen.' }); U.invite = ''; } else U.show('title'); },
-    show: v => U.show(v, v === 'controls' ? { dev: OM.Input.isTouch ? 'touch' : OM.Input.pads().length ? 'pad' : 'key' } : {}), back: () => U.cur === 'chars' && sel.i ? (sel.i = 0, U.stack.pop(), pickChar(), U.stack.pop()) : U.back(),
+    stab: v => { U.st.tab = v; U.refresh(); }, show: v => { U.show(v, v === 'controls' ? { dev: OM.Input.isTouch ? 'touch' : OM.Input.pads().length ? 'pad' : 'key' } : {}); if (v === 'scores') board(); }, back: () => U.cur === 'chars' && sel.i ? (sel.i = 0, U.stack.pop(), pickChar(), U.stack.pop()) : U.back(),
     new: () => U.show('hero'), hero: v => { D().hero = v; OM.Save.store(); U.show('diff'); }, htoggle: () => { const K = Object.keys(OM.HEROES); D().hero = K[(K.indexOf(D().hero) + 1) % K.length]; OM.Save.store(); U.refresh(); }, diff: v => { D().diff = +v; OM.Save.store(); D().story ? OM.Flow.story(0) : U.show('story', { i: 0 }); }, storynext: () => { if (U.st.i < 3) U.show('story', { i: U.st.i + 1 }, true); else A.storyskip(); }, storyskip: () => { D().story = true; OM.Save.store(); OM.Flow.story(0); },
     level: v => OM.Flow.story(+v), dtoggle: () => { D().diff = (D().diff + 1) % 3; OM.Save.store(); U.refresh(); },
     dmode: v => { if (v === 'online') { N.mode = 'duel'; U.show('online'); return; } sel.mode = v; sel.i = 0; pickChar(); }, char: v => { sel.p[sel.i] = v; U.st.sel = v; U.refresh(); },
@@ -81,7 +82,7 @@
     wipe: () => { if (!V.wipe) { V.wipe = true; U.refresh(); return; } V.wipe = false; try { localStorage.removeItem('oberschenkelmassaker'); } catch (e) { } location.reload(); },
     cos: v => { if (D().look === v) return; D().look = v; OM.Save.store(); OM.Flow.lookChanged(); },
     resume: () => U.resume(), restart: () => OM.Flow.restart(), quit: () => OM.Flow.endRun(), home: () => OM.Flow.title(), next: () => OM.Flow.next(), retry: () => OM.Flow.retry(), finish: () => { OM.Flow.run.won = true; OM.Flow.endRun(); },
-    namesave: () => { const r = OM.Flow.run, n = ($('#hname').value.trim() || OM.runName(r)).slice(0, 12); D().name = n; const at = OM.Save.addScore({ n, p: r.score, l: r.won ? 6 : r.level + 1, d: r.diff }); OM.Flow.run = null; U.show('scores', { at }, true); U.stack = []; }
+    namesave: () => { const r = OM.Flow.run, n = ($('#hname').value.trim() || OM.runName(r)).slice(0, 12); if (!r.heroes) D().name = n; const at = OM.Save.addScore({ n, p: r.score, l: r.won ? 6 : r.level + 1, d: r.diff, h: (r.heroes || [r.hero || 'matze']).join('+') }); OM.Flow.run = null; U.show('scores', { at }, true); board(); U.stack = []; }
   };
   const act = b => { if (OM.Flow.busy || b.disabled) return; OM.Audio.unlock(); OM.Audio.play(b.classList.contains('hot') ? 'ok' : 'menu'); const f = A[b.dataset.a]; if (f) f(b.dataset.v); };
 
